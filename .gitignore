@@ -38,6 +38,7 @@ backups/
 .secrets/
 
 # Claude Code runtime
+.codex
 .codex-runtime/
 
 # Local cache
