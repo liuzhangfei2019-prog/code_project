@@ -1,0 +1,31 @@
+{
+  "trade_date": "2026-03-13",
+  "is_clean": false,
+  "total_matched": 1,
+  "total_over": 0,
+  "total_under": 1,
+  "total_unexpected": 0,
+  "items": [
+    {
+      "symbol": "600096.SH",
+      "target_shares": 11400,
+      "actual_shares": 11400,
+      "diff": 0,
+      "status": "match"
+    },
+    {
+      "symbol": "601669.SH",
+      "target_shares": 68400,
+      "actual_shares": 0,
+      "diff": -68400,
+      "status": "under"
+    }
+  ],
+  "order_summary": {
+    "total": 3,
+    "filled": 2,
+    "partial": 0,
+    "rejected": 1,
+    "cancelled": 0
+  }
+}

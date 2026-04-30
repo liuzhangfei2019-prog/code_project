@@ -1,0 +1,40 @@
+{
+  "run_id": "20260401_130552",
+  "title": "A股收益优先选股建议归档",
+  "code_version": "unknown",
+  "created_at": "2026-04-01T13:05:52",
+  "summary": {
+    "asof": "2026-03-13",
+    "objective": "return_first",
+    "risk_state": "UNKNOWN",
+    "recommendation": "仅供研究参考",
+    "allow_new_positions": true,
+    "target_exposure": 1.0,
+    "universe_size": 110,
+    "watchlist_size": 10,
+    "capacity_safe": 16063006.19579111,
+    "capacity_p50": 46269889.995040745
+  },
+  "interpretation": [
+    "目标模式：return_first（收益优先）。",
+    "风险状态：UNKNOWN，执行建议：仅供研究参考。",
+    "允许开新仓，可按目标暴露逐步建仓。",
+    "重点观察前5：601669.SH, 600096.SH, 600703.SH, 002240.SZ, 300142.SZ。"
+  ],
+  "details": {
+    "annual_return": 0.11235508070076339,
+    "max_drawdown": -0.18815850505695841,
+    "sharpe": 0.8941604693475498,
+    "turnover": 27.195451461000015,
+    "execution_guidance_count": 10,
+    "final_execution_plan_count": 10,
+    "holding_management_plan_count": 3,
+    "daily_action_list_count": 13
+  },
+  "attachments": {
+    "stock_advice_json": "reports/quant_mvp_drawdown/stock_advice_20260401_130552.json",
+    "stock_advice_md": "reports/quant_mvp_drawdown/stock_advice_20260401_130552.md",
+    "stock_advice_latest_json": "reports/quant_mvp_drawdown/stock_advice_latest.json",
+    "stock_advice_latest_md": "reports/quant_mvp_drawdown/stock_advice_latest.md"
+  }
+}

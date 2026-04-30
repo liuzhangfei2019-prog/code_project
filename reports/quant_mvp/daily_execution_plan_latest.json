@@ -1,0 +1,18 @@
+{
+  "risk_state": "NORMAL",
+  "recommendation": "中性置信",
+  "allow_new_positions": true,
+  "hard_stop": false,
+  "target_exposure": 0.8,
+  "freeze_until": "2026-05-30",
+  "metrics_snapshot": {
+    "annual_return": 0.134511093790201,
+    "sharpe": 0.8264087028052894,
+    "recent_sharpe": 3.7930368822921547,
+    "recent_drawdown": -0.03964355793865193
+  },
+  "action_notes": [
+    "允许按模型信号执行，维持常规风控阈值。",
+    "若盘中触发额外回撤阈值，按风控规则自动降仓。"
+  ]
+}

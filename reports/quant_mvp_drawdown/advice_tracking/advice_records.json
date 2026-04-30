@@ -1,0 +1,3998 @@
+[
+  {
+    "symbol": "600096.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 20.0,
+    "price_at_advice": 41.07,
+    "reasoning": [
+      "信号强度较高 (20/20)",
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "002240.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 10.238363167622666,
+    "price_at_advice": 39.67,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601669.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 5.451709575764795,
+    "price_at_advice": 5.6,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600703.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 3.1600876993072315,
+    "price_at_advice": 14.66,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600031.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 2.908933774514715,
+    "price_at_advice": 22.01,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "300142.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 11.32,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600196.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 25.01,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000661.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 89.0,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000776.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 19.97,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601166.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.14,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600096.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 20.0,
+    "price_at_advice": 40.7,
+    "reasoning": [
+      "信号强度较高 (20/20)",
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "002240.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 18.26199453506877,
+    "price_at_advice": 39.83,
+    "reasoning": [
+      "信号强度较高 (18/20)",
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600703.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 10.120037330191838,
+    "price_at_advice": 16.13,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601669.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 8.628558681643234,
+    "price_at_advice": 5.75,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600031.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 5.513439797130307,
+    "price_at_advice": 22.08,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "300142.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 1.7111933907427144,
+    "price_at_advice": 11.38,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600196.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 25.23,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000661.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 89.22,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000776.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 19.92,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601166.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.47,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600096.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 20.0,
+    "price_at_advice": 42.67,
+    "reasoning": [
+      "信号强度较高 (20/20)",
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600703.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 17.22035308362544,
+    "price_at_advice": 16.97,
+    "reasoning": [
+      "信号强度较高 (17/20)",
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "002240.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 15.144345039751848,
+    "price_at_advice": 39.22,
+    "reasoning": [
+      "信号强度较高 (15/20)",
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601669.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 13.367852129583962,
+    "price_at_advice": 5.96,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "300142.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 4.381617485913704,
+    "price_at_advice": 11.68,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600031.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 3.6630774638905077,
+    "price_at_advice": 22.03,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600196.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 25.91,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000661.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 90.93,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000776.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 20.07,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601166.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.52,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600096.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 20.0,
+    "price_at_advice": 42.02,
+    "reasoning": [
+      "信号强度较高 (20/20)",
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600703.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 13.212088838370356,
+    "price_at_advice": 16.38,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "002240.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 12.877686285962504,
+    "price_at_advice": 39.65,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601669.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 12.870806633806652,
+    "price_at_advice": 5.92,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "300142.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 6.940178781390948,
+    "price_at_advice": 11.79,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600031.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 21.27,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600196.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 25.72,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000661.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 90.26,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000776.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 19.39,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601166.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.3,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600096.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 19.635627166851446,
+    "price_at_advice": 41.2,
+    "reasoning": [
+      "信号强度较高 (20/20)",
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601669.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 14.21027625326667,
+    "price_at_advice": 6.03,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600703.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 9.31505105962215,
+    "price_at_advice": 16.11,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "002240.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 8.285281617588915,
+    "price_at_advice": 40.35,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "300142.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 4.000779626798778,
+    "price_at_advice": 11.91,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600031.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 2.7099689319726252,
+    "price_at_advice": 22.06,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600196.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 26.17,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000661.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 91.21,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601166.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.47,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000776.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 19.52,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601669.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 18.54097522502445,
+    "price_at_advice": 6.38,
+    "reasoning": [
+      "信号强度较高 (19/20)",
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600096.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 16.030664718931856,
+    "price_at_advice": 41.99,
+    "reasoning": [
+      "信号强度较高 (16/20)",
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600703.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 11.83640609205682,
+    "price_at_advice": 17.04,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "002240.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 9.680511025408627,
+    "price_at_advice": 41.19,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "300142.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 3.674881540905922,
+    "price_at_advice": 11.92,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600031.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.6139801962877804,
+    "price_at_advice": 22.25,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000661.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 91.3,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600196.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 25.97,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601166.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.71,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000776.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 19.53,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600703.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 20.0,
+    "price_at_advice": 18.74,
+    "reasoning": [
+      "信号强度较高 (20/20)",
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601669.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 20.0,
+    "price_at_advice": 6.54,
+    "reasoning": [
+      "信号强度较高 (20/20)",
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600096.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 17.884928330973743,
+    "price_at_advice": 42.25,
+    "reasoning": [
+      "信号强度较高 (18/20)",
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "002240.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 7.813648448803072,
+    "price_at_advice": 39.91,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "300142.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 6.9331390913719915,
+    "price_at_advice": 12.19,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600031.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 21.51,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000661.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 90.18,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600196.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 25.75,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601166.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.81,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000776.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 19.49,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601669.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 20.0,
+    "price_at_advice": 7.19,
+    "reasoning": [
+      "信号强度较高 (20/20)",
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600096.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 20.0,
+    "price_at_advice": 43.13,
+    "reasoning": [
+      "信号强度较高 (20/20)",
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600703.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 18.766003393014824,
+    "price_at_advice": 18.14,
+    "reasoning": [
+      "信号强度较高 (19/20)",
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "002240.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 11.394533000034912,
+    "price_at_advice": 40.37,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "300142.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 4.388231337685557,
+    "price_at_advice": 12.06,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600031.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 21.29,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000661.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 90.0,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600196.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 25.55,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601166.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.83,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000776.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 19.32,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601669.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 17.6250476558748,
+    "price_at_advice": 6.47,
+    "reasoning": [
+      "信号强度较高 (18/20)",
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600096.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 15.881795191192126,
+    "price_at_advice": 40.69,
+    "reasoning": [
+      "信号强度较高 (16/20)",
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600703.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 12.456681320630075,
+    "price_at_advice": 17.8,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "002240.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 9.758032110734874,
+    "price_at_advice": 39.03,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "300142.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.39432655890349366,
+    "price_at_advice": 12.28,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000661.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 91.24,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600031.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 20.85,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600196.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 25.61,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601166.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.83,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000776.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 19.07,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600096.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 14.784777431296312,
+    "price_at_advice": 39.17,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601669.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 10.326652817295866,
+    "price_at_advice": 6.12,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "002240.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 3.2014988021049984,
+    "price_at_advice": 38.65,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600703.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 1.8317387313399802,
+    "price_at_advice": 16.56,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600196.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 25.71,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600031.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 20.76,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601166.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 19.01,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000661.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 90.63,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000776.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 19.53,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600096.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 14.784777431296312,
+    "price_at_advice": 39.17,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601669.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 10.326652817295866,
+    "price_at_advice": 6.12,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "002240.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 3.2014988021049984,
+    "price_at_advice": 38.65,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600703.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 1.8317387313399802,
+    "price_at_advice": 16.56,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600196.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 25.71,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600031.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 20.76,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601166.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 19.01,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000661.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 90.63,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000776.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 19.53,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600703.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 13.944091430119204,
+    "price_at_advice": 16.87,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600096.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 11.466090490418217,
+    "price_at_advice": 38.72,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601669.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 8.454941230674109,
+    "price_at_advice": 6.13,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "002240.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.3994989889536118,
+    "price_at_advice": 38.03,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600196.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 25.76,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600031.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 20.7,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601166.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.95,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000661.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 90.27,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000776.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 19.47,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600703.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 13.944091430119204,
+    "price_at_advice": 16.87,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600096.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 11.466090490418217,
+    "price_at_advice": 38.72,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601669.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 8.454941230674109,
+    "price_at_advice": 6.13,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "002240.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.3994989889536118,
+    "price_at_advice": 38.03,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600196.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 25.76,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600031.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 20.7,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601166.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.95,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000661.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 90.27,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000776.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 19.47,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600703.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 12.848112546066023,
+    "price_at_advice": 16.6,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601669.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 7.863040341146075,
+    "price_at_advice": 6.01,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600096.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 6.139887067882096,
+    "price_at_advice": 36.96,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "002240.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 35.51,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601166.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.83,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600196.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 25.26,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600031.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 19.76,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000661.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 88.97,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000776.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 19.11,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600703.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 12.812268872617683,
+    "price_at_advice": 16.54,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601669.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 6.33737243791618,
+    "price_at_advice": 5.85,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600096.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 4.15334598321537,
+    "price_at_advice": 37.21,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "002240.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 35.17,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601166.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.79,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600196.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 24.86,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000661.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 87.86,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600031.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 19.43,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000776.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 19.06,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600703.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 12.848112546066023,
+    "price_at_advice": 16.6,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601669.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 7.863040341146075,
+    "price_at_advice": 6.01,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600096.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 6.139887067882096,
+    "price_at_advice": 36.96,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "002240.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 35.51,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601166.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.83,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600196.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 25.26,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600031.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 19.76,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000661.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 88.97,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000776.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 19.11,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "002240.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 5.640669194190302,
+    "price_at_advice": 35.45,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600096.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 3.7220127892485557,
+    "price_at_advice": 36.69,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601669.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 5.81,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600703.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 14.89,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601166.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.24,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600196.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 23.8,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000661.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 83.76,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600031.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.65,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000776.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.26,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "002240.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 5.640669194190302,
+    "price_at_advice": 35.45,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600096.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 3.7220127892485557,
+    "price_at_advice": 36.69,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601669.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 5.81,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600703.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 14.89,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601166.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.24,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600196.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 23.8,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000661.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 83.76,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600031.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.65,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000776.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.26,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "002240.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 5.811034905234997,
+    "price_at_advice": 35.95,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601669.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 5.95,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600096.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 34.51,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601166.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.72,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600196.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 24.31,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600031.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 19.13,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600703.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 13.85,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000661.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 84.85,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000776.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.36,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "002240.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 5.811034905234997,
+    "price_at_advice": 35.95,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601669.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 5.95,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600096.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 34.51,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601166.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.72,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600196.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 24.31,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600031.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 19.13,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600703.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 13.85,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000661.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 84.85,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000776.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.36,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "002240.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 5.250738840374234,
+    "price_at_advice": 36.15,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601669.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 6.13,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600096.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 34.54,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601166.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.76,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600196.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 25.36,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600703.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 13.96,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000661.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 85.81,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600031.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 19.73,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000776.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.65,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "002240.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 1.1655079333979899,
+    "price_at_advice": 38.39,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601669.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 5.95,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601166.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.88,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600096.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 33.97,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600196.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 25.29,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000661.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 84.7,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600031.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 19.26,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000776.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.12,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600703.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 12.91,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "002240.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 5.57864167793084,
+    "price_at_advice": 42.23,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601669.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 5.93,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601166.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.7,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600196.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 26.13,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600096.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 34.78,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000661.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 86.52,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600031.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 19.16,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000776.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.29,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600703.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 12.56,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "002240.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 42.08,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601166.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.69,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601669.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 5.86,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600196.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 26.66,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600096.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 34.98,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000661.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 86.44,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600031.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.87,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000776.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.18,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600703.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 12.17,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601166.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 18.82,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "002240.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 40.1,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "601669.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 5.74,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600196.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 26.63,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600096.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 33.39,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000661.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 85.87,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600031.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 19.22,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "000776.SZ",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 17.96,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  },
+  {
+    "symbol": "600703.SH",
+    "advice_date": "2026-04-01",
+    "confidence": "LOW",
+    "signal_score": 0.0,
+    "price_at_advice": 11.67,
+    "reasoning": [
+      "样本外收益为负",
+      "参数稳定性不足",
+      "Gate 通过率高 (100%)",
+      "风险状态异常，建议暂停"
+    ],
+    "return_5d": null,
+    "return_10d": null,
+    "return_20d": null,
+    "outcome": "pending"
+  }
+]

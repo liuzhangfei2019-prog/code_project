@@ -1,0 +1,21 @@
+{
+  "config": {
+    "daily_loss_limit_pct": -0.03,
+    "max_drawdown_limit_pct": -0.15,
+    "max_consecutive_loss_days": 3,
+    "auto_resume": false
+  },
+  "state": {
+    "halted": false,
+    "halt_reason": "",
+    "halt_since": "",
+    "last_date": "2026-03-31",
+    "peak_equity": 955196.64,
+    "last_equity": 955196.64,
+    "consecutive_loss_days": 0,
+    "last_daily_return": 0.0,
+    "last_drawdown": 0.0,
+    "updated_at": "2026-04-01T13:09:00"
+  },
+  "generated_at": "2026-04-01T13:09:00"
+}

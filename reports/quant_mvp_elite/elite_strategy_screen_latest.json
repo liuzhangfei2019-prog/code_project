@@ -1,0 +1,75 @@
+{
+  "run_id": "20260401_164719",
+  "generated_at": "2026-04-01T16:47:19",
+  "period": {
+    "start": "2021-01-01",
+    "end": "2026-03-31"
+  },
+  "mode": "screen_only",
+  "universe_build": {
+    "mode": "symbols_file",
+    "resolved_count": 0,
+    "filters": {
+      "symbols_file": "reports/quant_mvp/daily_pipeline_20260401_080443/eval_universe.txt"
+    },
+    "resolved_preview": [],
+    "pre_fundamental_count": 110,
+    "post_fundamental_count": 0
+  },
+  "fundamental_screen": {
+    "enabled": true,
+    "asof_date": "2026-03-31",
+    "input_count": 110,
+    "passed_count": 0,
+    "failed_count": 110,
+    "thresholds": {
+      "min_cash_income_ratio": 1.1,
+      "min_roic": 15.0,
+      "min_gross_margin": 30.0,
+      "min_net_margin": 10.0,
+      "max_pb": 2.5,
+      "max_debt_to_assets": 50.0,
+      "max_interest_debt_ratio": 30.0,
+      "min_revenue_cagr": 0.1,
+      "min_netprofit_cagr": 0.12,
+      "pe_industry_discount": 0.8,
+      "max_ar_growth_3y": 1.2,
+      "max_inventory_growth_3y": 1.2
+    },
+    "top_fail_reasons": [
+      [
+        "roic_low",
+        98
+      ],
+      [
+        "cash_income_ratio_low",
+        81
+      ],
+      [
+        "dt_netprofit_not_growing",
+        80
+      ],
+      [
+        "fcf_3y_not_positive",
+        75
+      ],
+      [
+        "pb_too_high",
+        74
+      ],
+      [
+        "pe_not_discounted",
+        71
+      ],
+      [
+        "gross_margin_low",
+        70
+      ],
+      [
+        "revenue_cagr_low",
+        67
+      ]
+    ],
+    "sample_passed": []
+  }
+}

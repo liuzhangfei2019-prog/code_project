@@ -1,0 +1,24 @@
+{
+  "execution": {
+    "trade_date": "2026-03-05",
+    "submitted": 0,
+    "filled": 0,
+    "partial": 0,
+    "rejected": 0,
+    "cancelled": 0,
+    "total_buy_amount": 0.0,
+    "total_sell_amount": 0.0,
+    "total_fee": 0.0,
+    "cash_after": 1201.3,
+    "portfolio_value_after": 990211.3,
+    "orders": [],
+    "errors": []
+  },
+  "logs": [
+    {
+      "timestamp": "2026-04-01T13:03:53.716582",
+      "level": "INFO",
+      "message": "调仓计划: 0 笔交易"
+    }
+  ]
+}

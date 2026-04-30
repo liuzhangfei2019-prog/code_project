@@ -1,0 +1,24 @@
+{
+  "trade_date": "2026-03-04",
+  "is_clean": true,
+  "total_matched": 1,
+  "total_over": 0,
+  "total_under": 0,
+  "total_unexpected": 0,
+  "items": [
+    {
+      "symbol": "600096.SH",
+      "target_shares": 24300,
+      "actual_shares": 24300,
+      "diff": 0,
+      "status": "match"
+    }
+  ],
+  "order_summary": {
+    "total": 1,
+    "filled": 1,
+    "partial": 0,
+    "rejected": 0,
+    "cancelled": 0
+  }
+}

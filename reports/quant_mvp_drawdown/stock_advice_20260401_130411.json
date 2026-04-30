@@ -1,0 +1,1499 @@
+{
+  "run_id": "20260401_130411",
+  "asof": "2026-03-06",
+  "objective": "return_first",
+  "risk_state": "UNKNOWN",
+  "recommendation": "仅供研究参考",
+  "allow_new_positions": true,
+  "target_exposure": 1.0,
+  "params_file": "reports/quant_mvp/drawdown_grid_best_params_latest.json",
+  "params": {
+    "lookback": 40,
+    "top_n": 4,
+    "max_weight": 0.135,
+    "max_industry_weight": 0.7,
+    "industry_dev_cap": 0.5,
+    "rebalance_freq": "monthly",
+    "signal_mode": "mom_vol",
+    "signal_vol_lookback_days": 10,
+    "signal_vol_penalty": 0.5,
+    "enable_multifactor": false,
+    "signal_weight_momentum": 1.0,
+    "factor_weight_fundamental": 0.4,
+    "factor_weight_event": 0.2,
+    "factor_weight_alternative": 0.4,
+    "factor_weight_institutional": 0.3,
+    "factor_weight_chip": 0.2
+  },
+  "engine_config": {
+    "initial_cash": 1000000.0,
+    "lookback_days": 40,
+    "top_n": 4,
+    "max_weight_per_stock": 0.135,
+    "max_industry_weight": 0.7,
+    "fee_rate": 0.0003,
+    "stamp_duty_rate": 0.0005,
+    "slippage_rate": 0.0005,
+    "impact_coeff": 0.0005,
+    "impact_power": 1.2,
+    "impact_adv_lookback_days": 20,
+    "impact_adv_exponent": 0.5,
+    "impact_adv_scale": 1.0,
+    "impact_max_multiplier": 5.0,
+    "max_adv_participation": 0.2,
+    "rebalance_frequency": "monthly",
+    "rebalance_weekday": 0,
+    "min_price": 2.0,
+    "lot_size": 100,
+    "max_turnover_per_rebalance": 0.35,
+    "target_vol_annual": 0.18,
+    "vol_lookback_days": 20,
+    "min_exposure": 0.2,
+    "max_exposure": 1.0,
+    "drawdown_soft_threshold": -0.08,
+    "drawdown_soft_exposure": 0.55,
+    "drawdown_hard_threshold": -0.15,
+    "drawdown_hard_exposure": 0.3,
+    "drawdown_recovery_buffer": 0.03,
+    "enable_trend_filter": false,
+    "trend_ma_days": 60,
+    "signal_mode": "mom_vol",
+    "signal_vol_lookback_days": 10,
+    "signal_vol_penalty": 0.5,
+    "enable_regime_filter": false,
+    "regime_lookback_days": 60,
+    "regime_bear_exposure": 0.3,
+    "regime_neutral_exposure": 0.7,
+    "enable_mean_reversion": false,
+    "mean_reversion_lookback": 5,
+    "mean_reversion_weight": 0.3,
+    "signal_score_min_threshold": 0.0,
+    "enable_multifactor": false,
+    "signal_weight_momentum": 1.0,
+    "factor_weight_fundamental": 0.4,
+    "factor_weight_event": 0.2,
+    "factor_weight_alternative": 0.4,
+    "factor_weight_institutional": 0.3,
+    "factor_weight_chip": 0.2,
+    "enable_signal_cache": true
+  },
+  "universe_size": 110,
+  "universe_build": {
+    "mode": "manual_symbols",
+    "resolved_count": 110,
+    "filters": {},
+    "resolved_preview": [
+      "300059.SZ",
+      "002594.SZ",
+      "300274.SZ",
+      "002475.SZ",
+      "603259.SH",
+      "601899.SH",
+      "601012.SH",
+      "300750.SZ",
+      "002371.SZ",
+      "600030.SH",
+      "601127.SH",
+      "002466.SZ",
+      "002241.SZ",
+      "601888.SH",
+      "000625.SZ",
+      "300502.SZ",
+      "300308.SZ",
+      "000063.SZ",
+      "300014.SZ",
+      "002460.SZ",
+      "688256.SH",
+      "000977.SZ",
+      "603019.SH",
+      "600438.SH",
+      "000568.SZ",
+      "603986.SH",
+      "603799.SH",
+      "600418.SH",
+      "002230.SZ",
+      "601318.SH"
+    ]
+  },
+  "strategy_metrics": {
+    "total_return": 0.8844748875900441,
+    "annual_return": 0.11288103198789123,
+    "max_drawdown": -0.18815850505695841,
+    "sharpe": 0.8986293390193079,
+    "turnover": 27.195451461000015
+  },
+  "capacity_estimate": {
+    "method": "capacity = min(adv * participation / target_weight) * safety_factor",
+    "status": "ok",
+    "assumptions": {
+      "adv_lookback_days": 20,
+      "max_adv_participation": 0.2,
+      "target_weight_per_stock": 0.135,
+      "safety_factor": 0.6
+    },
+    "symbols_used": [
+      "600096.SH",
+      "600703.SH",
+      "002240.SZ",
+      "601669.SH"
+    ],
+    "capacity_estimate": {
+      "min_raw": 22897557.293103702,
+      "safe_capacity": 13738534.37586222,
+      "p25": 26159015.11520925,
+      "p50": 30991892.46768518,
+      "p75": 37223840.16676296,
+      "mean": 32390962.814287037
+    },
+    "per_symbol": [
+      {
+        "symbol": "600096.SH",
+        "adv_amount": 30160693.594355,
+        "notional_cap": 6032138.718871,
+        "alloc_cap": 44682509.02867407
+      },
+      {
+        "symbol": "600703.SH",
+        "adv_amount": 23447891.618635,
+        "notional_cap": 4689578.323727,
+        "alloc_cap": 34737617.21279259
+      },
+      {
+        "symbol": "002240.SZ",
+        "adv_amount": 18391163.212739997,
+        "notional_cap": 3678232.6425479995,
+        "alloc_cap": 27246167.722577773
+      },
+      {
+        "symbol": "601669.SH",
+        "adv_amount": 15455851.172845,
+        "notional_cap": 3091170.234569,
+        "alloc_cap": 22897557.293103702
+      }
+    ]
+  },
+  "portfolio_holdings": [
+    {
+      "symbol": "300058.SZ",
+      "shares": 15000,
+      "last_close": 16.51,
+      "market_value": 247650.00000000003,
+      "weight": 0.3658882522759978,
+      "industry": "广告包装"
+    },
+    {
+      "symbol": "600522.SH",
+      "shares": 8600,
+      "last_close": 27.38,
+      "market_value": 235468.0,
+      "weight": 0.34789006657348936,
+      "industry": "通信设备"
+    },
+    {
+      "symbol": "300394.SZ",
+      "shares": 600,
+      "last_close": 322.88,
+      "market_value": 193728.0,
+      "weight": 0.28622168115051283,
+      "industry": "通信设备"
+    }
+  ],
+  "watchlist_top": [
+    {
+      "symbol": "600096.SH",
+      "score": 0.2351636495884618,
+      "last_close": 42.67,
+      "industry": "农药化肥",
+      "components": {
+        "momentum_raw": 0.2616794795978712,
+        "signal_volatility": 0.053031660018818746,
+        "tech_score": 0.2351636495884618,
+        "fundamental_score": 0.0,
+        "event_score": 0.0,
+        "alternative_score": 0.0,
+        "institutional_score": 0.0,
+        "chip_score": 0.0,
+        "total_score": 0.2351636495884618
+      }
+    },
+    {
+      "symbol": "600703.SH",
+      "score": 0.1722035308362544,
+      "last_close": 16.97,
+      "industry": "半导体",
+      "components": {
+        "momentum_raw": 0.1984463276836157,
+        "signal_volatility": 0.0524855936947226,
+        "tech_score": 0.1722035308362544,
+        "fundamental_score": 0.0,
+        "event_score": 0.0,
+        "alternative_score": 0.0,
+        "institutional_score": 0.0,
+        "chip_score": 0.0,
+        "total_score": 0.1722035308362544
+      }
+    },
+    {
+      "symbol": "002240.SZ",
+      "score": 0.15144345039751847,
+      "last_close": 39.22,
+      "industry": "小金属",
+      "components": {
+        "momentum_raw": 0.17425149700598808,
+        "signal_volatility": 0.04561609321693922,
+        "tech_score": 0.15144345039751847,
+        "fundamental_score": 0.0,
+        "event_score": 0.0,
+        "alternative_score": 0.0,
+        "institutional_score": 0.0,
+        "chip_score": 0.0,
+        "total_score": 0.15144345039751847
+      }
+    },
+    {
+      "symbol": "601669.SH",
+      "score": 0.13367852129583963,
+      "last_close": 5.96,
+      "industry": "建筑工程",
+      "components": {
+        "momentum_raw": 0.14395393474088292,
+        "signal_volatility": 0.0205508268900866,
+        "tech_score": 0.13367852129583963,
+        "fundamental_score": 0.0,
+        "event_score": 0.0,
+        "alternative_score": 0.0,
+        "institutional_score": 0.0,
+        "chip_score": 0.0,
+        "total_score": 0.13367852129583963
+      }
+    },
+    {
+      "symbol": "300142.SZ",
+      "score": 0.043816174859137046,
+      "last_close": 11.68,
+      "industry": "生物制药",
+      "components": {
+        "momentum_raw": 0.05510388437217695,
+        "signal_volatility": 0.0225754190260798,
+        "tech_score": 0.043816174859137046,
+        "fundamental_score": 0.0,
+        "event_score": 0.0,
+        "alternative_score": 0.0,
+        "institutional_score": 0.0,
+        "chip_score": 0.0,
+        "total_score": 0.043816174859137046
+      }
+    },
+    {
+      "symbol": "600031.SH",
+      "score": 0.03663077463890508,
+      "last_close": 22.03,
+      "industry": "工程机械",
+      "components": {
+        "momentum_raw": 0.047053231939163664,
+        "signal_volatility": 0.020844914600517166,
+        "tech_score": 0.03663077463890508,
+        "fundamental_score": 0.0,
+        "event_score": 0.0,
+        "alternative_score": 0.0,
+        "institutional_score": 0.0,
+        "chip_score": 0.0,
+        "total_score": 0.03663077463890508
+      }
+    },
+    {
+      "symbol": "600196.SH",
+      "score": -0.028137310538219246,
+      "last_close": 25.91,
+      "industry": "化学制药",
+      "components": {
+        "momentum_raw": -0.020786092214663654,
+        "signal_volatility": 0.014702436647111185,
+        "tech_score": -0.028137310538219246,
+        "fundamental_score": 0.0,
+        "event_score": 0.0,
+        "alternative_score": 0.0,
+        "institutional_score": 0.0,
+        "chip_score": 0.0,
+        "total_score": -0.028137310538219246
+      }
+    },
+    {
+      "symbol": "000661.SZ",
+      "score": -0.038841134129003044,
+      "last_close": 90.93,
+      "industry": "生物制药",
+      "components": {
+        "momentum_raw": -0.019516929048953968,
+        "signal_volatility": 0.038648410160098144,
+        "tech_score": -0.038841134129003044,
+        "fundamental_score": 0.0,
+        "event_score": 0.0,
+        "alternative_score": 0.0,
+        "institutional_score": 0.0,
+        "chip_score": 0.0,
+        "total_score": -0.038841134129003044
+      }
+    },
+    {
+      "symbol": "000776.SZ",
+      "score": -0.09060896099539598,
+      "last_close": 20.07,
+      "industry": "证券",
+      "components": {
+        "momentum_raw": -0.08606557377049184,
+        "signal_volatility": 0.009086774449808254,
+        "tech_score": -0.09060896099539598,
+        "fundamental_score": 0.0,
+        "event_score": 0.0,
+        "alternative_score": 0.0,
+        "institutional_score": 0.0,
+        "chip_score": 0.0,
+        "total_score": -0.09060896099539598
+      }
+    },
+    {
+      "symbol": "601166.SH",
+      "score": -0.12646598846758877,
+      "last_close": 18.52,
+      "industry": "银行",
+      "components": {
+        "momentum_raw": -0.1218587008060692,
+        "signal_volatility": 0.009214575323039159,
+        "tech_score": -0.12646598846758877,
+        "fundamental_score": 0.0,
+        "event_score": 0.0,
+        "alternative_score": 0.0,
+        "institutional_score": 0.0,
+        "chip_score": 0.0,
+        "total_score": -0.12646598846758877
+      }
+    }
+  ],
+  "execution_guidance": [
+    {
+      "symbol": "600096.SH",
+      "last_close": 42.67,
+      "entry_zone": {
+        "low": 40.54,
+        "high": 43.46,
+        "style": "回踩买入优先，避免追高"
+      },
+      "stop_loss": 37.55,
+      "take_profit_1": 50.35,
+      "take_profit_2": 55.47,
+      "action": "pilot_buy",
+      "action_text": "轻仓试探，确认后再加仓",
+      "position_hint": "15%~30%",
+      "confidence": "medium",
+      "risk_reward": {
+        "tp1": 1.5,
+        "tp2": 2.5
+      },
+      "notes": [
+        "若跌破 37.55，视为本轮逻辑失效，优先止损。",
+        "若升至 50.35 附近，可考虑先兑现部分利润。",
+        "若升至 55.47 附近，可考虑继续减仓或移动止盈。"
+      ]
+    },
+    {
+      "symbol": "600703.SH",
+      "last_close": 16.97,
+      "entry_zone": {
+        "low": 16.12,
+        "high": 17.28,
+        "style": "回踩买入优先，避免追高"
+      },
+      "stop_loss": 14.93,
+      "take_profit_1": 20.02,
+      "take_profit_2": 22.06,
+      "action": "wait",
+      "action_text": "等待更优入场位置",
+      "position_hint": "0%~10%",
+      "confidence": "low",
+      "risk_reward": {
+        "tp1": 1.5,
+        "tp2": 2.5
+      },
+      "notes": [
+        "若跌破 14.93，视为本轮逻辑失效，优先止损。",
+        "若升至 20.02 附近，可考虑先兑现部分利润。",
+        "若升至 22.06 附近，可考虑继续减仓或移动止盈。"
+      ]
+    },
+    {
+      "symbol": "002240.SZ",
+      "last_close": 39.22,
+      "entry_zone": {
+        "low": 37.26,
+        "high": 39.85,
+        "style": "回踩买入优先，避免追高"
+      },
+      "stop_loss": 34.51,
+      "take_profit_1": 46.28,
+      "take_profit_2": 50.99,
+      "action": "wait",
+      "action_text": "等待更优入场位置",
+      "position_hint": "0%~10%",
+      "confidence": "low",
+      "risk_reward": {
+        "tp1": 1.5,
+        "tp2": 2.5
+      },
+      "notes": [
+        "若跌破 34.51，视为本轮逻辑失效，优先止损。",
+        "若升至 46.28 附近，可考虑先兑现部分利润。",
+        "若升至 50.99 附近，可考虑继续减仓或移动止盈。"
+      ]
+    },
+    {
+      "symbol": "601669.SH",
+      "last_close": 5.96,
+      "entry_zone": {
+        "low": 5.81,
+        "high": 6.0,
+        "style": "回踩买入优先，避免追高"
+      },
+      "stop_loss": 5.57,
+      "take_profit_1": 6.51,
+      "take_profit_2": 6.82,
+      "action": "wait",
+      "action_text": "等待更优入场位置",
+      "position_hint": "0%~10%",
+      "confidence": "low",
+      "risk_reward": {
+        "tp1": 1.41,
+        "tp2": 2.21
+      },
+      "notes": [
+        "若跌破 5.57，视为本轮逻辑失效，优先止损。",
+        "若升至 6.51 附近，可考虑先兑现部分利润。",
+        "若升至 6.82 附近，可考虑继续减仓或移动止盈。"
+      ]
+    },
+    {
+      "symbol": "300142.SZ",
+      "last_close": 11.68,
+      "entry_zone": {
+        "low": 11.36,
+        "high": 11.77,
+        "style": "回踩买入优先，避免追高"
+      },
+      "stop_loss": 10.84,
+      "take_profit_1": 12.87,
+      "take_profit_2": 13.53,
+      "action": "wait",
+      "action_text": "等待更优入场位置",
+      "position_hint": "0%~10%",
+      "confidence": "low",
+      "risk_reward": {
+        "tp1": 1.42,
+        "tp2": 2.2
+      },
+      "notes": [
+        "若跌破 10.84，视为本轮逻辑失效，优先止损。",
+        "若升至 12.87 附近，可考虑先兑现部分利润。",
+        "若升至 13.53 附近，可考虑继续减仓或移动止盈。"
+      ]
+    },
+    {
+      "symbol": "600031.SH",
+      "last_close": 22.03,
+      "entry_zone": {
+        "low": 21.48,
+        "high": 22.19,
+        "style": "回踩买入优先，避免追高"
+      },
+      "stop_loss": 20.56,
+      "take_profit_1": 24.1,
+      "take_profit_2": 25.24,
+      "action": "wait",
+      "action_text": "等待更优入场位置",
+      "position_hint": "0%~10%",
+      "confidence": "low",
+      "risk_reward": {
+        "tp1": 1.41,
+        "tp2": 2.18
+      },
+      "notes": [
+        "若跌破 20.56，视为本轮逻辑失效，优先止损。",
+        "若升至 24.10 附近，可考虑先兑现部分利润。",
+        "若升至 25.24 附近，可考虑继续减仓或移动止盈。"
+      ]
+    },
+    {
+      "symbol": "600196.SH",
+      "last_close": 25.91,
+      "entry_zone": {
+        "low": 25.45,
+        "high": 26.04,
+        "style": "仅在回落到买入区间下沿附近考虑试仓"
+      },
+      "stop_loss": 24.69,
+      "take_profit_1": 27.62,
+      "take_profit_2": 28.58,
+      "action": "wait",
+      "action_text": "等待更优入场位置",
+      "position_hint": "0%~10%",
+      "confidence": "low",
+      "risk_reward": {
+        "tp1": 1.4,
+        "tp2": 2.19
+      },
+      "notes": [
+        "若跌破 24.69，视为本轮逻辑失效，优先止损。",
+        "若升至 27.62 附近，可考虑先兑现部分利润。",
+        "若升至 28.58 附近，可考虑继续减仓或移动止盈。"
+      ]
+    },
+    {
+      "symbol": "000661.SZ",
+      "last_close": 90.93,
+      "entry_zone": {
+        "low": 86.71,
+        "high": 92.16,
+        "style": "仅在回落到买入区间下沿附近考虑试仓"
+      },
+      "stop_loss": 80.02,
+      "take_profit_1": 106.74,
+      "take_profit_2": 115.53,
+      "action": "wait",
+      "action_text": "等待更优入场位置",
+      "position_hint": "0%~10%",
+      "confidence": "low",
+      "risk_reward": {
+        "tp1": 1.45,
+        "tp2": 2.25
+      },
+      "notes": [
+        "若跌破 80.02，视为本轮逻辑失效，优先止损。",
+        "若升至 106.74 附近，可考虑先兑现部分利润。",
+        "若升至 115.53 附近，可考虑继续减仓或移动止盈。"
+      ]
+    },
+    {
+      "symbol": "000776.SZ",
+      "last_close": 20.07,
+      "entry_zone": {
+        "low": 19.85,
+        "high": 20.15,
+        "style": "仅在回落到买入区间下沿附近考虑试仓"
+      },
+      "stop_loss": 19.47,
+      "take_profit_1": 21.07,
+      "take_profit_2": 21.68,
+      "action": "wait",
+      "action_text": "等待更优入场位置",
+      "position_hint": "0%~10%",
+      "confidence": "low",
+      "risk_reward": {
+        "tp1": 1.67,
+        "tp2": 2.68
+      },
+      "notes": [
+        "若跌破 19.47，视为本轮逻辑失效，优先止损。",
+        "若升至 21.07 附近，可考虑先兑现部分利润。",
+        "若升至 21.68 附近，可考虑继续减仓或移动止盈。"
+      ]
+    },
+    {
+      "symbol": "601166.SH",
+      "last_close": 18.52,
+      "entry_zone": {
+        "low": 18.32,
+        "high": 18.59,
+        "style": "仅在回落到买入区间下沿附近考虑试仓"
+      },
+      "stop_loss": 17.96,
+      "take_profit_1": 19.45,
+      "take_profit_2": 20.0,
+      "action": "wait",
+      "action_text": "等待更优入场位置",
+      "position_hint": "0%~10%",
+      "confidence": "low",
+      "risk_reward": {
+        "tp1": 1.66,
+        "tp2": 2.64
+      },
+      "notes": [
+        "若跌破 17.96，视为本轮逻辑失效，优先止损。",
+        "若升至 19.45 附近，可考虑先兑现部分利润。",
+        "若升至 20.00 附近，可考虑继续减仓或移动止盈。"
+      ]
+    }
+  ],
+  "final_execution_plan": [
+    {
+      "symbol": "600096.SH",
+      "last_close": 42.67,
+      "entry_zone": {
+        "low": 40.54,
+        "high": 43.46,
+        "style": "回踩买入优先，避免追高"
+      },
+      "stop_loss": 37.55,
+      "take_profit_1": 50.35,
+      "take_profit_2": 55.47,
+      "action": "pilot_buy",
+      "action_text": "轻仓试探，确认后再加仓",
+      "position_hint": "15%~30%",
+      "confidence": "medium",
+      "risk_reward": {
+        "tp1": 1.5,
+        "tp2": 2.5
+      },
+      "notes": [
+        "若跌破 37.55，视为本轮逻辑失效，优先止损。",
+        "若升至 50.35 附近，可考虑先兑现部分利润。",
+        "若升至 55.47 附近，可考虑继续减仓或移动止盈。"
+      ],
+      "intraday_confirmation": {
+        "signal": "hold",
+        "score": 0.09436743486858643
+      },
+      "final_action": "wait",
+      "final_action_text": "日线可跟踪，但分钟级未确认，优先等回踩",
+      "tranche_plan": [
+        {
+          "step": 1,
+          "trigger": "价格回落到 40.54~42.00",
+          "allocation": "40%",
+          "condition": "仅首笔试仓，观察量价是否稳定"
+        },
+        {
+          "step": 2,
+          "trigger": "价格重新站稳 42.00 上方",
+          "allocation": "30%",
+          "condition": "分钟级信号不弱于 hold，且未跌破止损"
+        },
+        {
+          "step": 3,
+          "trigger": "价格靠近 43.46 且信号继续增强",
+          "allocation": "剩余仓位（总目标 15%~30%）",
+          "condition": "仅在趋势延续时补足，避免一次性追高"
+        }
+      ],
+      "trailing_plan": {
+        "initial_stop": 37.55,
+        "after_tp1": {
+          "trigger": "触及 50.35",
+          "action": "减仓 30%~50%，并将止损抬到成本价附近"
+        },
+        "after_tp2": {
+          "trigger": "触及 55.47",
+          "action": "继续减仓，并将止损抬到 tp1 附近，采用移动止盈"
+        },
+        "failure_rule": "任意阶段跌破 37.55，优先退出，不做摊平。"
+      }
+    },
+    {
+      "symbol": "600703.SH",
+      "last_close": 16.97,
+      "entry_zone": {
+        "low": 16.12,
+        "high": 17.28,
+        "style": "回踩买入优先，避免追高"
+      },
+      "stop_loss": 14.93,
+      "take_profit_1": 20.02,
+      "take_profit_2": 22.06,
+      "action": "wait",
+      "action_text": "等待更优入场位置",
+      "position_hint": "0%~10%",
+      "confidence": "low",
+      "risk_reward": {
+        "tp1": 1.5,
+        "tp2": 2.5
+      },
+      "notes": [
+        "若跌破 14.93，视为本轮逻辑失效，优先止损。",
+        "若升至 20.02 附近，可考虑先兑现部分利润。",
+        "若升至 22.06 附近，可考虑继续减仓或移动止盈。"
+      ],
+      "intraday_confirmation": {
+        "signal": "hold",
+        "score": 0.07568969381742048
+      },
+      "final_action": "wait",
+      "final_action_text": "日线可跟踪，但分钟级未确认，优先等回踩",
+      "tranche_plan": [
+        {
+          "step": 1,
+          "trigger": "价格回落到 16.12~16.70",
+          "allocation": "40%",
+          "condition": "仅首笔试仓，观察量价是否稳定"
+        },
+        {
+          "step": 2,
+          "trigger": "价格重新站稳 16.70 上方",
+          "allocation": "30%",
+          "condition": "分钟级信号不弱于 hold，且未跌破止损"
+        },
+        {
+          "step": 3,
+          "trigger": "价格靠近 17.28 且信号继续增强",
+          "allocation": "剩余仓位（总目标 0%~10%）",
+          "condition": "仅在趋势延续时补足，避免一次性追高"
+        }
+      ],
+      "trailing_plan": {
+        "initial_stop": 14.93,
+        "after_tp1": {
+          "trigger": "触及 20.02",
+          "action": "减仓 30%~50%，并将止损抬到成本价附近"
+        },
+        "after_tp2": {
+          "trigger": "触及 22.06",
+          "action": "继续减仓，并将止损抬到 tp1 附近，采用移动止盈"
+        },
+        "failure_rule": "任意阶段跌破 14.93，优先退出，不做摊平。"
+      }
+    },
+    {
+      "symbol": "002240.SZ",
+      "last_close": 39.22,
+      "entry_zone": {
+        "low": 37.26,
+        "high": 39.85,
+        "style": "回踩买入优先，避免追高"
+      },
+      "stop_loss": 34.51,
+      "take_profit_1": 46.28,
+      "take_profit_2": 50.99,
+      "action": "wait",
+      "action_text": "等待更优入场位置",
+      "position_hint": "0%~10%",
+      "confidence": "low",
+      "risk_reward": {
+        "tp1": 1.5,
+        "tp2": 2.5
+      },
+      "notes": [
+        "若跌破 34.51，视为本轮逻辑失效，优先止损。",
+        "若升至 46.28 附近，可考虑先兑现部分利润。",
+        "若升至 50.99 附近，可考虑继续减仓或移动止盈。"
+      ],
+      "intraday_confirmation": {
+        "signal": "hold",
+        "score": -0.02482761617256751
+      },
+      "final_action": "wait",
+      "final_action_text": "日线可跟踪，但分钟级未确认，优先等回踩",
+      "tranche_plan": [
+        {
+          "step": 1,
+          "trigger": "价格回落到 37.26~38.55",
+          "allocation": "40%",
+          "condition": "仅首笔试仓，观察量价是否稳定"
+        },
+        {
+          "step": 2,
+          "trigger": "价格重新站稳 38.55 上方",
+          "allocation": "30%",
+          "condition": "分钟级信号不弱于 hold，且未跌破止损"
+        },
+        {
+          "step": 3,
+          "trigger": "价格靠近 39.85 且信号继续增强",
+          "allocation": "剩余仓位（总目标 0%~10%）",
+          "condition": "仅在趋势延续时补足，避免一次性追高"
+        }
+      ],
+      "trailing_plan": {
+        "initial_stop": 34.51,
+        "after_tp1": {
+          "trigger": "触及 46.28",
+          "action": "减仓 30%~50%，并将止损抬到成本价附近"
+        },
+        "after_tp2": {
+          "trigger": "触及 50.99",
+          "action": "继续减仓，并将止损抬到 tp1 附近，采用移动止盈"
+        },
+        "failure_rule": "任意阶段跌破 34.51，优先退出，不做摊平。"
+      }
+    },
+    {
+      "symbol": "601669.SH",
+      "last_close": 5.96,
+      "entry_zone": {
+        "low": 5.81,
+        "high": 6.0,
+        "style": "回踩买入优先，避免追高"
+      },
+      "stop_loss": 5.57,
+      "take_profit_1": 6.51,
+      "take_profit_2": 6.82,
+      "action": "wait",
+      "action_text": "等待更优入场位置",
+      "position_hint": "0%~10%",
+      "confidence": "low",
+      "risk_reward": {
+        "tp1": 1.41,
+        "tp2": 2.21
+      },
+      "notes": [
+        "若跌破 5.57，视为本轮逻辑失效，优先止损。",
+        "若升至 6.51 附近，可考虑先兑现部分利润。",
+        "若升至 6.82 附近，可考虑继续减仓或移动止盈。"
+      ],
+      "intraday_confirmation": {
+        "signal": "hold",
+        "score": 0.11632709788828002
+      },
+      "final_action": "wait",
+      "final_action_text": "日线可跟踪，但分钟级未确认，优先等回踩",
+      "tranche_plan": [
+        {
+          "step": 1,
+          "trigger": "价格回落到 5.81~5.90",
+          "allocation": "40%",
+          "condition": "仅首笔试仓，观察量价是否稳定"
+        },
+        {
+          "step": 2,
+          "trigger": "价格重新站稳 5.90 上方",
+          "allocation": "30%",
+          "condition": "分钟级信号不弱于 hold，且未跌破止损"
+        },
+        {
+          "step": 3,
+          "trigger": "价格靠近 6.00 且信号继续增强",
+          "allocation": "剩余仓位（总目标 0%~10%）",
+          "condition": "仅在趋势延续时补足，避免一次性追高"
+        }
+      ],
+      "trailing_plan": {
+        "initial_stop": 5.57,
+        "after_tp1": {
+          "trigger": "触及 6.51",
+          "action": "减仓 30%~50%，并将止损抬到成本价附近"
+        },
+        "after_tp2": {
+          "trigger": "触及 6.82",
+          "action": "继续减仓，并将止损抬到 tp1 附近，采用移动止盈"
+        },
+        "failure_rule": "任意阶段跌破 5.57，优先退出，不做摊平。"
+      }
+    },
+    {
+      "symbol": "300142.SZ",
+      "last_close": 11.68,
+      "entry_zone": {
+        "low": 11.36,
+        "high": 11.77,
+        "style": "回踩买入优先，避免追高"
+      },
+      "stop_loss": 10.84,
+      "take_profit_1": 12.87,
+      "take_profit_2": 13.53,
+      "action": "wait",
+      "action_text": "等待更优入场位置",
+      "position_hint": "0%~10%",
+      "confidence": "low",
+      "risk_reward": {
+        "tp1": 1.42,
+        "tp2": 2.2
+      },
+      "notes": [
+        "若跌破 10.84，视为本轮逻辑失效，优先止损。",
+        "若升至 12.87 附近，可考虑先兑现部分利润。",
+        "若升至 13.53 附近，可考虑继续减仓或移动止盈。"
+      ],
+      "intraday_confirmation": {
+        "signal": "unknown",
+        "score": 0.0
+      },
+      "final_action": "avoid_chasing",
+      "final_action_text": "分钟级偏弱，避免追高或延后执行",
+      "tranche_plan": [
+        {
+          "step": 1,
+          "trigger": "价格回落到 11.36~11.56",
+          "allocation": "40%",
+          "condition": "仅首笔试仓，观察量价是否稳定"
+        },
+        {
+          "step": 2,
+          "trigger": "价格重新站稳 11.56 上方",
+          "allocation": "30%",
+          "condition": "分钟级信号不弱于 hold，且未跌破止损"
+        },
+        {
+          "step": 3,
+          "trigger": "价格靠近 11.77 且信号继续增强",
+          "allocation": "剩余仓位（总目标 0%~10%）",
+          "condition": "仅在趋势延续时补足，避免一次性追高"
+        }
+      ],
+      "trailing_plan": {
+        "initial_stop": 10.84,
+        "after_tp1": {
+          "trigger": "触及 12.87",
+          "action": "减仓 30%~50%，并将止损抬到成本价附近"
+        },
+        "after_tp2": {
+          "trigger": "触及 13.53",
+          "action": "继续减仓，并将止损抬到 tp1 附近，采用移动止盈"
+        },
+        "failure_rule": "任意阶段跌破 10.84，优先退出，不做摊平。"
+      }
+    },
+    {
+      "symbol": "600031.SH",
+      "last_close": 22.03,
+      "entry_zone": {
+        "low": 21.48,
+        "high": 22.19,
+        "style": "回踩买入优先，避免追高"
+      },
+      "stop_loss": 20.56,
+      "take_profit_1": 24.1,
+      "take_profit_2": 25.24,
+      "action": "wait",
+      "action_text": "等待更优入场位置",
+      "position_hint": "0%~10%",
+      "confidence": "low",
+      "risk_reward": {
+        "tp1": 1.41,
+        "tp2": 2.18
+      },
+      "notes": [
+        "若跌破 20.56，视为本轮逻辑失效，优先止损。",
+        "若升至 24.10 附近，可考虑先兑现部分利润。",
+        "若升至 25.24 附近，可考虑继续减仓或移动止盈。"
+      ],
+      "intraday_confirmation": {
+        "signal": "buy",
+        "score": 0.04722327975513281
+      },
+      "final_action": "wait",
+      "final_action_text": "可按买入区间轻仓试探，确认后再补仓",
+      "tranche_plan": [
+        {
+          "step": 1,
+          "trigger": "价格回落到 21.48~21.84",
+          "allocation": "40%",
+          "condition": "仅首笔试仓，观察量价是否稳定"
+        },
+        {
+          "step": 2,
+          "trigger": "价格重新站稳 21.84 上方",
+          "allocation": "30%",
+          "condition": "分钟级信号不弱于 hold，且未跌破止损"
+        },
+        {
+          "step": 3,
+          "trigger": "价格靠近 22.19 且信号继续增强",
+          "allocation": "剩余仓位（总目标 0%~10%）",
+          "condition": "仅在趋势延续时补足，避免一次性追高"
+        }
+      ],
+      "trailing_plan": {
+        "initial_stop": 20.56,
+        "after_tp1": {
+          "trigger": "触及 24.10",
+          "action": "减仓 30%~50%，并将止损抬到成本价附近"
+        },
+        "after_tp2": {
+          "trigger": "触及 25.24",
+          "action": "继续减仓，并将止损抬到 tp1 附近，采用移动止盈"
+        },
+        "failure_rule": "任意阶段跌破 20.56，优先退出，不做摊平。"
+      }
+    },
+    {
+      "symbol": "600196.SH",
+      "last_close": 25.91,
+      "entry_zone": {
+        "low": 25.45,
+        "high": 26.04,
+        "style": "仅在回落到买入区间下沿附近考虑试仓"
+      },
+      "stop_loss": 24.69,
+      "take_profit_1": 27.62,
+      "take_profit_2": 28.58,
+      "action": "wait",
+      "action_text": "等待更优入场位置",
+      "position_hint": "0%~10%",
+      "confidence": "low",
+      "risk_reward": {
+        "tp1": 1.4,
+        "tp2": 2.19
+      },
+      "notes": [
+        "若跌破 24.69，视为本轮逻辑失效，优先止损。",
+        "若升至 27.62 附近，可考虑先兑现部分利润。",
+        "若升至 28.58 附近，可考虑继续减仓或移动止盈。"
+      ],
+      "intraday_confirmation": {
+        "signal": "hold",
+        "score": -0.018343857095299985
+      },
+      "final_action": "wait",
+      "final_action_text": "日线可跟踪，但分钟级未确认，优先等回踩",
+      "tranche_plan": [
+        {
+          "step": 1,
+          "trigger": "价格回落到 25.45~25.74",
+          "allocation": "40%",
+          "condition": "仅首笔试仓，观察量价是否稳定"
+        },
+        {
+          "step": 2,
+          "trigger": "价格重新站稳 25.74 上方",
+          "allocation": "30%",
+          "condition": "分钟级信号不弱于 hold，且未跌破止损"
+        },
+        {
+          "step": 3,
+          "trigger": "价格靠近 26.04 且信号继续增强",
+          "allocation": "剩余仓位（总目标 0%~10%）",
+          "condition": "仅在趋势延续时补足，避免一次性追高"
+        }
+      ],
+      "trailing_plan": {
+        "initial_stop": 24.69,
+        "after_tp1": {
+          "trigger": "触及 27.62",
+          "action": "减仓 30%~50%，并将止损抬到成本价附近"
+        },
+        "after_tp2": {
+          "trigger": "触及 28.58",
+          "action": "继续减仓，并将止损抬到 tp1 附近，采用移动止盈"
+        },
+        "failure_rule": "任意阶段跌破 24.69，优先退出，不做摊平。"
+      }
+    },
+    {
+      "symbol": "000661.SZ",
+      "last_close": 90.93,
+      "entry_zone": {
+        "low": 86.71,
+        "high": 92.16,
+        "style": "仅在回落到买入区间下沿附近考虑试仓"
+      },
+      "stop_loss": 80.02,
+      "take_profit_1": 106.74,
+      "take_profit_2": 115.53,
+      "action": "wait",
+      "action_text": "等待更优入场位置",
+      "position_hint": "0%~10%",
+      "confidence": "low",
+      "risk_reward": {
+        "tp1": 1.45,
+        "tp2": 2.25
+      },
+      "notes": [
+        "若跌破 80.02，视为本轮逻辑失效，优先止损。",
+        "若升至 106.74 附近，可考虑先兑现部分利润。",
+        "若升至 115.53 附近，可考虑继续减仓或移动止盈。"
+      ],
+      "intraday_confirmation": {
+        "signal": "hold",
+        "score": -0.0010349697039937552
+      },
+      "final_action": "wait",
+      "final_action_text": "日线可跟踪，但分钟级未确认，优先等回踩",
+      "tranche_plan": [
+        {
+          "step": 1,
+          "trigger": "价格回落到 86.71~89.44",
+          "allocation": "40%",
+          "condition": "仅首笔试仓，观察量价是否稳定"
+        },
+        {
+          "step": 2,
+          "trigger": "价格重新站稳 89.44 上方",
+          "allocation": "30%",
+          "condition": "分钟级信号不弱于 hold，且未跌破止损"
+        },
+        {
+          "step": 3,
+          "trigger": "价格靠近 92.16 且信号继续增强",
+          "allocation": "剩余仓位（总目标 0%~10%）",
+          "condition": "仅在趋势延续时补足，避免一次性追高"
+        }
+      ],
+      "trailing_plan": {
+        "initial_stop": 80.02,
+        "after_tp1": {
+          "trigger": "触及 106.74",
+          "action": "减仓 30%~50%，并将止损抬到成本价附近"
+        },
+        "after_tp2": {
+          "trigger": "触及 115.53",
+          "action": "继续减仓，并将止损抬到 tp1 附近，采用移动止盈"
+        },
+        "failure_rule": "任意阶段跌破 80.02，优先退出，不做摊平。"
+      }
+    },
+    {
+      "symbol": "000776.SZ",
+      "last_close": 20.07,
+      "entry_zone": {
+        "low": 19.85,
+        "high": 20.15,
+        "style": "仅在回落到买入区间下沿附近考虑试仓"
+      },
+      "stop_loss": 19.47,
+      "take_profit_1": 21.07,
+      "take_profit_2": 21.68,
+      "action": "wait",
+      "action_text": "等待更优入场位置",
+      "position_hint": "0%~10%",
+      "confidence": "low",
+      "risk_reward": {
+        "tp1": 1.67,
+        "tp2": 2.68
+      },
+      "notes": [
+        "若跌破 19.47，视为本轮逻辑失效，优先止损。",
+        "若升至 21.07 附近，可考虑先兑现部分利润。",
+        "若升至 21.68 附近，可考虑继续减仓或移动止盈。"
+      ],
+      "intraday_confirmation": {
+        "signal": "hold",
+        "score": 0.12261042593991676
+      },
+      "final_action": "wait",
+      "final_action_text": "日线可跟踪，但分钟级未确认，优先等回踩",
+      "tranche_plan": [
+        {
+          "step": 1,
+          "trigger": "价格回落到 19.85~20.00",
+          "allocation": "40%",
+          "condition": "仅首笔试仓，观察量价是否稳定"
+        },
+        {
+          "step": 2,
+          "trigger": "价格重新站稳 20.00 上方",
+          "allocation": "30%",
+          "condition": "分钟级信号不弱于 hold，且未跌破止损"
+        },
+        {
+          "step": 3,
+          "trigger": "价格靠近 20.15 且信号继续增强",
+          "allocation": "剩余仓位（总目标 0%~10%）",
+          "condition": "仅在趋势延续时补足，避免一次性追高"
+        }
+      ],
+      "trailing_plan": {
+        "initial_stop": 19.47,
+        "after_tp1": {
+          "trigger": "触及 21.07",
+          "action": "减仓 30%~50%，并将止损抬到成本价附近"
+        },
+        "after_tp2": {
+          "trigger": "触及 21.68",
+          "action": "继续减仓，并将止损抬到 tp1 附近，采用移动止盈"
+        },
+        "failure_rule": "任意阶段跌破 19.47，优先退出，不做摊平。"
+      }
+    },
+    {
+      "symbol": "601166.SH",
+      "last_close": 18.52,
+      "entry_zone": {
+        "low": 18.32,
+        "high": 18.59,
+        "style": "仅在回落到买入区间下沿附近考虑试仓"
+      },
+      "stop_loss": 17.96,
+      "take_profit_1": 19.45,
+      "take_profit_2": 20.0,
+      "action": "wait",
+      "action_text": "等待更优入场位置",
+      "position_hint": "0%~10%",
+      "confidence": "low",
+      "risk_reward": {
+        "tp1": 1.66,
+        "tp2": 2.64
+      },
+      "notes": [
+        "若跌破 17.96，视为本轮逻辑失效，优先止损。",
+        "若升至 19.45 附近，可考虑先兑现部分利润。",
+        "若升至 20.00 附近，可考虑继续减仓或移动止盈。"
+      ],
+      "intraday_confirmation": {
+        "signal": "unknown",
+        "score": 0.0
+      },
+      "final_action": "avoid_chasing",
+      "final_action_text": "分钟级偏弱，避免追高或延后执行",
+      "tranche_plan": [
+        {
+          "step": 1,
+          "trigger": "价格回落到 18.32~18.45",
+          "allocation": "40%",
+          "condition": "仅首笔试仓，观察量价是否稳定"
+        },
+        {
+          "step": 2,
+          "trigger": "价格重新站稳 18.45 上方",
+          "allocation": "30%",
+          "condition": "分钟级信号不弱于 hold，且未跌破止损"
+        },
+        {
+          "step": 3,
+          "trigger": "价格靠近 18.59 且信号继续增强",
+          "allocation": "剩余仓位（总目标 0%~10%）",
+          "condition": "仅在趋势延续时补足，避免一次性追高"
+        }
+      ],
+      "trailing_plan": {
+        "initial_stop": 17.96,
+        "after_tp1": {
+          "trigger": "触及 19.45",
+          "action": "减仓 30%~50%，并将止损抬到成本价附近"
+        },
+        "after_tp2": {
+          "trigger": "触及 20.00",
+          "action": "继续减仓，并将止损抬到 tp1 附近，采用移动止盈"
+        },
+        "failure_rule": "任意阶段跌破 17.96，优先退出，不做摊平。"
+      }
+    }
+  ],
+  "holding_management_plan": [
+    {
+      "symbol": "300058.SZ",
+      "last_close": 16.51,
+      "stop_loss": 14.82,
+      "take_profit_1": 18.89,
+      "take_profit_2": 20.21,
+      "action": "hold_manage",
+      "action_text": "持有观察，按移动止盈规则管理",
+      "intraday_confirmation": {
+        "signal": "unknown",
+        "score": 0.0
+      }
+    },
+    {
+      "symbol": "600522.SH",
+      "last_close": 27.38,
+      "stop_loss": 24.09,
+      "take_profit_1": 32.31,
+      "take_profit_2": 35.59,
+      "action": "hold_manage",
+      "action_text": "持有观察，按移动止盈规则管理",
+      "intraday_confirmation": {
+        "signal": "unknown",
+        "score": 0.0
+      }
+    },
+    {
+      "symbol": "300394.SZ",
+      "last_close": 322.88,
+      "stop_loss": 284.13,
+      "take_profit_1": 381.0,
+      "take_profit_2": 419.74,
+      "action": "hold_manage",
+      "action_text": "持有观察，按移动止盈规则管理",
+      "intraday_confirmation": {
+        "signal": "unknown",
+        "score": 0.0
+      }
+    }
+  ],
+  "daily_action_list": [
+    {
+      "symbol": "300058.SZ",
+      "scope": "holding",
+      "action": "hold_manage",
+      "note": "持有观察，按移动止盈规则管理"
+    },
+    {
+      "symbol": "600522.SH",
+      "scope": "holding",
+      "action": "hold_manage",
+      "note": "持有观察，按移动止盈规则管理"
+    },
+    {
+      "symbol": "300394.SZ",
+      "scope": "holding",
+      "action": "hold_manage",
+      "note": "持有观察，按移动止盈规则管理"
+    },
+    {
+      "symbol": "600096.SH",
+      "scope": "watchlist",
+      "action": "wait",
+      "note": "日线可跟踪，但分钟级未确认，优先等回踩"
+    },
+    {
+      "symbol": "600703.SH",
+      "scope": "watchlist",
+      "action": "wait",
+      "note": "日线可跟踪，但分钟级未确认，优先等回踩"
+    },
+    {
+      "symbol": "002240.SZ",
+      "scope": "watchlist",
+      "action": "wait",
+      "note": "日线可跟踪，但分钟级未确认，优先等回踩"
+    },
+    {
+      "symbol": "601669.SH",
+      "scope": "watchlist",
+      "action": "wait",
+      "note": "日线可跟踪，但分钟级未确认，优先等回踩"
+    },
+    {
+      "symbol": "300142.SZ",
+      "scope": "watchlist",
+      "action": "avoid_chasing",
+      "note": "分钟级偏弱，避免追高或延后执行"
+    },
+    {
+      "symbol": "600031.SH",
+      "scope": "watchlist",
+      "action": "wait",
+      "note": "可按买入区间轻仓试探，确认后再补仓"
+    },
+    {
+      "symbol": "600196.SH",
+      "scope": "watchlist",
+      "action": "wait",
+      "note": "日线可跟踪，但分钟级未确认，优先等回踩"
+    },
+    {
+      "symbol": "000661.SZ",
+      "scope": "watchlist",
+      "action": "wait",
+      "note": "日线可跟踪，但分钟级未确认，优先等回踩"
+    },
+    {
+      "symbol": "000776.SZ",
+      "scope": "watchlist",
+      "action": "wait",
+      "note": "日线可跟踪，但分钟级未确认，优先等回踩"
+    },
+    {
+      "symbol": "601166.SH",
+      "scope": "watchlist",
+      "action": "avoid_chasing",
+      "note": "分钟级偏弱，避免追高或延后执行"
+    }
+  ],
+  "interpretation": [
+    "目标模式：return_first（收益优先）。",
+    "风险状态：UNKNOWN，执行建议：仅供研究参考。",
+    "允许开新仓，可按目标暴露逐步建仓。",
+    "重点观察前5：600096.SH, 600703.SH, 002240.SZ, 601669.SH, 300142.SZ。"
+  ],
+  "confidence": [
+    {
+      "symbol": "600096.SH",
+      "confidence": "LOW",
+      "score": 20.0,
+      "reasoning": [
+        "信号强度较高 (20/20)",
+        "样本外收益为负",
+        "参数稳定性不足",
+        "Gate 通过率高 (100%)",
+        "风险状态异常，建议暂停"
+      ]
+    },
+    {
+      "symbol": "600703.SH",
+      "confidence": "LOW",
+      "score": 17.22035308362544,
+      "reasoning": [
+        "信号强度较高 (17/20)",
+        "样本外收益为负",
+        "参数稳定性不足",
+        "Gate 通过率高 (100%)",
+        "风险状态异常，建议暂停"
+      ]
+    },
+    {
+      "symbol": "002240.SZ",
+      "confidence": "LOW",
+      "score": 15.144345039751848,
+      "reasoning": [
+        "信号强度较高 (15/20)",
+        "样本外收益为负",
+        "参数稳定性不足",
+        "Gate 通过率高 (100%)",
+        "风险状态异常，建议暂停"
+      ]
+    },
+    {
+      "symbol": "601669.SH",
+      "confidence": "LOW",
+      "score": 13.367852129583962,
+      "reasoning": [
+        "样本外收益为负",
+        "参数稳定性不足",
+        "Gate 通过率高 (100%)",
+        "风险状态异常，建议暂停"
+      ]
+    },
+    {
+      "symbol": "300142.SZ",
+      "confidence": "LOW",
+      "score": 4.381617485913704,
+      "reasoning": [
+        "样本外收益为负",
+        "参数稳定性不足",
+        "Gate 通过率高 (100%)",
+        "风险状态异常，建议暂停"
+      ]
+    },
+    {
+      "symbol": "600031.SH",
+      "confidence": "LOW",
+      "score": 3.6630774638905077,
+      "reasoning": [
+        "样本外收益为负",
+        "参数稳定性不足",
+        "Gate 通过率高 (100%)",
+        "风险状态异常，建议暂停"
+      ]
+    },
+    {
+      "symbol": "600196.SH",
+      "confidence": "LOW",
+      "score": 0.0,
+      "reasoning": [
+        "样本外收益为负",
+        "参数稳定性不足",
+        "Gate 通过率高 (100%)",
+        "风险状态异常，建议暂停"
+      ]
+    },
+    {
+      "symbol": "000661.SZ",
+      "confidence": "LOW",
+      "score": 0.0,
+      "reasoning": [
+        "样本外收益为负",
+        "参数稳定性不足",
+        "Gate 通过率高 (100%)",
+        "风险状态异常，建议暂停"
+      ]
+    },
+    {
+      "symbol": "000776.SZ",
+      "confidence": "LOW",
+      "score": 0.0,
+      "reasoning": [
+        "样本外收益为负",
+        "参数稳定性不足",
+        "Gate 通过率高 (100%)",
+        "风险状态异常，建议暂停"
+      ]
+    },
+    {
+      "symbol": "601166.SH",
+      "confidence": "LOW",
+      "score": 0.0,
+      "reasoning": [
+        "样本外收益为负",
+        "参数稳定性不足",
+        "Gate 通过率高 (100%)",
+        "风险状态异常，建议暂停"
+      ]
+    }
+  ]
+}

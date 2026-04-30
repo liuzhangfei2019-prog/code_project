@@ -1,0 +1,20 @@
+{
+  "best_params": {
+    "lookback": 40,
+    "top_n": 6,
+    "max_weight": 0.15,
+    "max_industry_weight": 1.0,
+    "industry_dev_cap": 1.0,
+    "rebalance_freq": "monthly",
+    "signal_mode": "mom_vol",
+    "signal_vol_lookback_days": 10,
+    "signal_vol_penalty": 0.5,
+    "enable_multifactor": false,
+    "signal_weight_momentum": 1.0,
+    "factor_weight_fundamental": 0.4,
+    "factor_weight_event": 0.2,
+    "factor_weight_alternative": 0.4,
+    "factor_weight_institutional": 0.3,
+    "factor_weight_chip": 0.2
+  }
+}

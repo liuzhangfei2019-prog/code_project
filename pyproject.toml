@@ -1,0 +1,48 @@
+[project]
+name = "quant-mvp"
+version = "0.1.0"
+description = "A股量化研究与回测平台：支持日线级别回测、参数网格搜索、Walk-forward 验证、压力测试和多因子选股"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.5",
+]
+quant = [
+  "tushare>=1.4",
+]
+ui = [
+  "streamlit>=1.44",
+]
+all = [
+  "tushare>=1.4",
+  "streamlit>=1.44",
+]
+
+[project.scripts]
+quant-mvp = "scripts.run_quant_mvp:main"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["quant_mvp*", "scripts*"]
+
+[tool.setuptools.package-data]
+quant_mvp = ["py.typed"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

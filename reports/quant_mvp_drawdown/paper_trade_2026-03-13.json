@@ -1,0 +1,80 @@
+{
+  "execution": {
+    "trade_date": "2026-03-13",
+    "submitted": 3,
+    "filled": 2,
+    "partial": 0,
+    "rejected": 1,
+    "cancelled": 0,
+    "total_buy_amount": 491928.24,
+    "total_sell_amount": 484095.03,
+    "total_fee": 534.85,
+    "cash_after": 491932.97,
+    "portfolio_value_after": 983614.97,
+    "orders": [
+      {
+        "order_id": "5dc15bc44d194b77",
+        "symbol": "600703.SH",
+        "side": "SELL",
+        "quantity": 26700,
+        "price": 18.14,
+        "status": "FILLED",
+        "filled_quantity": 26700,
+        "avg_fill_price": 18.1309,
+        "total_fee": 387.276,
+        "fills_count": 1,
+        "created_at": "2026-04-01T13:05:52.304397",
+        "updated_at": "2026-04-01T13:05:52.304428",
+        "reject_reason": "",
+        "cancel_reason": ""
+      },
+      {
+        "order_id": "daf27f959c374018",
+        "symbol": "600096.SH",
+        "side": "BUY",
+        "quantity": 11400,
+        "price": 43.13,
+        "status": "FILLED",
+        "filled_quantity": 11400,
+        "avg_fill_price": 43.1516,
+        "total_fee": 147.5785,
+        "fills_count": 1,
+        "created_at": "2026-04-01T13:05:52.304446",
+        "updated_at": "2026-04-01T13:05:52.304466",
+        "reject_reason": "",
+        "cancel_reason": ""
+      },
+      {
+        "order_id": "1e087dd194a04d87",
+        "symbol": "601669.SH",
+        "side": "BUY",
+        "quantity": 68400,
+        "price": 7.19,
+        "status": "REJECTED",
+        "filled_quantity": 0,
+        "avg_fill_price": 0.0,
+        "total_fee": 0.0,
+        "fills_count": 0,
+        "created_at": "2026-04-01T13:05:52.304480",
+        "updated_at": "2026-04-01T13:05:52.304488",
+        "reject_reason": "资金不足: 需要 492189.44，可用 491932.97",
+        "cancel_reason": ""
+      }
+    ],
+    "errors": [
+      "601669.SH 被拒: 资金不足: 需要 492189.44，可用 491932.97"
+    ]
+  },
+  "logs": [
+    {
+      "timestamp": "2026-04-01T13:05:52.304362",
+      "level": "INFO",
+      "message": "调仓计划: 3 笔交易"
+    },
+    {
+      "timestamp": "2026-04-01T13:05:52.304491",
+      "level": "WARN",
+      "message": "订单被拒: 601669.SH - 资金不足: 需要 492189.44，可用 491932.97"
+    }
+  ]
+}

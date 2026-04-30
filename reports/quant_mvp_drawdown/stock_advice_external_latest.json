@@ -1,0 +1,83 @@
+{
+  "output_level": "external",
+  "generated_at": "2026-04-01T13:09:00.737804",
+  "disclaimer": "免责声明：本内容由量化模型自动生成，仅供研究参考，不构成投资建议。过往回测表现不代表未来收益，投资有风险，入市需谨慎。本系统输出为统一模型结果，非个性化投资顾问服务。",
+  "risk_level": "high",
+  "risk_state": "UNKNOWN",
+  "recommendation": "仅供研究参考",
+  "allow_new_positions": true,
+  "action_summary": [
+    {
+      "symbol": "600522.SH",
+      "action": "hold_manage",
+      "scope": "holding"
+    },
+    {
+      "symbol": "300058.SZ",
+      "action": "hold_manage",
+      "scope": "holding"
+    },
+    {
+      "symbol": "300394.SZ",
+      "action": "hold_manage",
+      "scope": "holding"
+    },
+    {
+      "symbol": "300418.SZ",
+      "action": "hold_manage",
+      "scope": "holding"
+    },
+    {
+      "symbol": "601166.SH",
+      "action": "avoid_chasing",
+      "scope": "watchlist"
+    },
+    {
+      "symbol": "002240.SZ",
+      "action": "wait",
+      "scope": "watchlist"
+    },
+    {
+      "symbol": "601669.SH",
+      "action": "wait",
+      "scope": "watchlist"
+    },
+    {
+      "symbol": "600196.SH",
+      "action": "wait",
+      "scope": "watchlist"
+    },
+    {
+      "symbol": "600096.SH",
+      "action": "wait",
+      "scope": "watchlist"
+    },
+    {
+      "symbol": "000661.SZ",
+      "action": "wait",
+      "scope": "watchlist"
+    },
+    {
+      "symbol": "600031.SH",
+      "action": "wait",
+      "scope": "watchlist"
+    },
+    {
+      "symbol": "000776.SZ",
+      "action": "wait",
+      "scope": "watchlist"
+    },
+    {
+      "symbol": "600703.SH",
+      "action": "wait",
+      "scope": "watchlist"
+    }
+  ],
+  "performance_summary": {
+    "direction": "positive",
+    "risk_adjusted": "acceptable"
+  },
+  "approval": {
+    "status": "pending"
+  }
+}

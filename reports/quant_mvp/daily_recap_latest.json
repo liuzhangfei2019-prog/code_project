@@ -1,0 +1,16 @@
+{
+  "date": "2026-04-30",
+  "risk_state": "NORMAL",
+  "allow_new_positions": true,
+  "target_exposure": 0.8,
+  "recommendation": "中性置信",
+  "runtime_status": "warning",
+  "submitted_orders": 16,
+  "filled_orders": 9,
+  "rejected_orders": 7,
+  "portfolio_value_after": 709405.62,
+  "reconciliation_clean": false,
+  "reconciliation_over": 0,
+  "reconciliation_under": 0,
+  "reconciliation_unexpected": 7
+}

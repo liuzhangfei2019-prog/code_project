@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+pytest-cache-files-*/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Build / packaging
+build/
+dist/
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# Spark / Hadoop local
+metastore_db/
+spark-warehouse/
+derby.log
+
+# Logs
+*.log
+
+# Quant MVP generated data
+data/quant_mvp/**/*.csv
+
+# Quant MVP generated reports (keep only latest key artifacts)
+reports/quant_mvp/**
+!reports/quant_mvp/
+!reports/quant_mvp/*latest*
+!reports/quant_mvp/run_registry.csv
+!reports/quant_mvp/param_freeze_state.json
+!reports/quant_mvp/daily_pipeline_latest/
+!reports/quant_mvp/daily_pipeline_latest/**

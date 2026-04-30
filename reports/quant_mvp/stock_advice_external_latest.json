@@ -1,0 +1,133 @@
+{
+  "output_level": "external",
+  "generated_at": "2026-04-30T08:40:40.743039",
+  "disclaimer": "免责声明：本内容由量化模型自动生成，仅供研究参考，不构成投资建议。过往回测表现不代表未来收益，投资有风险，入市需谨慎。本系统输出为统一模型结果，非个性化投资顾问服务。",
+  "risk_level": "very_high",
+  "risk_state": "NORMAL",
+  "recommendation": "中性置信",
+  "allow_new_positions": true,
+  "action_summary": [
+    {
+      "symbol": "002709.SZ",
+      "action": "hold_manage",
+      "scope": "holding"
+    },
+    {
+      "symbol": "002384.SZ",
+      "action": "tighten_stop",
+      "scope": "holding"
+    },
+    {
+      "symbol": "601318.SH",
+      "action": "tighten_stop",
+      "scope": "holding"
+    },
+    {
+      "symbol": "300750.SZ",
+      "action": "hold_manage",
+      "scope": "holding"
+    },
+    {
+      "symbol": "600030.SH",
+      "action": "hold_manage",
+      "scope": "holding"
+    },
+    {
+      "symbol": "600487.SH",
+      "action": "tighten_stop",
+      "scope": "holding"
+    },
+    {
+      "symbol": "301308.SZ",
+      "action": "hold_manage",
+      "scope": "holding"
+    },
+    {
+      "symbol": "000988.SZ",
+      "action": "hold_manage",
+      "scope": "holding"
+    },
+    {
+      "symbol": "002384.SZ",
+      "action": "avoid_chasing",
+      "scope": "watchlist"
+    },
+    {
+      "symbol": "002281.SZ",
+      "action": "avoid_chasing",
+      "scope": "watchlist"
+    },
+    {
+      "symbol": "600487.SH",
+      "action": "avoid_chasing",
+      "scope": "watchlist"
+    },
+    {
+      "symbol": "601869.SH",
+      "action": "avoid_chasing",
+      "scope": "watchlist"
+    },
+    {
+      "symbol": "603083.SH",
+      "action": "avoid_chasing",
+      "scope": "watchlist"
+    },
+    {
+      "symbol": "002709.SZ",
+      "action": "avoid_chasing",
+      "scope": "watchlist"
+    },
+    {
+      "symbol": "601318.SH",
+      "action": "avoid_chasing",
+      "scope": "watchlist"
+    },
+    {
+      "symbol": "002407.SZ",
+      "action": "avoid_chasing",
+      "scope": "watchlist"
+    },
+    {
+      "symbol": "300476.SZ",
+      "action": "avoid_chasing",
+      "scope": "watchlist"
+    },
+    {
+      "symbol": "300308.SZ",
+      "action": "avoid_chasing",
+      "scope": "watchlist"
+    },
+    {
+      "symbol": "002475.SZ",
+      "action": "avoid_chasing",
+      "scope": "watchlist"
+    },
+    {
+      "symbol": "600105.SH",
+      "action": "avoid_chasing",
+      "scope": "watchlist"
+    },
+    {
+      "symbol": "601138.SH",
+      "action": "avoid_chasing",
+      "scope": "watchlist"
+    },
+    {
+      "symbol": "600522.SH",
+      "action": "avoid_chasing",
+      "scope": "watchlist"
+    },
+    {
+      "symbol": "000988.SZ",
+      "action": "avoid_chasing",
+      "scope": "watchlist"
+    }
+  ],
+  "performance_summary": {
+    "direction": "positive",
+    "risk_adjusted": "acceptable"
+  },
+  "approval": {
+    "status": "pending"
+  }
+}

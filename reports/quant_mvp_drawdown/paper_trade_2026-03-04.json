@@ -1,0 +1,41 @@
+{
+  "execution": {
+    "trade_date": "2026-03-04",
+    "submitted": 1,
+    "filled": 1,
+    "partial": 0,
+    "rejected": 0,
+    "cancelled": 0,
+    "total_buy_amount": 998499.15,
+    "total_sell_amount": 0.0,
+    "total_fee": 299.55,
+    "cash_after": 1201.3,
+    "portfolio_value_after": 999202.3,
+    "orders": [
+      {
+        "order_id": "7c1766c229b249a5",
+        "symbol": "600096.SH",
+        "side": "BUY",
+        "quantity": 24300,
+        "price": 41.07,
+        "status": "FILLED",
+        "filled_quantity": 24300,
+        "avg_fill_price": 41.0905,
+        "total_fee": 299.5497,
+        "fills_count": 1,
+        "created_at": "2026-04-01T13:03:34.413901",
+        "updated_at": "2026-04-01T13:03:34.413932",
+        "reject_reason": "",
+        "cancel_reason": ""
+      }
+    ],
+    "errors": []
+  },
+  "logs": [
+    {
+      "timestamp": "2026-04-01T13:03:34.413866",
+      "level": "INFO",
+      "message": "调仓计划: 1 笔交易"
+    }
+  ]
+}

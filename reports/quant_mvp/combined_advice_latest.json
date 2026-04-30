@@ -1,0 +1,74 @@
+{
+  "run_id": "20260323_194705",
+  "generated_at": "2026-03-23 19:47:05",
+  "objective": "return_first",
+  "source_files": {
+    "pipeline_summary": "reports/quant_mvp/daily_pipeline_latest/pipeline_summary.json",
+    "stock_advice": "reports/quant_mvp/stock_advice_latest.json",
+    "intraday_advice": "reports/quant_mvp/intraday_advice_latest.json"
+  },
+  "core_view": {
+    "risk_state": "STOP",
+    "recommendation": "暂停交易",
+    "allow_new_positions": false,
+    "target_exposure": 0.0
+  },
+  "pipeline": {
+    "decision": "PASS",
+    "final_eval_tag": "initial",
+    "annual_return": 0.49997999335279886,
+    "max_drawdown": -0.1778542582484336,
+    "sharpe": 1.80083698179038
+  },
+  "benchmark_excess": [
+    {
+      "benchmark_code": "399300.SZ",
+      "benchmark_total_return": 0.3046478449583596,
+      "benchmark_annual_return": 0.1337112513772818,
+      "excess_total_return": 1.0565560368856415,
+      "excess_annual_return": 0.36626874197551706,
+      "points": 535
+    },
+    {
+      "benchmark_code": "000905.SH",
+      "benchmark_total_return": 0.3755072460713884,
+      "benchmark_annual_return": 0.1623636886303168,
+      "excess_total_return": 0.9856966357726127,
+      "excess_annual_return": 0.33761630472248205,
+      "points": 535
+    }
+  ],
+  "stock_advice": {
+    "asof": "2026-03-23",
+    "watchlist_size": 15,
+    "holdings_size": 8,
+    "top5_watchlist": [
+      "000988.SZ",
+      "002384.SZ",
+      "002594.SZ",
+      "688525.SH",
+      "300014.SZ"
+    ]
+  },
+  "capacity_summary": {
+    "status": "unavailable",
+    "safe_capacity": 0.0,
+    "p50": 0.0,
+    "p75": 0.0
+  },
+  "intraday_advice": {
+    "generated_at": "2026-03-23T19:44:40",
+    "frequency": "15m",
+    "data_ok_count": 15,
+    "top3_signals": [
+      "300085.SZ:buy:0.1061",
+      "688525.SH:hold:0.0641",
+      "300750.SZ:hold:0.0250"
+    ]
+  },
+  "action_items": [
+    "总体建议：维持现有仓位，等待更强信号。",
+    "日线重点观察：000988.SZ, 002384.SZ, 002594.SZ, 688525.SH, 300014.SZ。",
+    "分钟级偏多信号：300085.SZ（分批执行，避免一次性冲击成本）。"
+  ]
+}

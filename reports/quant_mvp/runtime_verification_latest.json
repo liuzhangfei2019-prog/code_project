@@ -1,0 +1,59 @@
+{
+  "check_date": "2026-04-30",
+  "overall_status": "warning",
+  "drift_status": "warning",
+  "factor_health": "degraded",
+  "alerts": [
+    "[WARNING] 策略漂移警告: 近60日夏普=-0.79 vs 基线=0.83, 偏离率=195.8%",
+    "[WARNING] 以下因子无效: 动量, 低波动"
+  ],
+  "strategy_drift": {
+    "check_date": "2026-04-30",
+    "rolling_sharpe": -0.7915,
+    "rolling_return": -0.042424,
+    "rolling_max_dd": -0.130963,
+    "baseline_sharpe": 0.8264087028052894,
+    "sharpe_drift_ratio": 1.9577,
+    "is_drifted": true,
+    "verdict": "策略漂移警告: 近60日夏普=-0.79 vs 基线=0.83, 偏离率=195.8%"
+  },
+  "position_utilization": {
+    "check_date": "2026-04-30",
+    "current_position_count": 7,
+    "target_position_count": 7,
+    "utilization_ratio": 1.0,
+    "cash_ratio": 0.3491,
+    "avg_holding_days": 0.0,
+    "is_underutilized": false,
+    "verdict": "仓位正常: 7/7 (利用率=100%)"
+  },
+  "ic_tracking": [
+    {
+      "date": "2026-04-30",
+      "factor_name": "动量",
+      "ic": -0.031569,
+      "ic_ir": -0.1446,
+      "positive_ic_ratio": 0.4615,
+      "num_periods": 117,
+      "is_effective": false
+    },
+    {
+      "date": "2026-04-30",
+      "factor_name": "低波动",
+      "ic": -0.005968,
+      "ic_ir": -0.0295,
+      "positive_ic_ratio": 0.4701,
+      "num_periods": 117,
+      "is_effective": false
+    },
+    {
+      "date": "2026-04-30",
+      "factor_name": "短期反转",
+      "ic": 0.034086,
+      "ic_ir": 0.202,
+      "positive_ic_ratio": 0.6068,
+      "num_periods": 117,
+      "is_effective": true
+    }
+  ]
+}

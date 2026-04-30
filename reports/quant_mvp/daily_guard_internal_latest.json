@@ -1,0 +1,61 @@
+{
+  "output_level": "internal",
+  "generated_at": "2026-04-30T08:40:11.856438",
+  "disclaimer": "仅供内部研究使用，不得直接用于对外投资建议。",
+  "risk_state": "NORMAL",
+  "recommendation": "中性置信",
+  "allow_new_positions": true,
+  "strategy_metrics": {
+    "total_return": 1.1516290160505762,
+    "annual_return": 0.134511093790201,
+    "max_drawdown": -0.3225556096612604,
+    "sharpe": 0.8264087028052894
+  },
+  "params": {
+    "lookback": 60,
+    "top_n": 7,
+    "max_weight": 0.095,
+    "max_industry_weight": 0.285,
+    "industry_dev_cap": 0.1,
+    "rebalance_freq": "weekly",
+    "signal_mode": "mom_vol",
+    "signal_vol_lookback_days": 20,
+    "signal_vol_penalty": 1.0,
+    "fee_rate": 0.0003,
+    "stamp_duty_rate": 0.0005,
+    "slippage_rate": 0.0005,
+    "impact_coeff": 0.0005,
+    "impact_power": 1.2,
+    "impact_adv_lookback_days": 20,
+    "impact_adv_exponent": 0.5,
+    "impact_adv_scale": 1.0,
+    "impact_max_multiplier": 5.0,
+    "max_adv_participation": 0.2,
+    "lot_size": 100,
+    "max_turnover_per_rebalance": 0.35,
+    "target_vol_annual": 0.3,
+    "vol_lookback_days": 20,
+    "min_exposure": 0.2,
+    "max_exposure": 1.0,
+    "drawdown_soft_threshold": -0.12,
+    "drawdown_soft_exposure": 0.75,
+    "drawdown_hard_threshold": -0.22,
+    "drawdown_hard_exposure": 0.45,
+    "enable_trend_filter": false,
+    "trend_ma_days": 60
+  },
+  "engine_config": {
+    "lookback_days": 60,
+    "top_n": 7,
+    "rebalance_frequency": "weekly"
+  },
+  "suitability": {
+    "is_suitable": false,
+    "risk_level": "very_high",
+    "warnings": [
+      "策略最大回撤 -32.3% 超过您的承受上限 -30.0%"
+    ],
+    "adjustments": [],
+    "disclaimer": "本建议由量化模型自动生成，仅供研究参考，不构成个人化投资建议。模型基于历史数据回测，过往表现不代表未来收益。投资者应根据自身风险承受能力独立做出投资决策，并承担相应的投资风险。"
+  }
+}

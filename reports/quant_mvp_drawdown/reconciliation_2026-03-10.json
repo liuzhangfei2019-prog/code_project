@@ -1,0 +1,16 @@
+{
+  "trade_date": "2026-03-10",
+  "is_clean": true,
+  "total_matched": 0,
+  "total_over": 0,
+  "total_under": 0,
+  "total_unexpected": 0,
+  "items": [],
+  "order_summary": {
+    "total": 1,
+    "filled": 1,
+    "partial": 0,
+    "rejected": 0,
+    "cancelled": 0
+  }
+}

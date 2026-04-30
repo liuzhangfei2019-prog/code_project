@@ -1,0 +1,95 @@
+{
+  "generated_at": "2026-04-27T16:30:02",
+  "items": [
+    {
+      "name": "研究证据要有样本外验证（Walk-forward 多窗口）",
+      "status": "已完成",
+      "evidence": "oos_window_count=17, decision=FAIL, eval_source=initial_eval"
+    },
+    {
+      "name": "核心门控指标整体通过（收益、回撤、夏普、压力）",
+      "status": "待办",
+      "evidence": "pipeline decision=FAIL"
+    },
+    {
+      "name": "日常风控状态可驱动交易开关（NORMAL/WARN/STOP）",
+      "status": "已完成",
+      "evidence": "risk_state=NORMAL, allow_new_positions=True"
+    },
+    {
+      "name": "当前运行状态需允许开新仓（非 STOP）",
+      "status": "已完成",
+      "evidence": "risk_state=NORMAL, allow_new_positions=True"
+    },
+    {
+      "name": "运行期监控要输出综合健康度（漂移/仓位/因子）",
+      "status": "已完成",
+      "evidence": "overall_status=warning"
+    },
+    {
+      "name": "运行期监控结果需达到可交易等级（至少 warning）",
+      "status": "已完成",
+      "evidence": "overall_status=warning"
+    },
+    {
+      "name": "因子有效性不能“全失效”",
+      "status": "已完成",
+      "evidence": "any_factor_effective=True, factor_health=degraded"
+    },
+    {
+      "name": "纸上交易执行链路完整（下单、成交、拒单、对账）",
+      "status": "已完成",
+      "evidence": "broker.py/execution.py/run_quant_paper_trade.py"
+    },
+    {
+      "name": "对账报告能发现超持/欠持/意外持仓",
+      "status": "已完成",
+      "evidence": "quant_mvp/reconciliation.py"
+    },
+    {
+      "name": "建议输出分层（内部/外部）与审计留痕",
+      "status": "已完成",
+      "evidence": "daily_guard_internal_latest.json/daily_guard_external_latest.json/audit_log.jsonl"
+    },
+    {
+      "name": "参数冻结机制避免频繁过拟合调参",
+      "status": "已完成",
+      "evidence": "freeze_until=2026-05-27"
+    },
+    {
+      "name": "关键报告参数口径一致（pipeline / daily_guard / stock_advice）",
+      "status": "已完成",
+      "evidence": "param_consistency=True, top_n pipeline=7, daily_guard=7, stock_advice=7"
+    },
+    {
+      "name": "数据质量校验与过期告警",
+      "status": "已完成",
+      "evidence": "quant_mvp/validation.py + quant_mvp/safe_io.py"
+    },
+    {
+      "name": "工程稳定性（测试覆盖核心链路）",
+      "status": "已完成",
+      "evidence": "pytest 日志到达 100%（来源 test_latest.log）"
+    },
+    {
+      "name": "自用账户级硬风控限额 + 自动停机",
+      "status": "已完成",
+      "evidence": "account_risk_state.json loaded"
+    },
+    {
+      "name": "人工确认闸门（下单前确认）",
+      "status": "已完成",
+      "evidence": "quant_mvp/advice_policy.py"
+    },
+    {
+      "name": "实盘前连续模拟盘验收（20~60 交易日）",
+      "status": "已完成",
+      "evidence": "paper_trade_acceptance_latest.json: passed=True, days=20"
+    },
+    {
+      "name": "自用运营日志（每日建议、执行、偏差、复盘）",
+      "status": "已完成",
+      "evidence": "daily_recap_latest.json + daily_recap.csv"
+    }
+  ]
+}

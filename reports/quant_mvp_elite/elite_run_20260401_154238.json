@@ -1,0 +1,50 @@
+{
+  "run_date": "20260401_154238",
+  "period": {
+    "start": "2021-01-01",
+    "end": "2026-03-31"
+  },
+  "symbols_count": 100,
+  "universe_mode": "dynamic",
+  "config": {
+    "lookback_days": 40,
+    "top_n": 5,
+    "max_weight_per_stock": 0.12,
+    "max_industry_weight": 0.45,
+    "industry_dev_cap": 0.35,
+    "rebalance_frequency": "monthly",
+    "signal_mode": "mom_vol",
+    "signal_vol_penalty": 0.5,
+    "enable_trend_filter": true,
+    "trend_ma_days": 60,
+    "enable_regime_filter": true,
+    "regime_bear_exposure": 0.28,
+    "regime_neutral_exposure": 0.6,
+    "enable_mean_reversion": true,
+    "mean_reversion_weight": 0.2,
+    "enable_multifactor": true,
+    "target_vol_annual": 0.14,
+    "drawdown_soft_threshold": -0.07,
+    "drawdown_hard_threshold": -0.13,
+    "max_turnover_per_rebalance": 0.38,
+    "slippage_rate": 0.001,
+    "max_adv_participation": 0.2
+  },
+  "performance": {
+    "total_return": 0.5637314559937197,
+    "annual_return": 0.07746512876629774,
+    "max_drawdown": -0.2044992278350526,
+    "sharpe": 0.6885805023646044,
+    "sortino": 0.9084147140624916,
+    "calmar": 0.3788040159681213,
+    "max_consecutive_loss_days": 10,
+    "turnover": 21.820047369999997
+  },
+  "benchmark": {
+    "code": "399300.SZ",
+    "total_return": -0.15522258110205256,
+    "excess_total_return": 0.43658057857145394,
+    "information_ratio": 0.4506968243807456
+  },
+  "capacity_estimate": 23805292.369344
+}
