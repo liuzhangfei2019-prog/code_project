@@ -1,16 +1,16 @@
 {
-  "date": "2026-04-30",
+  "date": "2026-05-20",
   "risk_state": "NORMAL",
   "allow_new_positions": true,
   "target_exposure": 0.8,
-  "recommendation": "中性置信",
+  "recommendation": "中高置信",
   "runtime_status": "warning",
-  "submitted_orders": 16,
-  "filled_orders": 9,
-  "rejected_orders": 7,
-  "portfolio_value_after": 709405.62,
+  "submitted_orders": 18,
+  "filled_orders": 6,
+  "rejected_orders": 12,
+  "portfolio_value_after": 673183.26,
   "reconciliation_clean": false,
   "reconciliation_over": 0,
   "reconciliation_under": 0,
-  "reconciliation_unexpected": 7
+  "reconciliation_unexpected": 12
 }

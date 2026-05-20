@@ -153,14 +153,17 @@ def _window_drawdown(equity_curve: list[float], window_days: int) -> float:
 def _risk_state(
     *,
     recent_sharpe: float,
-    medium_sharpe: float,
     recent_drawdown: float,
     warn_sharpe: float,
     stop_sharpe: float,
     warn_drawdown: float,
     stop_drawdown: float,
+    medium_sharpe: float | None = None,
 ) -> str:
     """根据阈值输出风险状态。"""
+
+    if medium_sharpe is None:
+        medium_sharpe = recent_sharpe
 
     # STOP 仅由硬回撤阈值触发；夏普恶化先降级到 WARN，减少短窗噪声造成的频繁停机。
     if recent_drawdown <= stop_drawdown:

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-04-27T16:30:02",
+  "generated_at": "2026-05-18T16:30:01",
   "window": {
     "min_days": 20,
     "target_days": 60,
@@ -8,15 +8,15 @@
   },
   "summary": {
     "passed": false,
-    "consecutive_days": 24,
+    "consecutive_days": 36,
     "has_execution_reconciliation_chain": true,
-    "avg_reject_ratio": 0.06965811965811965,
-    "reconciliation_clean_ratio": 0.7916666666666666
+    "avg_reject_ratio": 0.2617575041917147,
+    "reconciliation_clean_ratio": 0.5277777777777778
   },
   "checks": {
     "days": true,
     "chain": true,
-    "reject_ratio": true,
+    "reject_ratio": false,
     "reconciliation_clean_ratio": false
   },
   "daily_rows": [
@@ -280,6 +280,138 @@
       "partial": 0,
       "rejected": 5,
       "reject_ratio": 0.38461538461538464,
+      "recon_clean": false,
+      "has_execution": true,
+      "has_reconciliation": true
+    },
+    {
+      "date": "2026-04-27",
+      "submitted": 10,
+      "filled": 5,
+      "partial": 0,
+      "rejected": 5,
+      "reject_ratio": 0.5,
+      "recon_clean": false,
+      "has_execution": true,
+      "has_reconciliation": true
+    },
+    {
+      "date": "2026-04-28",
+      "submitted": 11,
+      "filled": 6,
+      "partial": 0,
+      "rejected": 5,
+      "reject_ratio": 0.45454545454545453,
+      "recon_clean": false,
+      "has_execution": true,
+      "has_reconciliation": true
+    },
+    {
+      "date": "2026-04-29",
+      "submitted": 16,
+      "filled": 9,
+      "partial": 0,
+      "rejected": 7,
+      "reject_ratio": 0.4375,
+      "recon_clean": false,
+      "has_execution": true,
+      "has_reconciliation": true
+    },
+    {
+      "date": "2026-04-30",
+      "submitted": 19,
+      "filled": 9,
+      "partial": 0,
+      "rejected": 10,
+      "reject_ratio": 0.5263157894736842,
+      "recon_clean": false,
+      "has_execution": true,
+      "has_reconciliation": true
+    },
+    {
+      "date": "2026-05-06",
+      "submitted": 20,
+      "filled": 8,
+      "partial": 0,
+      "rejected": 12,
+      "reject_ratio": 0.6,
+      "recon_clean": false,
+      "has_execution": true,
+      "has_reconciliation": true
+    },
+    {
+      "date": "2026-05-07",
+      "submitted": 19,
+      "filled": 8,
+      "partial": 0,
+      "rejected": 11,
+      "reject_ratio": 0.5789473684210527,
+      "recon_clean": false,
+      "has_execution": true,
+      "has_reconciliation": true
+    },
+    {
+      "date": "2026-05-08",
+      "submitted": 15,
+      "filled": 5,
+      "partial": 0,
+      "rejected": 10,
+      "reject_ratio": 0.6666666666666666,
+      "recon_clean": false,
+      "has_execution": true,
+      "has_reconciliation": true
+    },
+    {
+      "date": "2026-05-11",
+      "submitted": 12,
+      "filled": 2,
+      "partial": 0,
+      "rejected": 10,
+      "reject_ratio": 0.8333333333333334,
+      "recon_clean": false,
+      "has_execution": true,
+      "has_reconciliation": true
+    },
+    {
+      "date": "2026-05-12",
+      "submitted": 12,
+      "filled": 2,
+      "partial": 0,
+      "rejected": 10,
+      "reject_ratio": 0.8333333333333334,
+      "recon_clean": false,
+      "has_execution": true,
+      "has_reconciliation": true
+    },
+    {
+      "date": "2026-05-13",
+      "submitted": 12,
+      "filled": 2,
+      "partial": 0,
+      "rejected": 10,
+      "reject_ratio": 0.8333333333333334,
+      "recon_clean": false,
+      "has_execution": true,
+      "has_reconciliation": true
+    },
+    {
+      "date": "2026-05-14",
+      "submitted": 16,
+      "filled": 5,
+      "partial": 0,
+      "rejected": 11,
+      "reject_ratio": 0.6875,
+      "recon_clean": false,
+      "has_execution": true,
+      "has_reconciliation": true
+    },
+    {
+      "date": "2026-05-15",
+      "submitted": 15,
+      "filled": 3,
+      "partial": 0,
+      "rejected": 12,
+      "reject_ratio": 0.8,
       "recon_clean": false,
       "has_execution": true,
       "has_reconciliation": true

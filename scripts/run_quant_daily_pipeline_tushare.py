@@ -1930,7 +1930,8 @@ def main() -> None:
 
     real_positions_paths: dict[str, str] = {}
     positions_file = Path(args.positions_file)
-    if args.run_real_positions and positions_file.exists():
+    positions_db = report_dir / "quant_state.sqlite"
+    if args.run_real_positions and (positions_db.exists() or positions_file.exists()):
         real_positions_cmd = [
             sys.executable,
             "scripts/run_quant_real_positions_tushare.py",

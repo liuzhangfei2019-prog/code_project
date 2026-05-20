@@ -1,39 +1,40 @@
 {
-  "run_id": "20260430_153021",
-  "asof": "2026-04-30",
+  "run_id": "20260507_104333",
+  "asof": "2026-05-07",
   "risk_state": "NORMAL",
-  "recommendation": "中性置信",
+  "recommendation": "中高置信",
   "positions_file": "/opt/pyproject/quant/reports/quant_mvp/real_positions.json",
   "realtime_quote_enabled": true,
   "realtime_quote_source": "sina",
   "realtime_quote_hit_count": 1,
-  "total_market_value": 17497.0,
-  "total_pnl": 1197.0,
+  "total_market_value": 18134.0,
+  "total_pnl": 1834.0,
   "tracked_positions": [
     {
       "symbol": "603083.SH",
       "shares": 100,
       "cost_price": 163.0,
-      "current_price": 174.97,
-      "market_value": 17497.0,
-      "pnl": 1197.0,
-      "pnl_pct": 0.0734,
-      "stop_loss": 150.22,
-      "take_profit_1": 201.44,
-      "take_profit_2": 221.92,
-      "distance_to_stop_pct": -0.1415,
-      "distance_to_take_profit_1_pct": 0.1513,
-      "distance_to_take_profit_2_pct": 0.2683,
+      "current_price": 181.34,
+      "market_value": 18134.0,
+      "pnl": 1834.0,
+      "pnl_pct": 0.1125,
+      "stop_loss": 157.71,
+      "take_profit_1": 211.48,
+      "take_profit_2": 232.99,
+      "distance_to_stop_pct": -0.1303,
+      "distance_to_take_profit_1_pct": 0.1662,
+      "distance_to_take_profit_2_pct": 0.2848,
       "risk_alert": "正常跟踪",
       "intraday_confirmation": {
         "signal": "hold",
-        "score": -0.03995845858322905
+        "score": -0.02221473629576109
       },
       "action": "hold_manage",
       "action_text": "暂时继续持有，按移动止盈规则管理。",
       "opened_at": "",
       "note": "",
-      "price_source": "realtime_quote"
+      "price_source": "realtime_quote",
+      "risk_point_source": "stock_advice_or_default"
     }
   ],
   "daily_action_list": [

@@ -5,7 +5,6 @@
 
 from __future__ import annotations
 
-import csv
 import json
 import logging
 import subprocess
@@ -14,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from .safe_io import atomic_write_text, atomic_write_json
+from . import sqlite_store
 
 logger = logging.getLogger(__name__)
 
@@ -100,33 +100,20 @@ def save_formatted_run(
     atomic_write_text(md_path, "\n".join(md_lines))
     atomic_write_json(json_path, payload)
 
-    registry = out_dir / "run_registry.csv"
-    exists = registry.exists()
-    with registry.open("a", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(
-            f,
-            fieldnames=[
-                "run_id",
-                "run_prefix",
-                "title",
-                "created_at",
-                "md_path",
-                "json_path",
-                "summary_json",
+    with sqlite_store.state_connection(out_dir) as conn:
+        sqlite_store.import_run_registry(
+            conn,
+            [
+                {
+                    "run_id": final_run_id,
+                    "run_prefix": run_prefix,
+                    "title": title,
+                    "created_at": datetime.now().isoformat(timespec="seconds"),
+                    "md_path": str(md_path),
+                    "json_path": str(json_path),
+                    "summary_json": json.dumps(summary, ensure_ascii=False),
+                }
             ],
-        )
-        if not exists:
-            writer.writeheader()
-        writer.writerow(
-            {
-                "run_id": final_run_id,
-                "run_prefix": run_prefix,
-                "title": title,
-                "created_at": datetime.now().isoformat(timespec="seconds"),
-                "md_path": str(md_path),
-                "json_path": str(json_path),
-                "summary_json": json.dumps(summary, ensure_ascii=False),
-            }
         )
 
     return {"md": md_path, "json": json_path}

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from quant_mvp.webui_data import load_json_safe, update_task_record  # noqa: E402
+from quant_mvp.webui_data import reconcile_task_record, update_task_record  # noqa: E402
 
 
 def parse_args() -> argparse.Namespace:
@@ -29,7 +29,7 @@ def main() -> int:
 
     args = parse_args()
     task_file = Path(args.task_file)
-    payload = load_json_safe(task_file)
+    payload = reconcile_task_record(task_file)
     if not payload:
         return 2
 

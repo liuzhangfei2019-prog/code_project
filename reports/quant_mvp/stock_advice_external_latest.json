@@ -1,19 +1,24 @@
 {
   "output_level": "external",
-  "generated_at": "2026-04-30T08:40:40.743039",
+  "generated_at": "2026-05-20T06:44:13.907549",
   "disclaimer": "免责声明：本内容由量化模型自动生成，仅供研究参考，不构成投资建议。过往回测表现不代表未来收益，投资有风险，入市需谨慎。本系统输出为统一模型结果，非个性化投资顾问服务。",
   "risk_level": "very_high",
   "risk_state": "NORMAL",
-  "recommendation": "中性置信",
+  "recommendation": "中高置信",
   "allow_new_positions": true,
   "action_summary": [
     {
-      "symbol": "002709.SZ",
-      "action": "hold_manage",
+      "symbol": "002281.SZ",
+      "action": "tighten_stop",
       "scope": "holding"
     },
     {
       "symbol": "002384.SZ",
+      "action": "tighten_stop",
+      "scope": "holding"
+    },
+    {
+      "symbol": "000988.SZ",
       "action": "tighten_stop",
       "scope": "holding"
     },
@@ -23,7 +28,12 @@
       "scope": "holding"
     },
     {
-      "symbol": "300750.SZ",
+      "symbol": "688012.SH",
+      "action": "hold_manage",
+      "scope": "holding"
+    },
+    {
+      "symbol": "002407.SZ",
       "action": "hold_manage",
       "scope": "holding"
     },
@@ -33,19 +43,9 @@
       "scope": "holding"
     },
     {
-      "symbol": "600487.SH",
-      "action": "tighten_stop",
-      "scope": "holding"
-    },
-    {
-      "symbol": "301308.SZ",
-      "action": "hold_manage",
-      "scope": "holding"
-    },
-    {
-      "symbol": "000988.SZ",
-      "action": "hold_manage",
-      "scope": "holding"
+      "symbol": "002281.SZ",
+      "action": "avoid_chasing",
+      "scope": "watchlist"
     },
     {
       "symbol": "002384.SZ",
@@ -53,62 +53,7 @@
       "scope": "watchlist"
     },
     {
-      "symbol": "002281.SZ",
-      "action": "avoid_chasing",
-      "scope": "watchlist"
-    },
-    {
-      "symbol": "600487.SH",
-      "action": "avoid_chasing",
-      "scope": "watchlist"
-    },
-    {
-      "symbol": "601869.SH",
-      "action": "avoid_chasing",
-      "scope": "watchlist"
-    },
-    {
-      "symbol": "603083.SH",
-      "action": "avoid_chasing",
-      "scope": "watchlist"
-    },
-    {
-      "symbol": "002709.SZ",
-      "action": "avoid_chasing",
-      "scope": "watchlist"
-    },
-    {
-      "symbol": "601318.SH",
-      "action": "avoid_chasing",
-      "scope": "watchlist"
-    },
-    {
-      "symbol": "002407.SZ",
-      "action": "avoid_chasing",
-      "scope": "watchlist"
-    },
-    {
-      "symbol": "300476.SZ",
-      "action": "avoid_chasing",
-      "scope": "watchlist"
-    },
-    {
-      "symbol": "300308.SZ",
-      "action": "avoid_chasing",
-      "scope": "watchlist"
-    },
-    {
-      "symbol": "002475.SZ",
-      "action": "avoid_chasing",
-      "scope": "watchlist"
-    },
-    {
-      "symbol": "600105.SH",
-      "action": "avoid_chasing",
-      "scope": "watchlist"
-    },
-    {
-      "symbol": "601138.SH",
+      "symbol": "688008.SH",
       "action": "avoid_chasing",
       "scope": "watchlist"
     },
@@ -118,7 +63,57 @@
       "scope": "watchlist"
     },
     {
+      "symbol": "600487.SH",
+      "action": "avoid_chasing",
+      "scope": "watchlist"
+    },
+    {
+      "symbol": "300136.SZ",
+      "action": "avoid_chasing",
+      "scope": "watchlist"
+    },
+    {
+      "symbol": "603986.SH",
+      "action": "wait",
+      "scope": "watchlist"
+    },
+    {
+      "symbol": "603083.SH",
+      "action": "avoid_chasing",
+      "scope": "watchlist"
+    },
+    {
+      "symbol": "002428.SZ",
+      "action": "avoid_chasing",
+      "scope": "watchlist"
+    },
+    {
+      "symbol": "002600.SZ",
+      "action": "avoid_chasing",
+      "scope": "watchlist"
+    },
+    {
+      "symbol": "002371.SZ",
+      "action": "avoid_chasing",
+      "scope": "watchlist"
+    },
+    {
       "symbol": "000988.SZ",
+      "action": "avoid_chasing",
+      "scope": "watchlist"
+    },
+    {
+      "symbol": "601138.SH",
+      "action": "avoid_chasing",
+      "scope": "watchlist"
+    },
+    {
+      "symbol": "002475.SZ",
+      "action": "avoid_chasing",
+      "scope": "watchlist"
+    },
+    {
+      "symbol": "601318.SH",
       "action": "avoid_chasing",
       "scope": "watchlist"
     }

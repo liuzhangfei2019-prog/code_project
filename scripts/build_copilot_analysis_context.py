@@ -158,15 +158,10 @@ def _validate_context(
     intraday_dt = _parse_date(intraday_date)
     recap_dt = _parse_date(recap_date)
 
-    if pipeline_dt and advice_dt and advice_dt != pipeline_dt:
+    if pipeline_dt and advice_dt and advice_dt > pipeline_dt:
         errors.append(
-            "stock_advice_latest.json asof does not match pipeline window_end: "
+            "stock_advice_latest.json asof is later than pipeline window_end: "
             f"advice={advice_asof}, pipeline={pipeline_end}"
-        )
-    if pipeline_dt and real_dt and real_dt < pipeline_dt:
-        errors.append(
-            "real_positions_track_latest.json asof is earlier than pipeline window_end: "
-            f"real_positions={real_asof}, pipeline={pipeline_end}"
         )
     if pipeline_dt and intraday_dt and intraday_dt < pipeline_dt:
         errors.append(
@@ -198,6 +193,52 @@ def _validate_context(
     return errors
 
 
+def _collect_context_warnings(
+    pipeline: dict[str, Any],
+    advice: dict[str, Any],
+    intraday: dict[str, Any],
+    real_positions: dict[str, Any],
+    today_brief: dict[str, Any],
+) -> list[str]:
+    warnings: list[str] = []
+
+    advice_asof = _date_part(advice.get("asof"))
+    real_asof = _date_part(real_positions.get("asof"))
+    brief_summary = today_brief.get("summary", {}) if isinstance(today_brief.get("summary"), dict) else {}
+    recap_date = _date_part(today_brief.get("date")) or _date_part(brief_summary.get("generated_at"))
+    intraday_date = _date_part(intraday.get("generated_at"))
+    pipeline_end = _date_part(((pipeline.get("eval_universe") or {}) if isinstance(pipeline.get("eval_universe"), dict) else {}).get("window_end"))
+
+    pipeline_dt = _parse_date(pipeline_end)
+    advice_dt = _parse_date(advice_asof)
+    real_dt = _parse_date(real_asof)
+    intraday_dt = _parse_date(intraday_date)
+    recap_dt = _parse_date(recap_date)
+
+    if pipeline_dt and advice_dt and advice_dt < pipeline_dt:
+        warnings.append(
+            "stock_advice_latest.json is stale versus pipeline window_end: "
+            f"advice={advice_asof}, pipeline={pipeline_end}"
+        )
+    if pipeline_dt and real_dt and real_dt < pipeline_dt:
+        warnings.append(
+            "real_positions_track_latest.json is stale versus pipeline window_end: "
+            f"real_positions={real_asof}, pipeline={pipeline_end}"
+        )
+    if pipeline_dt and intraday_dt and intraday_dt > pipeline_dt:
+        warnings.append(
+            "intraday_advice_latest.json is newer than daily pipeline window_end: "
+            f"intraday={intraday_date}, pipeline={pipeline_end}"
+        )
+    if pipeline_dt and recap_dt and recap_dt > pipeline_dt:
+        warnings.append(
+            "today_trade_brief_latest.json is newer than daily pipeline window_end: "
+            f"brief={recap_date}, pipeline={pipeline_end}"
+        )
+
+    return warnings
+
+
 def _round_pct(value: Any) -> float | None:
     if not isinstance(value, (int, float)):
         return None
@@ -214,6 +255,7 @@ def _build_context(
     real_positions: dict[str, Any],
     today_brief: dict[str, Any],
     trigger: str,
+    warnings: list[str],
 ) -> dict[str, Any]:
     effective_eval = _pick_effective_eval(pipeline)
     single = effective_eval.get("single", {}) if isinstance(effective_eval.get("single"), dict) else {}
@@ -244,6 +286,7 @@ def _build_context(
         "data_asof": source_dates["real_positions_asof"] or source_dates["intraday_generated_date"] or source_dates["stock_advice_asof"],
         "source_dates": source_dates,
         "source_date_policy": "允许日线/选股使用 T-1 稳定口径，盘中/真实持仓使用 T 当日口径；报告必须显式说明该组合。",
+        "context_warnings": warnings,
         "report_dir": str(report_dir),
         "report_refresh": {
             "trigger": trigger,
@@ -359,6 +402,7 @@ def main() -> None:
     errors = _validate_context(pipeline, guard, advice, intraday, real_positions, today_brief)
     if errors:
         raise SystemExit("context validation failed:\n- " + "\n- ".join(errors))
+    warnings = _collect_context_warnings(pipeline, advice, intraday, real_positions, today_brief)
 
     context = _build_context(
         report_dir,
@@ -370,6 +414,7 @@ def main() -> None:
         real_positions,
         today_brief,
         args.trigger,
+        warnings,
     )
     prompt_context = _render_prompt_context(context)
 

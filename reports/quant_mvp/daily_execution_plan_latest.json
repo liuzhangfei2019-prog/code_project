@@ -1,15 +1,15 @@
 {
   "risk_state": "NORMAL",
-  "recommendation": "中性置信",
+  "recommendation": "中高置信",
   "allow_new_positions": true,
   "hard_stop": false,
   "target_exposure": 0.8,
-  "freeze_until": "2026-05-30",
+  "freeze_until": "2026-06-19",
   "metrics_snapshot": {
-    "annual_return": 0.134511093790201,
-    "sharpe": 0.8264087028052894,
-    "recent_sharpe": 3.7930368822921547,
-    "recent_drawdown": -0.03964355793865193
+    "annual_return": 0.15956323976960873,
+    "sharpe": 1.11665301264625,
+    "recent_sharpe": 0.565939677346893,
+    "recent_drawdown": -0.036517142623776144
   },
   "action_notes": [
     "允许按模型信号执行，维持常规风控阈值。",

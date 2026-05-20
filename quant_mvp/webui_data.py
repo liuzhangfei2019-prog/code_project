@@ -12,6 +12,8 @@ from typing import Any
 from uuid import uuid4
 from zoneinfo import ZoneInfo
 
+from . import sqlite_store
+
 
 DISPLAY_TZ = ZoneInfo("Asia/Shanghai")
 
@@ -120,69 +122,133 @@ def load_text_safe(path: str | Path) -> str:
 def load_positions(path: str | Path) -> dict[str, Any]:
     """Load the real positions payload."""
 
-    payload = load_json_safe(path)
+    file_path = Path(path)
+    try:
+        with sqlite_store.state_connection(file_path) as conn:
+            rows = sqlite_store.load_positions(conn)
+        if rows is not None:
+            return {"positions": rows}
+    except Exception:
+        pass
+
+    payload = load_json_safe(file_path)
     positions = payload.get("positions", [])
-    return {"positions": positions if isinstance(positions, list) else []}
+    normalized = positions if isinstance(positions, list) else []
+    if normalized:
+        try:
+            with sqlite_store.state_connection(file_path) as conn:
+                sqlite_store.save_positions(conn, normalized, source="legacy_json_import")
+        except Exception:
+            pass
+    return {"positions": normalized}
 
 
 def save_positions(path: str | Path, positions: list[dict[str, Any]]) -> None:
-    """Persist real positions payload."""
-
-    from .safe_io import atomic_write_json
+    """Persist real positions in SQLite only."""
 
     file_path = Path(path)
     file_path.parent.mkdir(parents=True, exist_ok=True)
-    atomic_write_json(file_path, {"positions": positions})
+    with sqlite_store.state_connection(file_path) as conn:
+        sqlite_store.save_positions(conn, positions, source="webui")
 
 
 def load_signal_overrides(path: str | Path) -> list[dict[str, Any]]:
     """Load manual signal overrides for Web UI editing."""
 
-    payload = load_json_safe(path)
+    file_path = Path(path)
+    try:
+        with sqlite_store.state_connection(file_path) as conn:
+            if sqlite_store.has_state(conn, sqlite_store.SIGNAL_OVERRIDES_STATE_KEY):
+                return sqlite_store.load_signal_overrides(conn)
+            rows = sqlite_store.load_signal_overrides(conn)
+        if rows:
+            return rows
+    except Exception:
+        pass
+
+    payload = load_json_safe(file_path)
     rows = payload.get("overrides", [])
     if not isinstance(rows, list):
         return []
-    return [row for row in rows if isinstance(row, dict)]
+    normalized = [row for row in rows if isinstance(row, dict)]
+    if normalized:
+        try:
+            with sqlite_store.state_connection(file_path) as conn:
+                sqlite_store.save_signal_overrides(conn, normalized)
+        except Exception:
+            pass
+    return normalized
 
 
 def save_signal_overrides(path: str | Path, overrides: list[dict[str, Any]]) -> None:
-    """Persist manual signal overrides."""
-
-    from .safe_io import atomic_write_json
+    """Persist manual signal overrides in SQLite only."""
 
     file_path = Path(path)
     file_path.parent.mkdir(parents=True, exist_ok=True)
-    atomic_write_json(file_path, {"overrides": overrides})
+    with sqlite_store.state_connection(file_path) as conn:
+        sqlite_store.save_signal_overrides(conn, overrides)
 
 
 def load_trade_records(path: str | Path) -> list[dict[str, Any]]:
     """Load manual trade records."""
 
-    payload = load_json_safe(path)
+    file_path = Path(path)
+    try:
+        with sqlite_store.state_connection(file_path) as conn:
+            if sqlite_store.has_state(conn, sqlite_store.TRADE_RECORDS_STATE_KEY):
+                return sqlite_store.load_trade_records(conn)
+            rows = sqlite_store.load_trade_records(conn)
+        if rows:
+            return rows
+    except Exception:
+        pass
+
+    payload = load_json_safe(file_path)
     rows = payload.get("records", [])
     if not isinstance(rows, list):
         return []
-    return [row for row in rows if isinstance(row, dict)]
+    normalized = [row for row in rows if isinstance(row, dict)]
+    if normalized:
+        try:
+            with sqlite_store.state_connection(file_path) as conn:
+                sqlite_store.save_trade_records(conn, normalized)
+        except Exception:
+            pass
+    return normalized
 
 
 def save_trade_records(path: str | Path, records: list[dict[str, Any]]) -> None:
-    """Persist manual trade records."""
-
-    from .safe_io import atomic_write_json
+    """Persist manual trade records in SQLite only."""
 
     file_path = Path(path)
     file_path.parent.mkdir(parents=True, exist_ok=True)
-    atomic_write_json(file_path, {"records": records})
+    with sqlite_store.state_connection(file_path) as conn:
+        sqlite_store.save_trade_records(conn, records)
 
 
 def load_run_registry(report_dir: str | Path) -> list[dict[str, str]]:
     """Load the common run registry CSV if present."""
 
-    registry_path = Path(report_dir) / "run_registry.csv"
-    if not registry_path.exists():
-        return []
-    with registry_path.open("r", encoding="utf-8", newline="") as fh:
-        return list(csv.DictReader(fh))
+    base = Path(report_dir)
+    registry_path = base / "run_registry.csv"
+    try:
+        with sqlite_store.state_connection(base) as conn:
+            rows = sqlite_store.load_run_registry(conn)
+            if rows or sqlite_store.has_state(conn, sqlite_store.RUN_REGISTRY_STATE_KEY):
+                return rows
+    except Exception:
+        pass
+
+    if registry_path.exists():
+        with registry_path.open("r", encoding="utf-8", newline="") as fh:
+            rows = list(csv.DictReader(fh))
+        try:
+            with sqlite_store.state_connection(base) as conn:
+                sqlite_store.import_run_registry(conn, rows)
+        except Exception:
+            pass
+        return rows
+    return []
 
 
 def load_csv_rows(path: str | Path) -> list[dict[str, str]]:
@@ -517,6 +583,25 @@ def delete_run_template(path: str | Path, name: str) -> bool:
     return True
 
 
+def _task_entry_from_payload(payload: dict[str, Any], fallback_path: str | Path) -> TaskEntry:
+    file_path = Path(fallback_path)
+    return TaskEntry(
+        task_id=str(payload.get("task_id", file_path.stem)),
+        title=str(payload.get("title", file_path.stem)),
+        category=str(payload.get("category", "")),
+        status=str(payload.get("status", "")),
+        created_at=str(payload.get("created_at", "")),
+        updated_at=str(payload.get("updated_at", "")),
+        path=str(file_path),
+        log_path=str(payload.get("log_path", "")),
+        returncode=payload.get("returncode") if isinstance(payload.get("returncode"), int) else None,
+        runner_pid=payload.get("runner_pid") if isinstance(payload.get("runner_pid"), int) else None,
+        command_pid=payload.get("command_pid") if isinstance(payload.get("command_pid"), int) else None,
+        started_at=str(payload.get("started_at", "")),
+        finished_at=str(payload.get("finished_at", "")),
+    )
+
+
 def create_task_record(
     tasks_dir: str | Path,
     *,
@@ -549,7 +634,8 @@ def create_task_record(
         "started_at": "",
         "finished_at": "",
     }
-    task_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    with sqlite_store.task_connection(task_path) as conn:
+        sqlite_store.upsert_task_record(conn, payload, task_path=task_path)
     return payload
 
 
@@ -557,12 +643,19 @@ def update_task_record(task_path: str | Path, **changes: Any) -> dict[str, Any]:
     """更新后台任务记录。"""
 
     file_path = Path(task_path)
-    payload = load_json_safe(file_path)
+    try:
+        with sqlite_store.task_connection(file_path) as conn:
+            payload = sqlite_store.get_task_record(conn, file_path)
+    except Exception:
+        payload = {}
+    if not payload:
+        payload = load_json_safe(file_path)
     if not payload:
         return {}
     payload.update(changes)
     payload["updated_at"] = datetime.now().isoformat(timespec="seconds")
-    file_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    with sqlite_store.task_connection(file_path) as conn:
+        sqlite_store.upsert_task_record(conn, payload, task_path=file_path)
     return payload
 
 
@@ -583,7 +676,17 @@ def _pid_is_running(pid: int | None) -> bool:
 def reconcile_task_record(task_path: str | Path) -> dict[str, Any]:
     """在读取任务前校正明显过期的 running 状态。"""
 
-    payload = load_json_safe(task_path)
+    file_path = Path(task_path)
+    try:
+        with sqlite_store.task_connection(file_path) as conn:
+            payload = sqlite_store.get_task_record(conn, file_path)
+    except Exception:
+        payload = {}
+    if not payload:
+        payload = load_json_safe(file_path)
+        if payload:
+            with sqlite_store.task_connection(file_path) as conn:
+                sqlite_store.upsert_task_record(conn, payload, task_path=file_path)
     if not payload:
         return {}
     status = str(payload.get("status", "")).strip().lower()
@@ -611,30 +714,33 @@ def list_task_records(tasks_dir: str | Path, limit: int = 100) -> list[TaskEntry
     """列出最近的后台任务。"""
 
     base = Path(tasks_dir)
-    if not base.exists():
+    db_path = sqlite_store.resolve_task_db_path(base)
+    if not base.exists() and not db_path.exists():
         return []
+
+    try:
+        with sqlite_store.task_connection(base) as conn:
+            payloads = sqlite_store.list_task_records(conn, limit=limit)
+        if payloads:
+            rows = [
+                _task_entry_from_payload(
+                    payload,
+                    payload.get("path", base / f"{payload.get('task_id', '')}.json"),
+                )
+                for payload in payloads
+            ]
+            rows.sort(key=lambda row: (row.created_at, row.task_id), reverse=True)
+            return rows[:limit]
+    except Exception:
+        pass
+
     rows: list[TaskEntry] = []
-    for path in base.glob("*.json"):
-        payload = reconcile_task_record(path)
-        if not payload:
-            continue
-        rows.append(
-            TaskEntry(
-                task_id=str(payload.get("task_id", path.stem)),
-                title=str(payload.get("title", path.stem)),
-                category=str(payload.get("category", "")),
-                status=str(payload.get("status", "")),
-                created_at=str(payload.get("created_at", "")),
-                updated_at=str(payload.get("updated_at", "")),
-                path=str(path),
-                log_path=str(payload.get("log_path", "")),
-                returncode=payload.get("returncode") if isinstance(payload.get("returncode"), int) else None,
-                runner_pid=payload.get("runner_pid") if isinstance(payload.get("runner_pid"), int) else None,
-                command_pid=payload.get("command_pid") if isinstance(payload.get("command_pid"), int) else None,
-                started_at=str(payload.get("started_at", "")),
-                finished_at=str(payload.get("finished_at", "")),
-            )
-        )
+    if base.exists():
+        for path in base.glob("*.json"):
+            payload = reconcile_task_record(path)
+            if not payload:
+                continue
+            rows.append(_task_entry_from_payload(payload, path))
     rows.sort(key=lambda row: (row.created_at, row.task_id), reverse=True)
     return rows[:limit]
 

@@ -213,6 +213,7 @@ def render_fallback_report(context: dict[str, Any]) -> str:
     intraday = context.get("intraday", {}) if isinstance(context.get("intraday"), dict) else {}
     today_trade_brief = context.get("today_trade_brief", {}) if isinstance(context.get("today_trade_brief"), dict) else {}
     source_dates = context.get("source_dates", {}) if isinstance(context.get("source_dates"), dict) else {}
+    context_warnings = context.get("context_warnings", []) if isinstance(context.get("context_warnings"), list) else []
 
     positions = _safe_list(real_positions.get("tracked_positions"))
     top_signals = _safe_list(intraday.get("top_signals"))
@@ -256,6 +257,10 @@ def render_fallback_report(context: dict[str, Any]) -> str:
                 "",
             ]
         )
+    if context_warnings:
+        lines.extend(["## 数据告警", ""])
+        lines.extend([f"- {item}" for item in context_warnings[:6]])
+        lines.append("")
 
     lines.extend(
         [

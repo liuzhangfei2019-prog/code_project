@@ -22,6 +22,8 @@ from quant_mvp.tushare_data import (
     fetch_tushare_daily_to_csv,
     get_tushare_token_from_env,
 )
+from quant_mvp.webui_data import load_positions as load_state_positions
+from quant_mvp.webui_data import save_positions as save_state_positions
 
 
 def _refresh_copilot_report(trigger: str) -> None:
@@ -49,7 +51,7 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument("--retry-sleep", type=float, default=0.8)
     parser.add_argument("--disable-realtime-quote", action="store_true")
     parser.add_argument("--realtime-source", default="sina", choices=["sina", "dc"])
-    parser.add_argument("--init-template", action="store_true", help="\u4ec5\u521d\u59cb\u5316\u771f\u5b9e\u6301\u4ed3\u6a21\u677f\u6587\u4ef6")
+    parser.add_argument("--init-template", action="store_true", help="\u4ec5\u521d\u59cb\u5316\u771f\u5b9e\u6301\u4ed3\u6a21\u677f")
     return parser.parse_args()
 
 
@@ -60,28 +62,49 @@ def _load_json(path: Path) -> dict[str, object]:
     return payload if isinstance(payload, dict) else {}
 
 
-def _ensure_positions_template(path: Path) -> Path:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    if not path.exists():
-        template = {
-            "positions": [
-                {
-                    "symbol": "300750.SZ",
-                    "shares": 100,
-                    "cost_price": 380.0,
-                    "opened_at": "2026-03-01",
-                    "note": "\u793a\u4f8b\uff0c\u8bf7\u66ff\u6362\u4e3a\u4f60\u7684\u771f\u5b9e\u6301\u4ed3",
-                }
-            ]
+def _default_positions_template() -> list[dict[str, object]]:
+    return [
+        {
+            "symbol": "300750.SZ",
+            "shares": 100,
+            "cost_price": 380.0,
+            "opened_at": "2026-03-01",
+            "note": "\u793a\u4f8b\uff0c\u8bf7\u66ff\u6362\u4e3a\u4f60\u7684\u771f\u5b9e\u6301\u4ed3",
         }
-        path.write_text(json.dumps(template, ensure_ascii=False, indent=2), encoding="utf-8")
+    ]
+
+
+def _init_positions_template(path: Path) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    current = load_state_positions(path).get("positions", [])
+    if not current:
+        save_state_positions(path, _default_positions_template())
     return path
 
 
 def _load_positions(path: Path) -> list[dict[str, object]]:
-    payload = _load_json(path)
+    payload = load_state_positions(path)
     rows = payload.get("positions", [])
     return [row for row in rows if isinstance(row, dict) and row.get("symbol")]
+
+
+def _positive_float_or_none(value: object) -> float | None:
+    if value in ("", None):
+        return None
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    return number if number > 0 else None
+
+
+def _manual_risk_points(row: dict[str, object]) -> dict[str, float]:
+    points: dict[str, float] = {}
+    for key in ("stop_loss", "take_profit_1", "take_profit_2"):
+        value = _positive_float_or_none(row.get(key))
+        if value is not None:
+            points[key] = value
+    return points
 
 
 def _intraday_map(payload: dict[str, object]) -> dict[str, dict[str, object]]:
@@ -227,9 +250,10 @@ def _build_position_action(
 
 def main() -> None:
     args = _parse_args()
-    positions_file = _ensure_positions_template(Path(args.positions_file))
+    positions_file = Path(args.positions_file)
     if args.init_template:
-        print(f"Template JSON  : {positions_file}")
+        _init_positions_template(positions_file)
+        print(f"Template State : {positions_file.parent / 'quant_state.sqlite'}")
         return
 
     positions = _load_positions(positions_file)
@@ -285,13 +309,16 @@ def main() -> None:
             or latest_price.get(symbol)
             or _pick_last_close(bars_by_symbol.get(symbol, []))
         )
+        manual_points = _manual_risk_points(row)
+        advice_holding_row = holding_map.get(symbol) or {}
+        effective_holding_row = {**advice_holding_row, **manual_points}
         tracked = _build_position_action(
             symbol=symbol,
             shares=shares,
             cost_price=cost_price,
             current_price=float(current_price),
             risk_state=risk_state,
-            holding_row=holding_map.get(symbol),
+            holding_row=effective_holding_row,
             final_row=final_map.get(symbol),
             intraday_row=intraday_map.get(symbol),
         )
@@ -302,6 +329,7 @@ def main() -> None:
             if symbol in realtime_price
             else ("stock_advice_latest" if symbol in latest_price else "daily_bar_close")
         )
+        tracked["risk_point_source"] = "manual_position" if manual_points else "stock_advice_or_default"
         tracked_positions.append(tracked)
 
     tracked_positions.sort(key=lambda row: float(row.get("market_value", 0.0)), reverse=True)

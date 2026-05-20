@@ -17,6 +17,7 @@ from quant_mvp.webui_data import (
     load_text_safe,
     load_pipeline_history,
     load_run_templates,
+    load_positions,
     load_signal_overrides,
     load_trade_records,
     prune_history,
@@ -42,8 +43,9 @@ def test_save_positions_roundtrip(tmp_path: Path) -> None:
     target = tmp_path / "real_positions.json"
     rows = [{"symbol": "000001.SZ", "shares": 100, "cost_price": 10.5}]
     save_positions(target, rows)
-    text = target.read_text(encoding="utf-8")
-    assert "000001.SZ" in text
+    loaded = load_positions(target)
+    assert loaded["positions"][0]["symbol"] == "000001.SZ"
+    assert not target.exists()
 
 
 def test_signal_overrides_roundtrip(tmp_path: Path) -> None:

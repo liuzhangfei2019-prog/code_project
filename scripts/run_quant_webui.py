@@ -140,13 +140,11 @@ TASK_INTRADAY = "分钟分析"
 TASK_POSITIONS = "真实持仓"
 TASK_MATURITY = "成熟度评估"
 
-TAB_DASHBOARD = "驾驶舱"
-TAB_CHECKLIST = "今日清单"
-TAB_EXECUTION = "执行看板"
-TAB_CANDIDATE = "候选分析"
-TAB_WORKBENCH = "持仓工作台"
-TAB_RISK = "风险绩效"
+TAB_TODAY = "今日操盘"
+TAB_POSITIONS = "持仓跟踪"
+TAB_REBALANCE = "调仓计划"
 TAB_AI = "AI分析"
+TAB_OPS = "运维"
 
 
 def zh(text: str) -> str:
@@ -186,6 +184,8 @@ def _ensure_ui_state() -> None:
         "ui_compare_right": "",
         "ui_confirm_pipeline_rerun": False,
         "ui_active_page": "dashboard",
+        "ui_pending_page": "",
+        "ui_home_resolved_alerts": [],
     }
     for key, value in defaults.items():
         st.session_state.setdefault(key, value)
@@ -355,7 +355,7 @@ def _classify_candidate_layers(snapshot: dict[str, dict[str, Any]]) -> dict[str,
     monitor: list[dict[str, Any]] = []
     avoid: list[dict[str, Any]] = []
 
-    for plan in plan_rows if isinstance(plan_rows, list) else []:
+    for plan_order, plan in enumerate(plan_rows if isinstance(plan_rows, list) else [], start=1):
         if not isinstance(plan, dict):
             continue
         symbol = str(plan.get("symbol", "")).strip().upper()
@@ -384,6 +384,8 @@ def _classify_candidate_layers(snapshot: dict[str, dict[str, Any]]) -> dict[str,
         )
         fallback_text = plan.get("action_text", stock_plan.get("final_action_text", ""))
         row = {
+            "rank": plan_order,
+            "plan_order": plan_order,
             "symbol": symbol,
             "action": base_action
             or str(plan.get("action", signal.get("execution_action", "-")) or "-"),
@@ -409,9 +411,23 @@ def _classify_candidate_layers(snapshot: dict[str, dict[str, Any]]) -> dict[str,
         else:
             monitor.append(row)
 
-    actionable.sort(key=lambda item: str(item["symbol"]))
-    monitor.sort(key=lambda item: str(item["symbol"]))
-    avoid.sort(key=lambda item: str(item["symbol"]))
+    def _sort_layer(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        ordered = sorted(
+            rows,
+            key=lambda item: (
+                _score_chartable(item.get("score")) is None,
+                -(_score_chartable(item.get("score")) or 0.0),
+                int(item.get("plan_order", 9999) or 9999),
+                str(item.get("symbol", "")),
+            ),
+        )
+        for rank, item in enumerate(ordered, start=1):
+            item["rank"] = rank
+        return ordered
+
+    actionable = _sort_layer(actionable)
+    monitor = _sort_layer(monitor)
+    avoid = _sort_layer(avoid)
     return {"actionable": actionable, "monitor": monitor, "avoid": avoid}
 
 
@@ -435,6 +451,19 @@ def _fmt_entry_zone_display(value: Any) -> str:
     return str(value)
 
 
+def _fmt_price_pair(value_1: Any, value_2: Any) -> str:
+    values: list[str] = []
+    for item in (value_1, value_2):
+        if item is None:
+            continue
+        text = str(item).strip()
+        if text and text not in {"-", "None"}:
+            values.append(text)
+    if not values:
+        return ""
+    return " / ".join(values)
+
+
 def _candidate_layer_rows_zh(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """候选分层表格展示用中文列标题。"""
     out: list[dict[str, Any]] = []
@@ -443,21 +472,64 @@ def _candidate_layer_rows_zh(rows: list[dict[str, Any]]) -> list[dict[str, Any]]
             continue
         out.append(
             {
+                "排名": r.get("rank", ""),
                 "标的": r.get("symbol", ""),
                 "动作": r.get("action", ""),
-                "有效动作": r.get("effective_action", ""),
-                "动作说明": r.get("action_text", ""),
+                "执行状态": r.get("effective_action", ""),
+                "门控原因": r.get("action_text", ""),
                 "分钟信号": r.get("signal", ""),
-                "得分": r.get("score", ""),
+                "分钟得分": r.get("score", ""),
                 "动量": r.get("momentum", ""),
                 "突破": r.get("breakout", ""),
                 "入场区间": _fmt_entry_zone_display(r.get("entry_zone")),
                 "止损": r.get("stop_loss", ""),
+                "买入点位": _fmt_entry_zone_display(r.get("entry_zone")),
+                "卖出点位": _fmt_price_pair(r.get("take_profit_1", ""), r.get("take_profit_2", "")),
                 "止盈1": r.get("take_profit_1", ""),
                 "止盈2": r.get("take_profit_2", ""),
             }
         )
     return out
+
+
+def _select_columns(rows: list[dict[str, Any]], columns: list[str]) -> list[dict[str, Any]]:
+    return [{column: row.get(column, "") for column in columns} for row in rows]
+
+
+def _fmt_score_display(value: Any) -> str:
+    score = _score_chartable(value)
+    if score is None:
+        return ""
+    return f"{score:.2f}"
+
+
+def _candidate_home_rows_zh(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for r in rows:
+        if not isinstance(r, dict):
+            continue
+        buy = _fmt_entry_zone_display(r.get("entry_zone"))
+        stop = str(r.get("stop_loss", "") or "").strip()
+        sell = _fmt_price_pair(r.get("take_profit_1", ""), r.get("take_profit_2", ""))
+        points = " | ".join(part for part in (f"买 {buy}" if buy else "", f"止 {stop}" if stop else "", f"卖 {sell}" if sell else "") if part)
+        status = str(r.get("effective_action", r.get("action", "")) or "")
+        score = _fmt_score_display(r.get("score"))
+        out.append(
+            {
+                "排名": r.get("rank", ""),
+                "标的": r.get("symbol", ""),
+                "状态/分": f"{status} / {score}" if score else status,
+                "点位": points,
+            }
+        )
+    return out
+
+
+_CANDIDATE_COMPACT_COLUMNS = ["排名", "标的", "执行状态", "分钟得分", "买入点位", "止损", "卖出点位"]
+_CANDIDATE_DETAIL_COLUMNS = ["排名", "标的", "门控原因", "分钟信号", "动量", "突破", "动作", "入场区间", "止盈1", "止盈2"]
+_MINUTE_COMPACT_COLUMNS = ["标的", "信号", "分钟得分"]
+_MINUTE_DETAIL_COLUMNS = ["标的", "信号", "分钟得分", "动量", "突破", "量能Z"]
+_EXECUTION_COMPACT_COLUMNS = ["顺序", "标的", "动作", "买入点1", "买入点2", "止损", "卖出点1", "置信度"]
 
 
 def _score_chartable(value: Any) -> float | None:
@@ -482,13 +554,13 @@ def _score_chartable(value: Any) -> float | None:
 
 
 def _df_symbol_scores_bars_zh(rows_zh: list[dict[str, Any]], *, limit: int = 18) -> Any | None:
-    """单列「得分」，标的为索引；得分倒序（高→低），无有效得分时返回 None。"""
+    """单列「分钟得分」，标的为索引；得分倒序（高→低），无有效得分时返回 None。"""
     if pd is None or not rows_zh:
         return None
     pts: list[tuple[str, float]] = []
     for r in rows_zh:
         sym = str(r.get("标的", "") or "").strip()
-        sv = _score_chartable(r.get("得分"))
+        sv = _score_chartable(r.get("分钟得分", r.get("得分")))
         if sym and sv is not None:
             pts.append((sym, sv))
     if not pts:
@@ -951,6 +1023,17 @@ def _get_position_symbol_set(rows: list[dict[str, Any]]) -> set[str]:
     }
 
 
+def _get_effective_positions_rows() -> tuple[list[dict[str, Any]], bool]:
+    """返回当前应展示的持仓：优先会话草稿，其次落盘数据。"""
+
+    draft_rows = st.session_state.get("positions_workbench_rows")
+    if isinstance(draft_rows, list):
+        return [row for row in draft_rows if isinstance(row, dict)], True
+    payload = load_positions(POSITIONS_FILE)
+    rows = payload.get("positions", []) if isinstance(payload, dict) else []
+    return ([row for row in rows if isinstance(row, dict)], False)
+
+
 def _render_real_positions_tracking_for(current_rows: list[dict[str, Any]]) -> None:
     track = load_json_safe(REPORT_DIR / "real_positions_track_latest.json")
     st.markdown("**收益跟踪**")
@@ -961,7 +1044,7 @@ def _render_real_positions_tracking_for(current_rows: list[dict[str, Any]]) -> N
     current_symbols = _get_position_symbol_set(current_rows)
     tracked_symbols = _get_position_symbol_set(tracked_rows if isinstance(tracked_rows, list) else [])
     stale_symbols = sorted(tracked_symbols - current_symbols)
-    if current_symbols and current_symbols != tracked_symbols:
+    if current_symbols != tracked_symbols:
         st.warning(
             "当前维护的持仓和最近一次收益跟踪结果不一致。"
             + (" 旧结果仍包含：" + "、".join(stale_symbols) + "。" if stale_symbols else "")
@@ -1197,6 +1280,256 @@ def _build_rebalance_analysis(
             "overlap_count": overlap_count,
             "review_count": review_count,
             "add_watch_count": add_watch_count,
+        },
+    }
+
+
+def _round_buy_shares(raw_shares: float, lot_size: int = 100) -> int:
+    if raw_shares <= 0:
+        return 0
+    return int(raw_shares // lot_size) * lot_size
+
+
+def _round_sell_shares(raw_shares: float, held_shares: int, lot_size: int = 100) -> int:
+    if raw_shares <= 0 or held_shares <= 0:
+        return 0
+    if raw_shares >= held_shares:
+        return held_shares
+    return min(held_shares, int(raw_shares // lot_size) * lot_size)
+
+
+def _current_price_for_symbol(
+    symbol: str,
+    *,
+    tracked_map: dict[str, dict[str, Any]],
+    target_map: dict[str, dict[str, Any]],
+    plan_map: dict[str, dict[str, Any]],
+) -> float:
+    tracked = tracked_map.get(symbol, {})
+    target = target_map.get(symbol, {})
+    plan = plan_map.get(symbol, {})
+    return _to_float(
+        tracked.get(
+            "current_price",
+            target.get("last_close", plan.get("last_close", 0.0)),
+        )
+    )
+
+
+def _build_latest_plan_map(snapshot: dict[str, dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    brief = snapshot.get("today_trade_brief", {}) or {}
+    stock = snapshot.get("stock_advice", {}) or {}
+    plan_map: dict[str, dict[str, Any]] = {}
+    for source in (
+        brief.get("final_execution_plan", []) if isinstance(brief, dict) else [],
+        stock.get("final_execution_plan", []) if isinstance(stock, dict) else [],
+    ):
+        for row in source if isinstance(source, list) else []:
+            if not isinstance(row, dict):
+                continue
+            symbol = str(row.get("symbol", "")).strip().upper()
+            if symbol and symbol not in plan_map:
+                plan_map[symbol] = row
+    return plan_map
+
+
+def _build_rebalance_plan(
+    *,
+    current_rows: list[dict[str, Any]],
+    snapshot: dict[str, dict[str, Any]],
+    account_total: float,
+    available_cash: float | None = None,
+    max_single_buy_value: float = 0.0,
+    min_trade_value: float = 1000.0,
+    lot_size: int = 100,
+) -> dict[str, Any]:
+    stock = snapshot.get("stock_advice", {}) or {}
+    brief = snapshot.get("today_trade_brief", {}) or {}
+    track = snapshot.get("real_positions", {}) or {}
+    summary = brief.get("summary", {}) if isinstance(brief, dict) else {}
+    target_exposure = _to_float(summary.get("target_exposure", stock.get("target_exposure", 0.0)))
+    allow_new = bool(summary.get("allow_new_positions", stock.get("allow_new_positions", False)))
+    intraday_action = str(summary.get("intraday_action", "") or "")
+    risk_state = str(summary.get("risk_state", stock.get("risk_state", "-")) or "-")
+    block_new = (not allow_new) or intraday_action in {
+        "no_new_positions",
+        "risk_reduce_only",
+        "wait_for_pipeline",
+        "manage_existing",
+        "avoid_chasing",
+    }
+
+    tracked_rows = track.get("tracked_positions", []) if isinstance(track, dict) else []
+    tracked_map = {
+        str(row.get("symbol", "")).strip().upper(): row
+        for row in tracked_rows
+        if isinstance(row, dict) and str(row.get("symbol", "")).strip()
+    }
+    current_map = {
+        str(row.get("symbol", "")).strip().upper(): row
+        for row in current_rows
+        if isinstance(row, dict) and str(row.get("symbol", "")).strip()
+    }
+    target_rows = stock.get("portfolio_holdings", []) if isinstance(stock, dict) else []
+    target_map = {
+        str(row.get("symbol", "")).strip().upper(): row
+        for row in target_rows
+        if isinstance(row, dict) and str(row.get("symbol", "")).strip()
+    }
+    plan_map = _build_latest_plan_map(snapshot)
+    fresh_layers = _classify_candidate_layers(snapshot)
+    for row in _candidate_layers_as_execution_plan(fresh_layers):
+        symbol = str(row.get("symbol", "")).strip().upper()
+        if symbol:
+            plan_map[symbol] = row
+    holding_plan = stock.get("holding_management_plan", []) if isinstance(stock, dict) else []
+    holding_map = {
+        str(row.get("symbol", "")).strip().upper(): row
+        for row in holding_plan
+        if isinstance(row, dict) and str(row.get("symbol", "")).strip()
+    }
+
+    effective_account_total = float(account_total or 0.0)
+    if effective_account_total <= 0:
+        effective_account_total = _to_float(track.get("total_market_value", 0.0))
+    target_gross_value = max(0.0, effective_account_total * target_exposure)
+    cash_budget = None if available_cash is None or available_cash <= 0 else float(available_cash)
+    symbols = sorted(set(current_map) | set(target_map))
+
+    rows: list[dict[str, Any]] = []
+    buy_value_total = 0.0
+    sell_value_total = 0.0
+    remaining_cash = cash_budget
+
+    for symbol in symbols:
+        current = current_map.get(symbol, {})
+        tracked = tracked_map.get(symbol, {})
+        target = target_map.get(symbol, {})
+        plan = plan_map.get(symbol, {})
+        manage = holding_map.get(symbol, {})
+        price = _current_price_for_symbol(
+            symbol,
+            tracked_map=tracked_map,
+            target_map=target_map,
+            plan_map=plan_map,
+        )
+        current_shares = int(_to_float(current.get("shares", tracked.get("shares", 0))))
+        current_value = _to_float(tracked.get("market_value", current_shares * price))
+        target_weight = _to_float(target.get("weight", 0.0))
+        target_value = target_gross_value * target_weight if target else 0.0
+        target_shares = _round_buy_shares(target_value / price, lot_size) if price > 0 else 0
+        delta_shares = target_shares - current_shares
+        theoretical_delta_value = delta_shares * price
+        action = "持有"
+        priority = "低"
+        risk_note = ""
+        reason_parts: list[str] = []
+
+        if target:
+            reason_parts.append(f"目标权重 {target_weight:.1%}")
+        else:
+            reason_parts.append("不在目标组合")
+        plan_action = str(plan.get("effective_action", plan.get("final_action", plan.get("action", ""))))
+        if plan_action:
+            reason_parts.append(f"执行状态 {plan_action}")
+        manage_text = str(manage.get("action_text", tracked.get("action_text", "")) or "")
+        if manage_text:
+            reason_parts.append(manage_text)
+
+        if delta_shares > 0:
+            if block_new:
+                action = "观察"
+                priority = "中"
+                risk_note = "当前风控或盘中动作限制新增买入"
+                delta_shares = 0
+                theoretical_delta_value = 0.0
+            elif not plan_action or plan_action not in _CANDIDATE_EXECUTABLE_ACTIONS:
+                action = "观察"
+                priority = "中" if plan_action == "wait_for_better_entry" else "低"
+                risk_note = "最新执行状态尚未允许新增买入"
+                delta_shares = 0
+                theoretical_delta_value = 0.0
+            else:
+                desired_buy_value = theoretical_delta_value
+                if max_single_buy_value > 0:
+                    desired_buy_value = min(desired_buy_value, max_single_buy_value)
+                if remaining_cash is not None:
+                    desired_buy_value = min(desired_buy_value, remaining_cash)
+                rounded_buy = _round_buy_shares(desired_buy_value / price, lot_size) if price > 0 else 0
+                if rounded_buy * price < min_trade_value:
+                    action = "观察"
+                    priority = "低"
+                    risk_note = "调仓金额低于最小阈值或现金不足"
+                    delta_shares = 0
+                    theoretical_delta_value = 0.0
+                else:
+                    action = "买入"
+                    priority = "高" if plan_action in {"normal_execute", "buy", "strong_buy"} else "中"
+                    delta_shares = rounded_buy
+                    theoretical_delta_value = rounded_buy * price
+                    buy_value_total += theoretical_delta_value
+                    if remaining_cash is not None:
+                        remaining_cash = max(0.0, remaining_cash - theoretical_delta_value)
+        elif delta_shares < 0:
+            sell_shares = _round_sell_shares(abs(delta_shares), current_shares, lot_size)
+            if sell_shares * price < min_trade_value and sell_shares < current_shares:
+                action = "持有"
+                priority = "低"
+                risk_note = "减仓金额低于最小阈值"
+                delta_shares = 0
+                theoretical_delta_value = 0.0
+            else:
+                action = "清仓" if sell_shares >= current_shares and not target else "卖出"
+                priority = "高" if (not target or "止损" in manage_text or "降低仓位" in manage_text) else "中"
+                delta_shares = -sell_shares
+                theoretical_delta_value = -sell_shares * price
+                sell_value_total += abs(theoretical_delta_value)
+        elif current_shares > 0:
+            if "降低仓位" in manage_text or "收紧止损" in manage_text:
+                action = "减仓"
+                priority = "中"
+                risk_note = manage_text
+            else:
+                action = "持有"
+                priority = "低"
+        else:
+            action = "观察"
+            priority = "低"
+
+        rows.append(
+            {
+                "标的": symbol,
+                "建议动作": action,
+                "优先级": priority,
+                "当前股数": current_shares,
+                "当前市值": round(current_value, 2),
+                "目标权重": f"{target_weight:.1%}" if target else "0.0%",
+                "目标市值": round(target_value, 2),
+                "目标股数": target_shares,
+                "差额股数": delta_shares,
+                "建议金额": round(theoretical_delta_value, 2),
+                "现价": round(price, 3) if price else "",
+                "依据": "；".join(reason_parts),
+                "风险提示": risk_note,
+            }
+        )
+
+    order = {"高": 0, "中": 1, "低": 2}
+    action_order = {"清仓": 0, "卖出": 1, "减仓": 2, "买入": 3, "观察": 4, "持有": 5}
+    rows.sort(key=lambda row: (order.get(str(row.get("优先级")), 9), action_order.get(str(row.get("建议动作")), 9), str(row.get("标的"))))
+    return {
+        "rows": rows,
+        "summary": {
+            "account_total": round(effective_account_total, 2),
+            "target_exposure": target_exposure,
+            "target_gross_value": round(target_gross_value, 2),
+            "current_market_value": round(_to_float(track.get("total_market_value", 0.0)), 2),
+            "buy_value_total": round(buy_value_total, 2),
+            "sell_value_total": round(sell_value_total, 2),
+            "net_cash_need": round(buy_value_total - sell_value_total, 2),
+            "risk_state": risk_state,
+            "allow_new_positions": allow_new,
+            "block_new_positions": block_new,
         },
     }
 
@@ -1755,90 +2088,424 @@ def _kpi_cell(label: str, value_str: str, value_class: str, *, inset: bool = Fal
     )
 
 
-def _render_dashboard_panel(snapshot: dict[str, dict[str, Any]]) -> None:
+def _build_home_alerts(snapshot: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+    alerts: list[dict[str, Any]] = []
     pipeline = snapshot.get("pipeline", {}) or {}
-    guard = snapshot.get("daily_guard", {}) or {}
     stock = snapshot.get("stock_advice", {}) or {}
     brief = snapshot.get("today_trade_brief", {}) or {}
-    intraday = snapshot.get("intraday", {}) or {}
-    maturity = snapshot.get("maturity", {}) or {}
-    positions = snapshot.get("real_positions", {}) or {}
-
     summary = brief.get("summary", {}) if isinstance(brief, dict) else {}
-    intraday_indicator = _intraday_indicator(snapshot)
+    risk_state = str(summary.get("risk_state", stock.get("risk_state", "-"))).upper()
+    allow_new = bool(summary.get("allow_new_positions", stock.get("allow_new_positions", False)))
+    if risk_state in {"RISK_OFF", "CRITICAL", "HALT", "BLOCK", "WARN", "CAUTION"}:
+        sev = "P1" if risk_state in {"RISK_OFF", "CRITICAL", "HALT", "BLOCK"} else "P2"
+        alerts.append(
+            {
+                "id": f"risk-{risk_state.lower()}",
+                "severity": sev,
+                "domain": "风控域",
+                "title": f"风险状态 {risk_state}",
+                "duration": "持续监控中",
+                "action": "优先执行减仓与保护性动作",
+                "target": "risk",
+            }
+        )
+    if not allow_new:
+        alerts.append(
+            {
+                "id": "newpos-blocked",
+                "severity": "P2",
+                "domain": "仓位域",
+                "title": "新开仓已禁止",
+                "duration": "当前批次",
+                "action": "暂停扩张，处理持仓风险后再恢复",
+                "target": "rebalance",
+            }
+        )
+    if str(pipeline.get("decision", "-")).upper() not in {"PASS", "OK", "SUCCESS"}:
+        alerts.append(
+            {
+                "id": "pipeline-not-pass",
+                "severity": "P2",
+                "domain": "主流程域",
+                "title": f"主流程结果 {pipeline.get('decision', '-')}",
+                "duration": "最近批次",
+                "action": "进入运维中心复跑并查看批次对比",
+                "target": "ops",
+            }
+        )
+    tasks = list_task_records(TASKS_DIR, limit=20)
+    failed = [t for t in tasks if str(getattr(t, "status", "")).lower() == "failed"]
+    if failed:
+        alerts.append(
+            {
+                "id": "task-failed",
+                "severity": "P1",
+                "domain": "调度域",
+                "title": f"近20任务失败 {len(failed)} 个",
+                "duration": "最近运行窗口",
+                "action": "进入运维中心任务页定位失败日志",
+                "target": "ops",
+            }
+        )
+    return sorted(alerts, key=lambda row: str(row.get("severity", "P3")))
+
+
+@st.cache_data(ttl=60, show_spinner=False)
+def _cached_home_rebalance(
+    current_rows: list[dict[str, Any]],
+    current_rows_signature: str,
+    snapshot_signature: str,
+    account_total: float,
+) -> dict[str, Any]:
+    """首页只读摘要的轻量 rebalance 缓存包装。
+
+    通过 signature 字符串保证 snapshot/positions 变化时缓存自动失效。
+    """
+    current_rows, _err = _validate_position_rows(
+        current_rows if isinstance(current_rows, list) else []
+    )
+    snapshot = build_latest_snapshot(REPORT_DIR)
+    return _build_rebalance_plan(
+        current_rows=current_rows,
+        snapshot=snapshot,
+        account_total=float(account_total or 0.0),
+        min_trade_value=1000.0,
+    )
+
+
+def _ai_excerpt_truncated(limit: int = 3, char_cap: int = 80) -> list[str]:
+    """AI 便签：限定行数与单行长度，避免首页小卡爆行。"""
+    rows = _ai_report_excerpt(limit=limit)
+    out: list[str] = []
+    for line in rows:
+        text = str(line).strip()
+        if len(text) > char_cap:
+            text = text[: char_cap - 1] + "…"
+        out.append(text)
+    return out
+
+
+def _section_title(idx: int, title: str) -> str:
+    """章节标题：序号 chip + 标题。统一首页五个区域视觉层级。"""
+    return (
+        f'<div style="display:flex;align-items:center;gap:8px;margin:0 0 6px 0">'
+        f'<span style="background:#e2e8f0;color:#0f172a;border-radius:999px;'
+        f'padding:1px 10px;font-size:0.78rem;font-weight:700">{idx}</span>'
+        f'<span style="font-size:1.02rem;font-weight:700;color:#0f172a">{escape(title)}</span>'
+        f"</div>"
+    )
+
+
+def _render_dashboard_panel(snapshot: dict[str, dict[str, Any]]) -> None:
+    """首页：量化股民的 5 个操盘核心 —— 持仓/调仓/候选/AI/运维。"""
+
+    pipeline = snapshot.get("pipeline", {}) or {}
+    stock = snapshot.get("stock_advice", {}) or {}
+    brief = snapshot.get("today_trade_brief", {}) or {}
+    positions_data = snapshot.get("real_positions", {}) or {}
+    summary = brief.get("summary", {}) if isinstance(brief, dict) else {}
+    intraday_ind = _intraday_indicator(snapshot)
+    current_rows_raw, from_workbench = _get_effective_positions_rows()
+    current_rows, _ = _validate_position_rows(current_rows_raw)
+    current_symbols = _get_position_symbol_set(current_rows)
 
     decision_txt = str(pipeline.get("decision", "-"))
-    intra_txt = str(intraday_indicator["status"])
     risk_txt = str(summary.get("risk_state", stock.get("risk_state", "-")))
     allow_new = bool(summary.get("allow_new_positions", stock.get("allow_new_positions", False)))
-    tgt = f"{_to_float(summary.get('target_exposure', stock.get('target_exposure', 0.0))):.0%}"
-    total_pnl = _to_float(positions.get("total_pnl", 0.0))
-    pos_count = len(positions.get("tracked_positions", []) or [])
-    maturity_stage = str((maturity.get("summary", {}) or {}).get("stage", "-"))
+    intra_txt = str(intraday_ind["status"])
 
-    # KPI 卡片：上行 5 决策指标 + 下行 3 账户指标
+    # ── 顶部状态摘要条 + 全局刷新 ─────────────────────────────
     with st.container(border=True):
-        st.markdown(
-            '<div class="cb-kpi-merge-head"><p class="cb-kmh-zone">决策状态</p>'
-            '<span class="cb-kmh-sep" aria-hidden="true"></span>'
-            '<p class="cb-kmh-zone cb-kmh-r">账户概览</p></div>',
-            unsafe_allow_html=True,
-        )
-        kc = st.columns([1, 1, 1, 1, 1, 0.07, 1, 1, 1])
+        head_l, head_r = st.columns([3, 1])
+        with head_l:
+            st.markdown(
+                '<div class="cb-kpi-merge-head">'
+                '<p class="cb-kmh-zone">今日操盘状态</p>'
+                "</div>",
+                unsafe_allow_html=True,
+            )
+        with head_r:
+            if st.button("刷新数据", key="home_refresh_top", use_container_width=True):
+                st.cache_data.clear()
+                st.rerun()
+        kc = st.columns([1, 1, 1, 1, 0.06, 2])
         with kc[0]:
             _kpi_cell("主流程", decision_txt, _class_pipeline_decision(decision_txt), inset=True)
         with kc[1]:
-            _kpi_cell("盘中", intra_txt, _class_intraday_status(intra_txt), inset=True)
-        with kc[2]:
             _kpi_cell("风控", risk_txt, _class_risk_state(risk_txt), inset=True)
+        with kc[2]:
+            _kpi_cell("盘中", intra_txt, _class_intraday_status(intra_txt), inset=True)
         with kc[3]:
             _kpi_cell("新开仓", "允许" if allow_new else "禁止", "cb-ok" if allow_new else "cb-bad", inset=True)
         with kc[4]:
-            _kpi_cell("目标仓位", tgt, "cb-muted", inset=True)
-        with kc[5]:
             st.markdown('<div class="cb-kpi-vdiv"></div>', unsafe_allow_html=True)
-        with kc[6]:
-            _kpi_cell("持仓数", str(pos_count), "cb-muted", inset=True)
-        with kc[7]:
-            _kpi_cell("总盈亏", f"{total_pnl:.2f}", _class_pnl(total_pnl), inset=True)
-        with kc[8]:
-            _kpi_cell("成熟阶段", maturity_stage, "cb-muted", inset=True)
+        with kc[5]:
+            st.info(_build_overview_summary(snapshot))
 
-    # 一句话摘要
-    st.info(_build_overview_summary(snapshot))
-
-    # 快速导航
-    st.markdown("##### 快速导航")
-    nav1, nav2, nav3 = st.columns(3)
-    with nav1:
-        with st.container(border=True):
-            st.markdown("**今日清单**")
-            st.caption("盘前→盘中→盘后完整流程")
-    with nav2:
-        with st.container(border=True):
-            st.markdown("**执行看板**")
-            st.caption("按顺序执行 Final Plan")
-    with nav3:
-        with st.container(border=True):
-            st.markdown("**候选分析**")
-            st.caption("可执行 / 观察 / 不追 分层")
-
-    # AI 便签
-    ai_excerpt = _ai_report_excerpt()
-    if ai_excerpt:
-        st.markdown("##### AI 便签")
-        with st.container(border=True):
-            st.info("\n\n".join(ai_excerpt))
-
-    # 数据时效（紧凑页脚）
-    freshness = _get_data_freshness(snapshot)
     st.divider()
-    ft1, ft2, ft3, ft4 = st.columns(4)
-    ft1.caption(f"数据日期：{freshness.get('latest_date', '-')}")
-    ft2.caption(f"时效状态：{freshness.get('status', '-')}")
-    days_stale = freshness.get("days_stale")
-    ft3.caption(f"滞后天数：{'-' if days_stale is None else str(days_stale)}")
-    ft4.caption(f"AI 报告：{_file_mtime_label_kpi(REPORT_DIR / 'copilot_analysis_latest.md')}")
+
+    # ── 区域 1 & 2：持仓情况 | 如何调仓 ─────────────────────────
+    sec1, sec2 = st.columns([1.1, 1.0], gap="medium")
+
+    # ── 1. 持仓情况 ──
+    with sec1:
+        with st.container(border=True):
+            h1, h2 = st.columns([2.5, 1])
+            h1.markdown(_section_title(1, "持仓情况"), unsafe_allow_html=True)
+            if h2.button("进入持仓跟踪 →", key="nav_positions", use_container_width=True):
+                _navigate_to_page("positions")
+            tracked = positions_data.get("tracked_positions", []) if isinstance(positions_data, dict) else []
+            tracked = tracked if isinstance(tracked, list) else []
+            tracked_symbols = _get_position_symbol_set(tracked)
+            track_is_stale = current_symbols != tracked_symbols
+            pos_count = len(current_rows)
+            has_pos = len(tracked) > 0 and not track_is_stale
+            total_mv = _to_float(positions_data.get("total_market_value", 0.0)) if has_pos else None
+            total_pnl = _to_float(positions_data.get("total_pnl", 0.0)) if has_pos else None
+            pos_risk = str(positions_data.get("risk_state", stock.get("risk_state", "-")))
+            m1, m2, m3, m4 = st.columns(4)
+            m1.metric("持仓数", pos_count)
+            m2.metric("总市值", f"{total_mv:,.0f}" if total_mv is not None else "-")
+            m3.metric("总盈亏", f"{total_pnl:,.2f}" if total_pnl is not None else "-")
+            m4.metric("风险状态", pos_risk)
+            if track_is_stale:
+                if from_workbench:
+                    st.warning("当前持仓草稿与最近一次收益跟踪结果不一致，首页已按草稿显示持仓数。")
+                else:
+                    st.warning("当前持仓与最近一次收益跟踪结果不一致，首页已按当前持仓显示持仓数。")
+            if tracked and not track_is_stale:
+                pos_df = [
+                    {
+                        "标的": r.get("symbol", ""),
+                        "股数": r.get("shares", ""),
+                        "成本": r.get("cost_price", ""),
+                        "现价": r.get("current_price", ""),
+                        "浮盈率": r.get("pnl_pct", ""),
+                        "动作建议": r.get("action_text", r.get("action", "")),
+                    }
+                    for r in tracked
+                    if isinstance(r, dict)
+                ]
+                st.dataframe(
+                    _as_df(pos_df),
+                    width="stretch",
+                    height=_dataframe_viewport_height(len(pos_df), min_h=120, max_h=280),
+                    hide_index=True,
+                )
+            elif current_rows:
+                preview_df = [
+                    {
+                        "标的": r.get("symbol", ""),
+                        "股数": r.get("shares", ""),
+                        "成本": r.get("cost_price", ""),
+                        "现价": "",
+                        "浮盈率": "待重算",
+                        "动作建议": "待重算",
+                    }
+                    for r in current_rows
+                    if isinstance(r, dict)
+                ]
+                st.dataframe(
+                    _as_df(preview_df),
+                    width="stretch",
+                    height=_dataframe_viewport_height(len(preview_df), min_h=120, max_h=280),
+                    hide_index=True,
+                )
+            else:
+                st.info("暂无持仓记录。请在「持仓跟踪」页录入持仓并运行重算。")
+
+    # ── 2. 如何调仓 ──
+    with sec2:
+        with st.container(border=True):
+            h1, h2 = st.columns([2.5, 1])
+            h1.markdown(_section_title(2, "如何调仓"), unsafe_allow_html=True)
+            if h2.button("进入调仓计划 →", key="nav_rebalance", use_container_width=True):
+                _navigate_to_page("rebalance")
+            acct_total = _to_float(positions_data.get("total_market_value", 0.0))
+            pos_sig = repr(current_rows)
+            snap_sig = (
+                f"{positions_data.get('asof', '')}|{stock.get('asof', '')}|"
+                f"{(snapshot.get('today_trade_brief', {}) or {}).get('date', '')}"
+            )
+            try:
+                plan = _cached_home_rebalance(current_rows, pos_sig, snap_sig, acct_total)
+            except Exception:
+                plan = {"rows": [], "summary": {}}
+            plan_summary = plan.get("summary", {})
+            plan_rows = plan.get("rows", []) if isinstance(plan.get("rows"), list) else []
+            k1, k2, k3, k4 = st.columns(4)
+            tgt_exp = _to_float(plan_summary.get("target_exposure"))
+            k1.metric("目标仓位", f"{tgt_exp:.0%}" if plan_summary else "-")
+            k2.metric("建议买入", f"{_to_float(plan_summary.get('buy_value_total')):,.0f}" if plan_summary else "-")
+            k3.metric("建议卖出", f"{_to_float(plan_summary.get('sell_value_total')):,.0f}" if plan_summary else "-")
+            k4.metric("净资金需求", f"{_to_float(plan_summary.get('net_cash_need')):,.0f}" if plan_summary else "-")
+            if bool(plan_summary.get("block_new_positions")):
+                st.warning("风控或盘中动作限制新增买入，仅展示持有/观察/减仓建议。")
+
+            def _action_of(row: dict[str, Any]) -> str:
+                return str(row.get("建议动作", "")).strip()
+
+            buy_rows = [r for r in plan_rows if _action_of(r) == "买入"][:5]
+            sell_rows = [r for r in plan_rows if _action_of(r) in {"卖出", "清仓", "减仓"}][:5]
+            watch_rows = [r for r in plan_rows if _action_of(r) in {"观察", "持有"}][:5]
+            if buy_rows:
+                st.caption(f"建议买入（Top {len(buy_rows)}）")
+                st.dataframe(
+                    _as_df(buy_rows),
+                    width="stretch",
+                    height=_dataframe_viewport_height(len(buy_rows), min_h=80, max_h=180),
+                    hide_index=True,
+                )
+            if sell_rows:
+                st.caption(f"建议卖出/减仓/清仓（{len(sell_rows)} 只）")
+                st.dataframe(
+                    _as_df(sell_rows),
+                    width="stretch",
+                    height=_dataframe_viewport_height(len(sell_rows), min_h=80, max_h=180),
+                    hide_index=True,
+                )
+            if not buy_rows and not sell_rows:
+                if watch_rows:
+                    st.caption(f"持有/观察（{len(watch_rows)} 只）")
+                    st.dataframe(
+                        _as_df(watch_rows),
+                        width="stretch",
+                        height=_dataframe_viewport_height(len(watch_rows), min_h=80, max_h=160),
+                        hide_index=True,
+                    )
+                else:
+                    st.info("暂无调仓建议，请先录入持仓并生成调仓计划。")
+
+    # ── 区域 3：候选标的 ─────────────────────────────────────────
+    st.markdown(_section_title(3, "候选标的"), unsafe_allow_html=True)
+    layers = _classify_candidate_layers(snapshot)
+    la = layers.get("actionable", [])
+    lm = layers.get("monitor", [])
+    lv = layers.get("avoid", [])
+    ca, cm, cv = st.columns(3)
+
+    def _mini_layer_table(title: str, rows: list[dict[str, Any]], cls: str, col: Any) -> None:
+        with col:
+            with st.container(border=True):
+                top_score = None
+                for r in rows:
+                    sv = _score_chartable(r.get("score"))
+                    if sv is not None:
+                        top_score = sv if top_score is None else max(top_score, sv)
+                top_html = (
+                    f'<span style="margin-left:8px;color:#64748b;font-size:0.78rem">Top1 分钟得分 {top_score:.2f}</span>'
+                    if top_score is not None
+                    else ""
+                )
+                count_html = (
+                    f'<div style="display:flex;align-items:baseline;gap:6px;margin:0 0 4px 0">'
+                    f'<span class="cb-candidate-count cb-cc-sm {cls}" style="font-size:0.95rem">{len(rows)} {title}</span>'
+                    f"{top_html}"
+                    f"</div>"
+                )
+                st.markdown(count_html, unsafe_allow_html=True)
+                if rows:
+                    display = _candidate_home_rows_zh(rows[:8])
+                    st.dataframe(
+                        _as_df(display),
+                        width="stretch",
+                        height=_dataframe_viewport_height(len(display), min_h=80, max_h=220),
+                        hide_index=True,
+                    )
+                else:
+                    st.caption("暂无")
+
+    _mini_layer_table("可执行", la, "cb-ok", ca)
+    _mini_layer_table("继续观察", lm, "cb-warn", cm)
+    _mini_layer_table("明确不追", lv, "cb-bad", cv)
+
+    if not la and not lm and not lv:
+        st.info("暂无候选标的数据。请先运行主流程或选股建议任务（运维 → 补跑）。")
+
+    st.divider()
+
+    # ── 区域 4 & 5：AI分析建议 | 运维状态 ──────────────────────
+    sec4, sec5 = st.columns([1.1, 1.0], gap="medium")
+
+    # ── 4. AI 分析建议 ──
+    with sec4:
+        with st.container(border=True):
+            h1, h2 = st.columns([2.5, 1])
+            h1.markdown(_section_title(4, "AI 分析建议"), unsafe_allow_html=True)
+            if h2.button("进入 AI 分析 →", key="nav_ai", use_container_width=True):
+                _navigate_to_page("ai")
+            ai_excerpt = _ai_excerpt_truncated(limit=3, char_cap=80)
+            if ai_excerpt:
+                for line in ai_excerpt:
+                    st.markdown(f"- {line}")
+            else:
+                st.caption("暂无 AI 分析报告。请在「AI 分析」页触发生成。")
+            ai_mtime = _file_mtime_label_kpi(REPORT_DIR / "copilot_analysis_latest.md")
+            st.caption(f"报告更新：{ai_mtime}")
+
+    # ── 5. 运维状态 ──
+    with sec5:
+        with st.container(border=True):
+            h1, h2 = st.columns([2.5, 1])
+            h1.markdown(_section_title(5, "运维状态"), unsafe_allow_html=True)
+            if h2.button("进入运维 →", key="nav_ops", use_container_width=True):
+                _navigate_to_page("ops")
+            tasks = list_task_records(TASKS_DIR, limit=20)
+            run_cnt = len([t for t in tasks if str(getattr(t, "status", "")).lower() == "running"])
+            fail_cnt = len([t for t in tasks if str(getattr(t, "status", "")).lower() == "failed"])
+            ok_cnt = len([t for t in tasks if str(getattr(t, "status", "")).lower() == "success"])
+            pending_cnt = len([t for t in tasks if str(getattr(t, "status", "")).lower() == "pending"])
+            op1, op2, op3, op4 = st.columns(4)
+            op1.metric("运行中", run_cnt)
+            op2.metric(
+                "失败",
+                fail_cnt,
+                delta=f"+{fail_cnt}" if fail_cnt else None,
+                delta_color="inverse",
+            )
+            op3.metric("成功", ok_cnt)
+            op4.metric("排队", pending_cnt)
+            alerts = _build_home_alerts(snapshot)
+            severity_order = {"P1": 0, "P2": 1, "P3": 2}
+            alerts.sort(key=lambda a: severity_order.get(str(a.get("severity", "P3")), 3))
+            resolved_ids = set(st.session_state.get("ui_home_resolved_alerts", []))
+            open_alerts = [a for a in alerts if str(a.get("id")) not in resolved_ids]
+            if open_alerts:
+                hl, hr = st.columns([3, 1])
+                hl.markdown("**待处理告警**")
+                if hr.button("全部已处理", key="home_resolve_all", use_container_width=True):
+                    st.session_state.ui_home_resolved_alerts = list(
+                        resolved_ids | {str(a.get("id", "")) for a in open_alerts}
+                    )
+                    st.rerun()
+                for alert in open_alerts:
+                    aid = str(alert.get("id", ""))
+                    sev = str(alert.get("severity", "P3"))
+                    if sev == "P1":
+                        bg, border = "#fee2e2", "2px solid #b91c1c"
+                    elif sev == "P2":
+                        bg, border = "#fef3c7", "1px solid #b45309"
+                    else:
+                        bg, border = "#f1f5f9", "1px solid #94a3b8"
+                    st.markdown(
+                        f'<div style="background:{bg};border-left:{border};padding:6px 10px;'
+                        f'border-radius:6px;margin-bottom:4px">'
+                        f'<b>{escape(sev)}</b> {escape(str(alert.get("title", "-")))}<br>'
+                        f'<span style="font-size:0.8rem;color:#555">{escape(str(alert.get("action", "-")))}</span>'
+                        "</div>",
+                        unsafe_allow_html=True,
+                    )
+                    if st.button("已处理", key=f"home_resolve_{aid}"):
+                        st.session_state.ui_home_resolved_alerts = list(resolved_ids | {aid})
+                        st.rerun()
+            else:
+                st.caption("无待处理告警")
+            freshness = _get_data_freshness(snapshot)
+            st.caption(
+                f"数据日期：{freshness.get('latest_date', '-')} | "
+                f"时效：{freshness.get('status', '-')} | "
+                f"滞后：{freshness.get('days_stale', '-')} 天"
+            )
 
 
 def _render_candidate_analysis_panel(snapshot: dict[str, dict[str, Any]]) -> None:
@@ -1877,49 +2544,39 @@ def _render_candidate_analysis_panel(snapshot: dict[str, dict[str, Any]]) -> Non
     la, lm, lv = layers["actionable"], layers["monitor"], layers["avoid"]
     la_zh, lm_zh, lv_zh = (_candidate_layer_rows_zh(la), _candidate_layer_rows_zh(lm), _candidate_layer_rows_zh(lv))
 
-    col_a, col_b, col_c = st.columns(3)
-    with col_a:
-        st.markdown(
-            f'<span class="cb-candidate-count cb-ok" style="font-size:1.05rem">{len(la)} 可执行</span>',
-            unsafe_allow_html=True,
-        )
-        _df_s = _df_symbol_scores_bars_zh(la_zh)
+    def _render_candidate_layer_detail(title: str, rows_zh: list[dict[str, Any]]) -> None:
+        if not rows_zh:
+            st.caption("暂无")
+            return
+        _df_s = _df_symbol_scores_bars_zh(rows_zh)
         if _df_s is not None and not _df_s.empty:
             if not _render_altair_score_bars(
-                _df_s, height_px=min(260, 72 + len(_df_s) * 22), title="可执行得分"
+                _df_s, height_px=min(260, 72 + len(_df_s) * 22), title=f"{title}分钟得分"
             ):
                 st.bar_chart(_df_s, horizontal=True, height=min(260, 72 + len(_df_s) * 22), sort=False)
+        compact_rows = _select_columns(rows_zh, _CANDIDATE_COMPACT_COLUMNS)
         st.dataframe(
-            _as_df(la_zh), width="stretch", height=_dataframe_viewport_height(len(la_zh), max_h=240)
+            _as_df(compact_rows),
+            width="stretch",
+            height=_dataframe_viewport_height(len(compact_rows), max_h=300),
+            hide_index=True,
         )
-    with col_b:
-        st.markdown(
-            f'<span class="cb-candidate-count cb-warn" style="font-size:1.05rem">{len(lm)} 继续观察</span>',
-            unsafe_allow_html=True,
-        )
-        _df_s = _df_symbol_scores_bars_zh(lm_zh)
-        if _df_s is not None and not _df_s.empty:
-            if not _render_altair_score_bars(
-                _df_s, height_px=min(260, 72 + len(_df_s) * 22), title="继续观察得分"
-            ):
-                st.bar_chart(_df_s, horizontal=True, height=min(260, 72 + len(_df_s) * 22), sort=False)
-        st.dataframe(
-            _as_df(lm_zh), width="stretch", height=_dataframe_viewport_height(len(lm_zh), max_h=240)
-        )
-    with col_c:
-        st.markdown(
-            f'<span class="cb-candidate-count cb-bad" style="font-size:1.05rem">{len(lv)} 明确不追</span>',
-            unsafe_allow_html=True,
-        )
-        _df_s = _df_symbol_scores_bars_zh(lv_zh)
-        if _df_s is not None and not _df_s.empty:
-            if not _render_altair_score_bars(
-                _df_s, height_px=min(260, 72 + len(_df_s) * 22), title="明确不追得分"
-            ):
-                st.bar_chart(_df_s, horizontal=True, height=min(260, 72 + len(_df_s) * 22), sort=False)
-        st.dataframe(
-            _as_df(lv_zh), width="stretch", height=_dataframe_viewport_height(len(lv_zh), max_h=240)
-        )
+        with st.expander("查看详细因子与门控原因"):
+            detail_rows = _select_columns(rows_zh, _CANDIDATE_DETAIL_COLUMNS)
+            st.dataframe(
+                _as_df(detail_rows),
+                width="stretch",
+                height=_dataframe_viewport_height(len(detail_rows), max_h=360),
+                hide_index=True,
+            )
+
+    tab_a, tab_b, tab_c = st.tabs([f"可执行 {len(la)}", f"继续观察 {len(lm)}", f"明确不追 {len(lv)}"])
+    with tab_a:
+        _render_candidate_layer_detail("可执行", la_zh)
+    with tab_b:
+        _render_candidate_layer_detail("继续观察", lm_zh)
+    with tab_c:
+        _render_candidate_layer_detail("明确不追", lv_zh)
 
     st.markdown("**分钟级前排信号**")
     if signal_rows:
@@ -1928,7 +2585,7 @@ def _render_candidate_analysis_panel(snapshot: dict[str, dict[str, Any]]) -> Non
             {
                 "标的": row.get("symbol", ""),
                 "信号": row.get("signal", ""),
-                "得分": row.get("score", ""),
+                "分钟得分": row.get("score", ""),
                 "动量": row.get("momentum", ""),
                 "突破": row.get("breakout", ""),
                 "量能Z": row.get("volume_z", ""),
@@ -1940,33 +2597,51 @@ def _render_candidate_analysis_panel(snapshot: dict[str, dict[str, Any]]) -> Non
         if pd is not None and score_df is not None and not score_df.empty:
             ch_col, tbl_col = st.columns([1.0, 1.12])
             with ch_col:
-                st.caption("前排「得分」条形：由高到低排序（右侧为同源明细表）")
+                st.caption("前排「分钟得分」条形：由高到低排序（右侧为同源明细表）")
                 if not _render_altair_score_bars(
-                    score_df, height_px=min(300, 100 + len(score_df) * 26), title="分钟前排得分"
+                    score_df, height_px=min(300, 100 + len(score_df) * 26), title="分钟前排分钟得分"
                 ):
                     st.bar_chart(score_df, horizontal=True, height=min(300, 100 + len(score_df) * 26), sort=False)
             with tbl_col:
                 st.dataframe(
-                    _minute_df,
+                    _as_df(_select_columns(minute_rows_zh, _MINUTE_COMPACT_COLUMNS)),
                     width="stretch",
                     height=_dataframe_viewport_height(len(sig_rows_data), max_h=280),
+                    hide_index=True,
                 )
         else:
             st.dataframe(
-                _minute_df,
+                _as_df(_select_columns(minute_rows_zh, _MINUTE_COMPACT_COLUMNS)),
                 width="stretch",
                 height=_dataframe_viewport_height(len(sig_rows_data), max_h=280),
+                hide_index=True,
+            )
+        with st.expander("查看分钟级详细因子"):
+            st.dataframe(
+                _minute_df,
+                width="stretch",
+                height=_dataframe_viewport_height(len(sig_rows_data), max_h=320),
+                hide_index=True,
             )
     else:
         st.info("暂无分钟级信号。请运行盘中分析任务（运维中心 → 补跑 → 分钟分析）。")
     if final_plan:
         st.markdown("**执行模板**")
         exec_plan_rows = final_plan[:10]
+        exec_rows_zh = _build_execution_rows(exec_plan_rows)
         st.dataframe(
-            _as_df(_build_execution_rows(exec_plan_rows)),
+            _as_df(_select_columns(exec_rows_zh, _EXECUTION_COMPACT_COLUMNS)),
             width="stretch",
             height=_dataframe_viewport_height(len(exec_plan_rows), max_h=260),
+            hide_index=True,
         )
+        with st.expander("查看执行模板完整字段"):
+            st.dataframe(
+                _as_df(exec_rows_zh),
+                width="stretch",
+                height=_dataframe_viewport_height(len(exec_plan_rows), max_h=360),
+                hide_index=True,
+            )
 
 
 def _render_risk_panel(snapshot: dict[str, dict[str, Any]]) -> None:
@@ -2465,44 +3140,11 @@ def _render_batches_panel() -> None:
 
 
 def _render_positions_editor() -> None:
-    st.subheader("持仓工作台")
+    st.subheader("持仓跟踪")
     _caption_refresh_time(POSITIONS_SOURCE_KEYS)
     st.caption("查看持仓收益、编辑持仓信息、保存并重算收益跟踪。")
 
-    # ── 只读持仓概览 ──
-    latest_positions = load_json_safe(REPORT_DIR / "real_positions_track_latest.json")
-    tracked_rows = latest_positions.get("tracked_positions", []) if isinstance(latest_positions, dict) else []
-    if tracked_rows:
-        with st.expander("最新收益跟踪概览", expanded=True):
-            col1, col2, col3, col4 = st.columns(4)
-            col1.metric("跟踪日期", str(latest_positions.get("asof", "-")))
-            col2.metric("总市值", f"{_to_float(latest_positions.get('total_market_value', 0.0)):.2f}")
-            col3.metric("总盈亏", f"{_to_float(latest_positions.get('total_pnl', 0.0)):.2f}")
-            col4.metric("风险状态", str(latest_positions.get("risk_state", "-")))
-            pos_df = [
-                {
-                    "标的": row.get("symbol", ""),
-                    "股数": row.get("shares", ""),
-                    "成本": row.get("cost_price", ""),
-                    "现价": row.get("current_price", ""),
-                    "浮盈亏": row.get("pnl", ""),
-                    "浮盈率": row.get("pnl_pct", ""),
-                    "动作": row.get("action_text", row.get("action", "")),
-                    "分钟信号": (row.get("intraday_confirmation", {}) or {}).get("signal", ""),
-                }
-                for row in tracked_rows if isinstance(row, dict)
-            ]
-            st.dataframe(
-                _as_df(pos_df),
-                width="stretch",
-                height=_dataframe_viewport_height(len(pos_df), min_h=120, max_h=320),
-            )
-    else:
-        st.info('还没有最新的收益跟踪结果。请先在运维中心运行"真实持仓"任务。')
-
-    st.divider()
-
-    # ── 可编辑持仓工作区 ──
+    # ── 与工作区对齐后，再判断「归档跟踪」是否与当前草稿/落盘一致 ──
     payload = load_positions(POSITIONS_FILE)
     rows = payload.get("positions", []) if isinstance(payload, dict) else []
     template_row = {
@@ -2531,13 +3173,55 @@ def _render_positions_editor() -> None:
     selected_index = int(st.session_state.get("positions_workbench_selected", 0))
     selected_index = max(0, min(selected_index, len(draft_rows) - 1))
     st.session_state["positions_workbench_selected"] = selected_index
+
     track = load_json_safe(REPORT_DIR / "real_positions_track_latest.json")
     stock = load_json_safe(REPORT_DIR / "stock_advice_latest.json")
+    tracked_rows_raw = track.get("tracked_positions", []) if isinstance(track, dict) else []
+    tracked_list = tracked_rows_raw if isinstance(tracked_rows_raw, list) else []
     current_symbols = _get_position_symbol_set(draft_rows)
-    tracked_symbols = _get_position_symbol_set(
-        track.get("tracked_positions", []) if isinstance(track, dict) else []
-    )
-    track_is_stale = bool(current_symbols) and current_symbols != tracked_symbols
+    tracked_symbols = _get_position_symbol_set(tracked_list)
+    track_is_stale = current_symbols != tracked_symbols
+
+    # ── 只读：上次重算写入的归档（可能与当前左侧维护不一致）──
+    if tracked_list:
+        with st.expander("最新收益跟踪概览（上次重算归档）", expanded=not track_is_stale):
+            if track_is_stale:
+                st.warning(
+                    "以下内容来自最近一次跟踪文件快照，与您当前在工作区维护的持仓不一致。"
+                    " 请勿当作实时盈亏；请先使用下方「保存当前持仓并重新计算」或「仅重新计算收益跟踪」。"
+                )
+            else:
+                st.caption("与当前持仓一致，可作为当前参考。")
+            col1, col2, col3, col4 = st.columns(4)
+            col1.metric("跟踪日期", str(track.get("asof", "-")))
+            col2.metric("总市值", f"{_to_float(track.get('total_market_value', 0.0)):.2f}")
+            col3.metric("总盈亏", f"{_to_float(track.get('total_pnl', 0.0)):.2f}")
+            col4.metric("风险状态", str(track.get("risk_state", "-")))
+            pos_df = [
+                {
+                    "标的": row.get("symbol", ""),
+                    "股数": row.get("shares", ""),
+                    "成本": row.get("cost_price", ""),
+                    "现价": row.get("current_price", ""),
+                    "浮盈亏": row.get("pnl", ""),
+                    "浮盈率": row.get("pnl_pct", ""),
+                    "动作": row.get("action_text", row.get("action", "")),
+                    "分钟信号": (row.get("intraday_confirmation", {}) or {}).get("signal", ""),
+                }
+                for row in tracked_list
+                if isinstance(row, dict)
+            ]
+            st.dataframe(
+                _as_df(pos_df),
+                width="stretch",
+                height=_dataframe_viewport_height(len(pos_df), min_h=120, max_h=320),
+            )
+    else:
+        st.info('还没有最新的收益跟踪结果。请先在运维中心运行"真实持仓"任务。')
+
+    st.divider()
+
+    # ── 可编辑持仓：指标 ──
     overview1, overview2, overview3, overview4, overview5 = st.columns(5)
     overview1.metric("当前持仓数", len([row for row in draft_rows if str(row.get("symbol", "")).strip()]))
     overview2.metric("最近重算日期", "待重算" if track_is_stale else (str(track.get("asof", "-")) if track else "-"))
@@ -2546,6 +3230,12 @@ def _render_positions_editor() -> None:
     overview5.metric("风险状态", str(stock.get("risk_state", track.get("risk_state", "-"))) if (stock or track) else "-")
     if track_is_stale:
         st.warning("当前持仓已经变化，但收益跟踪结果还没刷新。页面里的收益相关信息暂不采用旧结果。")
+
+    def _reset_positions_editor_state() -> None:
+        for key in list(st.session_state.keys()):
+            k = str(key)
+            if k.startswith("positions_editor_") or k == "positions_workbench_picker":
+                st.session_state.pop(key, None)
 
     st.markdown("**1. 当前持仓**")
     left_col, right_col = st.columns([1.1, 1.9])
@@ -2565,6 +3255,7 @@ def _render_positions_editor() -> None:
         )
         if new_index != selected_index:
             st.session_state["positions_workbench_selected"] = new_index
+            _reset_positions_editor_state()
             st.rerun()
         list_rows = _build_positions_overview_rows(draft_rows, track)
         if list_rows:
@@ -2573,13 +3264,24 @@ def _render_positions_editor() -> None:
         if action_col1.button("新增持仓", width="stretch"):
             draft_rows.append(dict(template_row))
             st.session_state["positions_workbench_selected"] = len(draft_rows) - 1
+            _reset_positions_editor_state()
             st.rerun()
         if action_col2.button("删除当前持仓", width="stretch"):
             if len(draft_rows) <= 1:
                 draft_rows[0] = dict(template_row)
             else:
                 draft_rows.pop(selected_index)
+            cleaned_after_delete, delete_errors = _validate_position_rows(draft_rows)
+            if delete_errors:
+                st.error("删除后持仓数据校验失败，未落盘：\n- " + "\n- ".join(delete_errors))
+            else:
+                save_positions(POSITIONS_FILE, cleaned_after_delete)
+                st.session_state["positions_workbench_rows"] = [
+                    dict(template_row, **row) for row in cleaned_after_delete
+                ] or [dict(template_row)]
+                st.session_state["positions_workbench_source"] = repr(cleaned_after_delete)
             st.session_state["positions_workbench_selected"] = max(0, min(selected_index, len(draft_rows) - 1))
+            _reset_positions_editor_state()
             st.rerun()
 
     with right_col:
@@ -2633,21 +3335,6 @@ def _render_positions_editor() -> None:
         cmd = _build_single_task_command(TASK_POSITIONS)
         task_path = _launch_background_task(title=TASK_POSITIONS, category=TASK_POSITIONS, command=cmd)
         st.success(f"已启动后台任务：{task_path}")
-
-    st.markdown("**3. 调仓分析**")
-    analysis = _build_rebalance_analysis(st.session_state["positions_workbench_rows"], track)
-    metrics = analysis.get("metrics", {})
-    ana1, ana2, ana3, ana4 = st.columns(4)
-    ana1.metric("真实持仓", int(metrics.get("real_count", 0)))
-    ana2.metric("目标重合", int(metrics.get("overlap_count", 0)))
-    ana3.metric("待复核持仓", int(metrics.get("review_count", 0)))
-    ana4.metric("待跟踪候选", int(metrics.get("add_watch_count", 0)))
-    st.info(str(analysis.get("summary", "-")))
-    analysis_rows = analysis.get("rows", [])
-    if analysis_rows:
-        st.dataframe(_as_df(analysis_rows), width="stretch", height=320)
-    else:
-        st.info("当前还没有足够的最新数据来生成调仓动作表。")
 
     with st.expander("查看最新收益跟踪", expanded=False):
         _render_real_positions_tracking_for(st.session_state["positions_workbench_rows"])
@@ -2718,6 +3405,89 @@ def _render_positions_editor() -> None:
                 save_signal_overrides(SIGNAL_OVERRIDES_FILE, [])
                 st.success("已清空全部人工信号调整。")
                 st.rerun()
+
+
+def _render_rebalance_plan_page(snapshot: dict[str, dict[str, Any]]) -> None:
+    st.subheader("调仓计划")
+    _caption_refresh_time(POSITIONS_SOURCE_KEYS)
+    st.caption("生成建议清单，不自动写成交记录，也不修改真实持仓。")
+
+    current_rows_raw, _from_workbench = _get_effective_positions_rows()
+    current_rows, errors = _validate_position_rows(current_rows_raw if isinstance(current_rows_raw, list) else [])
+    if errors:
+        st.error("当前持仓文件校验未通过，请先到“持仓跟踪”修正：\n- " + "\n- ".join(errors))
+        return
+
+    track = snapshot.get("real_positions", {}) or {}
+    tracked_symbols = _get_position_symbol_set(
+        track.get("tracked_positions", []) if isinstance(track, dict) else []
+    )
+    current_symbols = _get_position_symbol_set(current_rows)
+    if current_symbols != tracked_symbols:
+        st.warning("当前持仓和最新收益跟踪不一致，建议先在“持仓跟踪”里重新计算。")
+
+    total_market_value = _to_float(track.get("total_market_value", 0.0))
+    default_account_total = max(total_market_value, 0.0)
+    cfg1, cfg2, cfg3, cfg4 = st.columns(4)
+    account_total = cfg1.number_input(
+        "账户总资产",
+        min_value=0.0,
+        value=float(default_account_total),
+        step=10000.0,
+        help="为 0 时退回使用最新持仓总市值。",
+    )
+    available_cash = cfg2.number_input(
+        "可用现金",
+        min_value=0.0,
+        value=0.0,
+        step=10000.0,
+        help="为 0 时不按现金约束压缩买入建议。",
+    )
+    max_single_buy = cfg3.number_input(
+        "单票买入上限",
+        min_value=0.0,
+        value=0.0,
+        step=5000.0,
+        help="为 0 时不限制单票买入金额。",
+    )
+    min_trade = cfg4.number_input(
+        "最小调仓金额",
+        min_value=0.0,
+        value=1000.0,
+        step=500.0,
+    )
+
+    plan = _build_rebalance_plan(
+        current_rows=current_rows,
+        snapshot=snapshot,
+        account_total=float(account_total),
+        available_cash=None if float(available_cash) <= 0 else float(available_cash),
+        max_single_buy_value=float(max_single_buy),
+        min_trade_value=float(min_trade),
+    )
+    summary = plan.get("summary", {})
+    rows = plan.get("rows", [])
+
+    k1, k2, k3, k4, k5 = st.columns(5)
+    k1.metric("账户总资产", f"{_to_float(summary.get('account_total')):.2f}")
+    k2.metric("目标仓位", f"{_to_float(summary.get('target_exposure')):.0%}")
+    k3.metric("预计买入", f"{_to_float(summary.get('buy_value_total')):.2f}")
+    k4.metric("预计卖出", f"{_to_float(summary.get('sell_value_total')):.2f}")
+    k5.metric("净资金需求", f"{_to_float(summary.get('net_cash_need')):.2f}")
+
+    if bool(summary.get("block_new_positions")):
+        st.warning("当前风控或盘中动作限制新增买入，调仓计划只保留持有、观察、减仓或卖出建议。")
+    else:
+        st.success("当前允许生成新增买入建议。")
+
+    if rows:
+        st.dataframe(
+            _as_df(rows),
+            width="stretch",
+            height=_dataframe_viewport_height(len(rows), min_h=220, max_h=520),
+        )
+    else:
+        st.info("暂无可生成的调仓建议。请先维护真实持仓或刷新选股建议。")
 
 
 def _render_charts_panel() -> None:
@@ -2994,37 +3764,33 @@ def _render_cron_panel() -> None:
         st.code(config_path.read_text(encoding="utf-8"), language="ini")
 
 
+PAGE_OPTIONS: list[tuple[str, str]] = [
+    ("dashboard", TAB_TODAY),
+    ("positions", TAB_POSITIONS),
+    ("rebalance", TAB_REBALANCE),
+    ("ai", TAB_AI),
+    ("ops", TAB_OPS),
+]
+PAGE_LABEL_BY_KEY = dict(PAGE_OPTIONS)
+
+
+def _navigate_to_page(page_key: str) -> None:
+    if page_key not in PAGE_LABEL_BY_KEY:
+        return
+    st.session_state["ui_pending_page"] = page_key
+    st.rerun()
+
+
 def main() -> None:
-    st.set_page_config(page_title="A股量化决策驾驶舱", layout="wide", initial_sidebar_state="collapsed")
+    st.set_page_config(page_title="A股量化操盘工作台", layout="wide", initial_sidebar_state="collapsed")
     _ensure_ui_state()
     _ensure_cockpit_css()
     snapshot = build_latest_snapshot(REPORT_DIR)
-    active_page = str(st.session_state.get("ui_active_page", "dashboard"))
     refresh_bar = _format_data_refresh_time(_source_paths(OVERVIEW_SOURCE_KEYS))
-
-    if active_page == "ops":
-        head_l, head_r = st.columns([2.1, 0.9])
-        with head_l:
-            st.title("运维中心")
-            st.caption("补跑、任务、批次、调度与图表维护入口。")
-        with head_r:
-            st.markdown(
-                '<div style="text-align:right;padding-top:8px;line-height:1.35;color:#64748b;font-size:0.82rem">'
-                "数据更新时间<br>"
-                f'<span style="color:#334155;font-weight:600;font-variant-numeric:tabular-nums">{escape(refresh_bar)}</span>'
-                "</div>",
-                unsafe_allow_html=True,
-            )
-            if st.button("返回驾驶舱", key="ops_back_dashboard", width="stretch"):
-                st.session_state.ui_active_page = "dashboard"
-                st.rerun()
-        st.divider()
-        _render_ops_tools()
-        return
 
     head_l, head_r = st.columns([2.05, 0.95])
     with head_l:
-        st.title("A股量化决策驾驶舱")
+        st.title("A股量化操盘工作台")
     with head_r:
         st.markdown(
             '<div style="text-align:right;padding-top:8px;line-height:1.35;color:#64748b;font-size:0.82rem">'
@@ -3033,35 +3799,44 @@ def main() -> None:
             "</div>",
             unsafe_allow_html=True,
         )
-        if st.button("进入运维中心", key="go_ops_center", width="stretch"):
-            st.session_state.ui_active_page = "ops"
-            st.rerun()
-    st.caption("顶栏为全站综合快照时间；分区小字为本页所用文件更新时间。")
-    tabs = st.tabs(
-        [
-            TAB_DASHBOARD,
-            TAB_CHECKLIST,
-            TAB_EXECUTION,
-            TAB_CANDIDATE,
-            TAB_WORKBENCH,
-            TAB_RISK,
-            TAB_AI,
-        ]
+
+    page_keys = [opt[0] for opt in PAGE_OPTIONS]
+    page_labels = [opt[1] for opt in PAGE_OPTIONS]
+    pending_key = str(st.session_state.get("ui_pending_page", "") or "")
+    if pending_key in page_keys:
+        st.session_state["ui_active_page"] = pending_key
+        st.session_state["ui_nav_radio"] = PAGE_LABEL_BY_KEY[pending_key]
+    st.session_state["ui_pending_page"] = ""
+    active_key = str(st.session_state.get("ui_active_page", "dashboard"))
+    if active_key not in page_keys:
+        active_key = "dashboard"
+        st.session_state["ui_active_page"] = active_key
+    active_label = st.radio(
+        "导航",
+        options=page_labels,
+        index=page_keys.index(active_key),
+        horizontal=True,
+        label_visibility="collapsed",
+        key="ui_nav_radio",
     )
-    with tabs[0]:
+    selected_key = page_keys[page_labels.index(active_label)]
+    if selected_key != active_key:
+        st.session_state.ui_active_page = selected_key
+        st.rerun()
+
+    st.caption("量化操盘工作台：首页聚合持仓/调仓/候选/AI分析/运维，点击各区域按钮可直接跳转。")
+    st.divider()
+
+    if selected_key == "dashboard":
         _render_dashboard_panel(snapshot)
-    with tabs[1]:
-        _render_actions_panel(snapshot)
-    with tabs[2]:
-        _render_trader_panel(snapshot)
-    with tabs[3]:
-        _render_candidate_analysis_panel(snapshot)
-    with tabs[4]:
+    elif selected_key == "positions":
         _render_positions_editor()
-    with tabs[5]:
-        _render_risk_panel(snapshot)
-    with tabs[6]:
+    elif selected_key == "rebalance":
+        _render_rebalance_plan_page(snapshot)
+    elif selected_key == "ai":
         _render_ai_panel()
+    elif selected_key == "ops":
+        _render_ops_tools()
 
 
 if __name__ == "__main__":

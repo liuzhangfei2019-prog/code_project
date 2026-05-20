@@ -1,25 +1,25 @@
 {
-  "run_id": "20260430_083003",
+  "run_id": "20260520_064044",
   "objective": "return_first",
   "decision": "PASS",
   "eval_universe": {
-    "file": "reports/quant_mvp/daily_pipeline_20260430_083003/eval_universe.txt",
-    "meta_file": "reports/quant_mvp/daily_pipeline_20260430_083003/eval_universe_meta.json",
-    "window_start": "2025-05-01",
-    "window_end": "2026-04-29",
+    "file": "reports/quant_mvp/daily_pipeline_20260520_064044/eval_universe.txt",
+    "meta_file": "reports/quant_mvp/daily_pipeline_20260520_064044/eval_universe_meta.json",
+    "window_start": "2025-06-01",
+    "window_end": "2026-05-19",
     "lookback_months": 12,
     "count": 110
   },
   "best_params": {
-    "lookback": 60,
-    "top_n": 7,
+    "lookback": 40,
+    "top_n": 8,
     "max_weight": 0.1,
     "max_industry_weight": 0.3,
     "industry_dev_cap": 0.1,
     "rebalance_freq": "monthly",
     "signal_mode": "mom_vol",
     "signal_vol_lookback_days": 20,
-    "signal_vol_penalty": 1.0,
+    "signal_vol_penalty": 1.5,
     "max_turnover_per_rebalance": 0.35,
     "target_vol_annual": 0.3,
     "vol_lookback_days": 20,
@@ -40,15 +40,15 @@
   "initial_eval": {
     "tag": "initial",
     "best_params": {
-      "lookback": 60,
-      "top_n": 7,
+      "lookback": 40,
+      "top_n": 8,
       "max_weight": 0.1,
       "max_industry_weight": 0.3,
       "industry_dev_cap": 0.1,
       "rebalance_freq": "monthly",
       "signal_mode": "mom_vol",
       "signal_vol_lookback_days": 20,
-      "signal_vol_penalty": 1.0,
+      "signal_vol_penalty": 1.5,
       "enable_multifactor": true,
       "signal_weight_momentum": 0.8,
       "factor_weight_fundamental": 0.5,
@@ -67,186 +67,69 @@
       "drawdown_hard_exposure": 0.45
     },
     "single": {
-      "total_return": 0.4376534110318502,
-      "annual_return": 0.07366637883083071,
-      "max_drawdown": -0.2636149046566486,
-      "sharpe": 0.612070834571014,
-      "sortino": 0.8723638033985758,
-      "calmar": 0.27944694146478255,
-      "max_consecutive_loss_days": 11,
-      "turnover": 18.03448893751743,
+      "total_return": 2.067643689611289,
+      "annual_return": 0.24311315222927266,
+      "max_drawdown": -0.22395272516513964,
+      "sharpe": 1.4293873397311283,
+      "sortino": 2.198353636109026,
+      "calmar": 1.085555677208234,
+      "max_consecutive_loss_days": 10,
+      "turnover": 31.48975021509958,
       "capacity_estimate": null
     },
-    "wf_oos_cum_return": 0.621372450250572,
-    "wf_win_rate": 0.5294117647058824,
-    "wf_avg_sharpe": 0.5140469550233819,
+    "wf_oos_cum_return": 0.36506801239825193,
+    "wf_win_rate": 0.6470588235294118,
+    "wf_avg_sharpe": 0.5737408194963979,
     "wf_available": true,
     "wf_status": "ok",
-    "stress_std_sharpe": 0.022825273008556555,
-    "stress_worst_dd": -0.2696118552407121,
+    "stress_std_sharpe": 0.010072933449741268,
+    "stress_worst_dd": -0.22731497422847957,
     "gate": [
       {
         "metric": "single_annual_return",
-        "value": 0.07366637883083071,
-        "threshold": 0.1,
-        "pass": false
-      },
-      {
-        "metric": "single_max_drawdown",
-        "value": -0.2636149046566486,
-        "threshold": -0.32,
-        "pass": true
-      },
-      {
-        "metric": "single_sharpe",
-        "value": 0.612070834571014,
-        "threshold": 0.35,
-        "pass": true
-      },
-      {
-        "metric": "wf_oos_cum_return",
-        "value": 0.621372450250572,
-        "threshold": 0.15,
-        "pass": true
-      },
-      {
-        "metric": "wf_win_rate",
-        "value": 0.5294117647058824,
-        "threshold": 0.45,
-        "pass": true
-      },
-      {
-        "metric": "wf_avg_sharpe",
-        "value": 0.5140469550233819,
-        "threshold": 0.2,
-        "pass": true
-      },
-      {
-        "metric": "stress_std_sharpe",
-        "value": 0.022825273008556555,
-        "threshold": 0.4,
-        "pass": true
-      },
-      {
-        "metric": "stress_worst_dd",
-        "value": -0.2696118552407121,
-        "threshold": -0.4,
-        "pass": true
-      },
-      {
-        "metric": "oos_window_count",
-        "value": 17.0,
-        "threshold": 4,
-        "pass": true
-      }
-    ],
-    "decision": "FAIL",
-    "max_weight_used": 0.1,
-    "max_industry_weight_used": 0.3,
-    "top_n_used": 7,
-    "rebalance_freq_used": "monthly",
-    "enable_multifactor_used": true,
-    "signal_weight_momentum_used": 0.8,
-    "factor_weight_fundamental_used": 0.5,
-    "factor_weight_event_used": 0.2,
-    "factor_weight_alternative_used": 0.3,
-    "factor_weight_institutional_used": 0.3,
-    "factor_weight_chip_used": 0.2,
-    "objective_used": "return_first"
-  },
-  "correction_eval": {
-    "tag": "corrected_b",
-    "best_params": {
-      "lookback": 60,
-      "top_n": 7,
-      "max_weight": 0.095,
-      "max_industry_weight": 0.285,
-      "industry_dev_cap": 0.1,
-      "rebalance_freq": "weekly",
-      "signal_mode": "mom_vol",
-      "signal_vol_lookback_days": 20,
-      "signal_vol_penalty": 1.0,
-      "enable_multifactor": true,
-      "signal_weight_momentum": 0.8,
-      "factor_weight_fundamental": 0.6,
-      "factor_weight_event": 0.17,
-      "factor_weight_alternative": 0.255,
-      "factor_weight_institutional": 0.33,
-      "factor_weight_chip": 0.22000000000000003,
-      "max_turnover_per_rebalance": 0.35,
-      "target_vol_annual": 0.3,
-      "vol_lookback_days": 20,
-      "min_exposure": 0.2,
-      "max_exposure": 1.0,
-      "drawdown_soft_threshold": -0.12,
-      "drawdown_soft_exposure": 0.75,
-      "drawdown_hard_threshold": -0.22,
-      "drawdown_hard_exposure": 0.45
-    },
-    "single": {
-      "total_return": 0.9659365856217896,
-      "annual_return": 0.1415163618798445,
-      "max_drawdown": -0.2448856554311768,
-      "sharpe": 0.9157371734885277,
-      "sortino": 1.348864095785434,
-      "calmar": 0.5778875109310622,
-      "max_consecutive_loss_days": 7,
-      "turnover": 49.37259994008729,
-      "capacity_estimate": null
-    },
-    "wf_oos_cum_return": 0.45710202713107173,
-    "wf_win_rate": 0.47058823529411764,
-    "wf_avg_sharpe": 0.4418264485994875,
-    "wf_available": true,
-    "wf_status": "ok",
-    "stress_std_sharpe": 0.06870632460051412,
-    "stress_worst_dd": -0.24986013658281958,
-    "gate": [
-      {
-        "metric": "single_annual_return",
-        "value": 0.1415163618798445,
+        "value": 0.24311315222927266,
         "threshold": 0.1,
         "pass": true
       },
       {
         "metric": "single_max_drawdown",
-        "value": -0.2448856554311768,
+        "value": -0.22395272516513964,
         "threshold": -0.32,
         "pass": true
       },
       {
         "metric": "single_sharpe",
-        "value": 0.9157371734885277,
+        "value": 1.4293873397311283,
         "threshold": 0.35,
         "pass": true
       },
       {
         "metric": "wf_oos_cum_return",
-        "value": 0.45710202713107173,
+        "value": 0.36506801239825193,
         "threshold": 0.15,
         "pass": true
       },
       {
         "metric": "wf_win_rate",
-        "value": 0.47058823529411764,
+        "value": 0.6470588235294118,
         "threshold": 0.45,
         "pass": true
       },
       {
         "metric": "wf_avg_sharpe",
-        "value": 0.4418264485994875,
+        "value": 0.5737408194963979,
         "threshold": 0.2,
         "pass": true
       },
       {
         "metric": "stress_std_sharpe",
-        "value": 0.06870632460051412,
+        "value": 0.010072933449741268,
         "threshold": 0.4,
         "pass": true
       },
       {
         "metric": "stress_worst_dd",
-        "value": -0.24986013658281958,
+        "value": -0.22731497422847957,
         "threshold": -0.4,
         "pass": true
       },
@@ -258,385 +141,34 @@
       }
     ],
     "decision": "PASS",
-    "max_weight_used": 0.095,
-    "max_industry_weight_used": 0.285,
-    "top_n_used": 7,
-    "rebalance_freq_used": "weekly",
+    "max_weight_used": 0.1,
+    "max_industry_weight_used": 0.3,
+    "top_n_used": 8,
+    "rebalance_freq_used": "monthly",
     "enable_multifactor_used": true,
     "signal_weight_momentum_used": 0.8,
-    "factor_weight_fundamental_used": 0.6,
-    "factor_weight_event_used": 0.17,
-    "factor_weight_alternative_used": 0.255,
-    "factor_weight_institutional_used": 0.33,
-    "factor_weight_chip_used": 0.22000000000000003,
+    "factor_weight_fundamental_used": 0.5,
+    "factor_weight_event_used": 0.2,
+    "factor_weight_alternative_used": 0.3,
+    "factor_weight_institutional_used": 0.3,
+    "factor_weight_chip_used": 0.2,
     "objective_used": "return_first"
   },
-  "correction_trials": [
-    {
-      "tag": "corrected_a",
-      "best_params": {
-        "lookback": 60,
-        "top_n": 7,
-        "max_weight": 0.095,
-        "max_industry_weight": 0.285,
-        "industry_dev_cap": 0.1,
-        "rebalance_freq": "monthly",
-        "signal_mode": "mom_vol",
-        "signal_vol_lookback_days": 20,
-        "signal_vol_penalty": 1.0,
-        "enable_multifactor": true,
-        "signal_weight_momentum": 0.8400000000000001,
-        "factor_weight_fundamental": 0.55,
-        "factor_weight_event": 0.18000000000000002,
-        "factor_weight_alternative": 0.27,
-        "factor_weight_institutional": 0.315,
-        "factor_weight_chip": 0.21000000000000002,
-        "max_turnover_per_rebalance": 0.35,
-        "target_vol_annual": 0.3,
-        "vol_lookback_days": 20,
-        "min_exposure": 0.2,
-        "max_exposure": 1.0,
-        "drawdown_soft_threshold": -0.12,
-        "drawdown_soft_exposure": 0.75,
-        "drawdown_hard_threshold": -0.22,
-        "drawdown_hard_exposure": 0.45
-      },
-      "single": {
-        "total_return": 0.7226115248072078,
-        "annual_return": 0.11236284407064345,
-        "max_drawdown": -0.21848040596311313,
-        "sharpe": 0.8226150154888282,
-        "sortino": 1.1672122968855672,
-        "calmar": 0.5142925452528411,
-        "max_consecutive_loss_days": 11,
-        "turnover": 21.547210590636336,
-        "capacity_estimate": null
-      },
-      "wf_oos_cum_return": 0.5621955473783746,
-      "wf_win_rate": 0.5294117647058824,
-      "wf_avg_sharpe": 0.4515596900147698,
-      "wf_available": true,
-      "wf_status": "ok",
-      "stress_std_sharpe": 0.030977618180086035,
-      "stress_worst_dd": -0.2201133247328695,
-      "gate": [
-        {
-          "metric": "single_annual_return",
-          "value": 0.11236284407064345,
-          "threshold": 0.1,
-          "pass": true
-        },
-        {
-          "metric": "single_max_drawdown",
-          "value": -0.21848040596311313,
-          "threshold": -0.32,
-          "pass": true
-        },
-        {
-          "metric": "single_sharpe",
-          "value": 0.8226150154888282,
-          "threshold": 0.35,
-          "pass": true
-        },
-        {
-          "metric": "wf_oos_cum_return",
-          "value": 0.5621955473783746,
-          "threshold": 0.15,
-          "pass": true
-        },
-        {
-          "metric": "wf_win_rate",
-          "value": 0.5294117647058824,
-          "threshold": 0.45,
-          "pass": true
-        },
-        {
-          "metric": "wf_avg_sharpe",
-          "value": 0.4515596900147698,
-          "threshold": 0.2,
-          "pass": true
-        },
-        {
-          "metric": "stress_std_sharpe",
-          "value": 0.030977618180086035,
-          "threshold": 0.4,
-          "pass": true
-        },
-        {
-          "metric": "stress_worst_dd",
-          "value": -0.2201133247328695,
-          "threshold": -0.4,
-          "pass": true
-        },
-        {
-          "metric": "oos_window_count",
-          "value": 17.0,
-          "threshold": 4,
-          "pass": true
-        }
-      ],
-      "decision": "PASS",
-      "max_weight_used": 0.095,
-      "max_industry_weight_used": 0.285,
-      "top_n_used": 7,
-      "rebalance_freq_used": "monthly",
-      "enable_multifactor_used": true,
-      "signal_weight_momentum_used": 0.8400000000000001,
-      "factor_weight_fundamental_used": 0.55,
-      "factor_weight_event_used": 0.18000000000000002,
-      "factor_weight_alternative_used": 0.27,
-      "factor_weight_institutional_used": 0.315,
-      "factor_weight_chip_used": 0.21000000000000002,
-      "objective_used": "return_first"
-    },
-    {
-      "tag": "corrected_b",
-      "best_params": {
-        "lookback": 60,
-        "top_n": 7,
-        "max_weight": 0.095,
-        "max_industry_weight": 0.285,
-        "industry_dev_cap": 0.1,
-        "rebalance_freq": "weekly",
-        "signal_mode": "mom_vol",
-        "signal_vol_lookback_days": 20,
-        "signal_vol_penalty": 1.0,
-        "enable_multifactor": true,
-        "signal_weight_momentum": 0.8,
-        "factor_weight_fundamental": 0.6,
-        "factor_weight_event": 0.17,
-        "factor_weight_alternative": 0.255,
-        "factor_weight_institutional": 0.33,
-        "factor_weight_chip": 0.22000000000000003,
-        "max_turnover_per_rebalance": 0.35,
-        "target_vol_annual": 0.3,
-        "vol_lookback_days": 20,
-        "min_exposure": 0.2,
-        "max_exposure": 1.0,
-        "drawdown_soft_threshold": -0.12,
-        "drawdown_soft_exposure": 0.75,
-        "drawdown_hard_threshold": -0.22,
-        "drawdown_hard_exposure": 0.45
-      },
-      "single": {
-        "total_return": 0.9659365856217896,
-        "annual_return": 0.1415163618798445,
-        "max_drawdown": -0.2448856554311768,
-        "sharpe": 0.9157371734885277,
-        "sortino": 1.348864095785434,
-        "calmar": 0.5778875109310622,
-        "max_consecutive_loss_days": 7,
-        "turnover": 49.37259994008729,
-        "capacity_estimate": null
-      },
-      "wf_oos_cum_return": 0.45710202713107173,
-      "wf_win_rate": 0.47058823529411764,
-      "wf_avg_sharpe": 0.4418264485994875,
-      "wf_available": true,
-      "wf_status": "ok",
-      "stress_std_sharpe": 0.06870632460051412,
-      "stress_worst_dd": -0.24986013658281958,
-      "gate": [
-        {
-          "metric": "single_annual_return",
-          "value": 0.1415163618798445,
-          "threshold": 0.1,
-          "pass": true
-        },
-        {
-          "metric": "single_max_drawdown",
-          "value": -0.2448856554311768,
-          "threshold": -0.32,
-          "pass": true
-        },
-        {
-          "metric": "single_sharpe",
-          "value": 0.9157371734885277,
-          "threshold": 0.35,
-          "pass": true
-        },
-        {
-          "metric": "wf_oos_cum_return",
-          "value": 0.45710202713107173,
-          "threshold": 0.15,
-          "pass": true
-        },
-        {
-          "metric": "wf_win_rate",
-          "value": 0.47058823529411764,
-          "threshold": 0.45,
-          "pass": true
-        },
-        {
-          "metric": "wf_avg_sharpe",
-          "value": 0.4418264485994875,
-          "threshold": 0.2,
-          "pass": true
-        },
-        {
-          "metric": "stress_std_sharpe",
-          "value": 0.06870632460051412,
-          "threshold": 0.4,
-          "pass": true
-        },
-        {
-          "metric": "stress_worst_dd",
-          "value": -0.24986013658281958,
-          "threshold": -0.4,
-          "pass": true
-        },
-        {
-          "metric": "oos_window_count",
-          "value": 17.0,
-          "threshold": 4,
-          "pass": true
-        }
-      ],
-      "decision": "PASS",
-      "max_weight_used": 0.095,
-      "max_industry_weight_used": 0.285,
-      "top_n_used": 7,
-      "rebalance_freq_used": "weekly",
-      "enable_multifactor_used": true,
-      "signal_weight_momentum_used": 0.8,
-      "factor_weight_fundamental_used": 0.6,
-      "factor_weight_event_used": 0.17,
-      "factor_weight_alternative_used": 0.255,
-      "factor_weight_institutional_used": 0.33,
-      "factor_weight_chip_used": 0.22000000000000003,
-      "objective_used": "return_first"
-    },
-    {
-      "tag": "corrected_c",
-      "best_params": {
-        "lookback": 60,
-        "top_n": 5,
-        "max_weight": 0.085,
-        "max_industry_weight": 0.255,
-        "industry_dev_cap": 0.1,
-        "rebalance_freq": "monthly",
-        "signal_mode": "mom_vol",
-        "signal_vol_lookback_days": 20,
-        "signal_vol_penalty": 1.0,
-        "enable_multifactor": true,
-        "signal_weight_momentum": 0.76,
-        "factor_weight_fundamental": 0.65,
-        "factor_weight_event": 0.16000000000000003,
-        "factor_weight_alternative": 0.24,
-        "factor_weight_institutional": 0.345,
-        "factor_weight_chip": 0.22999999999999998,
-        "max_turnover_per_rebalance": 0.35,
-        "target_vol_annual": 0.3,
-        "vol_lookback_days": 20,
-        "min_exposure": 0.2,
-        "max_exposure": 1.0,
-        "drawdown_soft_threshold": -0.12,
-        "drawdown_soft_exposure": 0.75,
-        "drawdown_hard_threshold": -0.22,
-        "drawdown_hard_exposure": 0.45
-      },
-      "single": {
-        "total_return": 0.30578442532247996,
-        "annual_return": 0.053629987872591434,
-        "max_drawdown": -0.17369777977529988,
-        "sharpe": 0.5844552549147883,
-        "sortino": 0.826587974220331,
-        "calmar": 0.30875459629920793,
-        "max_consecutive_loss_days": 7,
-        "turnover": 16.75863293010678,
-        "capacity_estimate": null
-      },
-      "wf_oos_cum_return": 0.21748145815454367,
-      "wf_win_rate": 0.5882352941176471,
-      "wf_avg_sharpe": 0.15068963603297675,
-      "wf_available": true,
-      "wf_status": "ok",
-      "stress_std_sharpe": 0.023066715942882614,
-      "stress_worst_dd": -0.17854464766623745,
-      "gate": [
-        {
-          "metric": "single_annual_return",
-          "value": 0.053629987872591434,
-          "threshold": 0.1,
-          "pass": false
-        },
-        {
-          "metric": "single_max_drawdown",
-          "value": -0.17369777977529988,
-          "threshold": -0.32,
-          "pass": true
-        },
-        {
-          "metric": "single_sharpe",
-          "value": 0.5844552549147883,
-          "threshold": 0.35,
-          "pass": true
-        },
-        {
-          "metric": "wf_oos_cum_return",
-          "value": 0.21748145815454367,
-          "threshold": 0.15,
-          "pass": true
-        },
-        {
-          "metric": "wf_win_rate",
-          "value": 0.5882352941176471,
-          "threshold": 0.45,
-          "pass": true
-        },
-        {
-          "metric": "wf_avg_sharpe",
-          "value": 0.15068963603297675,
-          "threshold": 0.2,
-          "pass": false
-        },
-        {
-          "metric": "stress_std_sharpe",
-          "value": 0.023066715942882614,
-          "threshold": 0.4,
-          "pass": true
-        },
-        {
-          "metric": "stress_worst_dd",
-          "value": -0.17854464766623745,
-          "threshold": -0.4,
-          "pass": true
-        },
-        {
-          "metric": "oos_window_count",
-          "value": 17.0,
-          "threshold": 4,
-          "pass": true
-        }
-      ],
-      "decision": "FAIL",
-      "max_weight_used": 0.085,
-      "max_industry_weight_used": 0.255,
-      "top_n_used": 5,
-      "rebalance_freq_used": "monthly",
-      "enable_multifactor_used": true,
-      "signal_weight_momentum_used": 0.76,
-      "factor_weight_fundamental_used": 0.65,
-      "factor_weight_event_used": 0.16000000000000003,
-      "factor_weight_alternative_used": 0.24,
-      "factor_weight_institutional_used": 0.345,
-      "factor_weight_chip_used": 0.22999999999999998,
-      "objective_used": "return_first"
-    }
-  ],
+  "correction_eval": null,
+  "correction_trials": [],
   "fallback_eval": null,
-  "final_eval_tag": "corrected_b",
+  "final_eval_tag": "initial",
   "daily_guard": {
     "daily_guard_latest_json": "reports/quant_mvp/daily_guard_latest.json",
     "daily_guard_latest_md": "reports/quant_mvp/daily_guard_latest.md",
     "daily_execution_plan_latest_json": "reports/quant_mvp/daily_execution_plan_latest.json",
     "daily_execution_plan_latest_md": "reports/quant_mvp/daily_execution_plan_latest.md",
-    "pipeline_params_file": "reports/quant_mvp/daily_pipeline_20260430_083003/pipeline_params_effective.json"
+    "pipeline_params_file": "reports/quant_mvp/daily_pipeline_20260520_064044/pipeline_params_effective.json"
   },
   "stock_advice": {
     "stock_advice_latest_json": "reports/quant_mvp/stock_advice_latest.json",
     "stock_advice_latest_md": "reports/quant_mvp/stock_advice_latest.md",
-    "stock_advice_params_file": "reports/quant_mvp/daily_pipeline_20260430_083003/stock_advice_params_effective.json"
+    "stock_advice_params_file": "reports/quant_mvp/daily_pipeline_20260520_064044/stock_advice_params_effective.json"
   },
   "intraday": {
     "intraday_advice_latest_json": "reports/quant_mvp/intraday_advice_latest.json",
@@ -645,34 +177,34 @@
   "intraday_snapshot": {
     "frequency": "15m",
     "risk_state": "NORMAL",
-    "recommendation": "中性置信",
+    "recommendation": "中高置信",
     "top3_symbols": [
-      "600522.SH",
-      "601869.SH",
-      "002407.SZ"
+      "601138.SH",
+      "603986.SH",
+      "002475.SZ"
     ]
   },
   "benchmark_excess": [
     {
       "benchmark_code": "399300.SZ",
-      "benchmark_total_return": -0.0868253181581603,
-      "benchmark_annual_return": -0.017627309756991227,
-      "excess_total_return": 1.0527619037799498,
-      "excess_annual_return": 0.15914367163683574,
-      "points": 1288
+      "benchmark_total_return": -0.07875039858340172,
+      "benchmark_annual_return": -0.015798462398946223,
+      "excess_total_return": 2.1463940881946906,
+      "excess_annual_return": 0.2589116146282189,
+      "points": 1299
     },
     {
       "benchmark_code": "000905.SH",
-      "benchmark_total_return": 0.2868573280861251,
-      "benchmark_annual_return": 0.05062205131136688,
-      "excess_total_return": 0.6790792575356646,
-      "excess_annual_return": 0.09089431056847763,
-      "points": 1288
+      "benchmark_total_return": 0.3309007940844204,
+      "benchmark_annual_return": 0.057066339746493444,
+      "excess_total_return": 1.7367428955268684,
+      "excess_annual_return": 0.1860468124827792,
+      "points": 1299
     }
   ],
   "today_trade_brief": {
-    "today_trade_brief_json": "reports/quant_mvp/daily_pipeline_20260430_083003/today_trade_brief.json",
-    "today_trade_brief_md": "reports/quant_mvp/daily_pipeline_20260430_083003/today_trade_brief.md",
+    "today_trade_brief_json": "reports/quant_mvp/daily_pipeline_20260520_064044/today_trade_brief.json",
+    "today_trade_brief_md": "reports/quant_mvp/daily_pipeline_20260520_064044/today_trade_brief.md",
     "today_trade_brief_latest_json": "reports/quant_mvp/today_trade_brief_latest.json",
     "today_trade_brief_latest_md": "reports/quant_mvp/today_trade_brief_latest.md"
   },
@@ -681,23 +213,23 @@
     "items": [
       {
         "name": "top_n",
-        "pipeline": 7,
-        "daily_guard": 7,
-        "stock_advice": 7,
+        "pipeline": 8,
+        "daily_guard": 8,
+        "stock_advice": 8,
         "consistent": true
       },
       {
         "name": "lookback",
-        "pipeline": 60,
-        "daily_guard": 60,
-        "stock_advice": 60,
+        "pipeline": 40,
+        "daily_guard": 40,
+        "stock_advice": 40,
         "consistent": true
       },
       {
         "name": "rebalance_freq",
-        "pipeline": "weekly",
-        "daily_guard": "weekly",
-        "stock_advice": "weekly",
+        "pipeline": "monthly",
+        "daily_guard": "monthly",
+        "stock_advice": "monthly",
         "consistent": true
       },
       {

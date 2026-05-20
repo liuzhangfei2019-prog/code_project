@@ -65,16 +65,17 @@ overall_status=0
   echo "[$(date '+%F %T')] [INFO] step1: paper trade"
   "$PYTHON_EXE" scripts/run_quant_paper_trade.py || { echo "[WARN] paper trade failed"; step_fail=1; }
 
-  # ── Step 2: 实盘持仓跟踪（有 token 且 positions 文件存在时才跑）──
+  # ── Step 2: 实盘持仓跟踪（有 token 且持仓状态已维护时才跑）──
   POSITIONS_FILE="$ROOT/reports/quant_mvp/real_positions.json"
-  if [[ -n "${TUSHARE_TOKEN:-}" && -f "$POSITIONS_FILE" ]]; then
+  POSITIONS_DB="$ROOT/reports/quant_mvp/quant_state.sqlite"
+  if [[ -n "${TUSHARE_TOKEN:-}" && ( -f "$POSITIONS_DB" || -f "$POSITIONS_FILE" ) ]]; then
     echo "[$(date '+%F %T')] [INFO] step2: real positions tracking"
     "$PYTHON_EXE" scripts/run_quant_real_positions_tushare.py \
       --token "$TUSHARE_TOKEN" \
       --positions-file "$POSITIONS_FILE" \
       --skip-existing || { echo "[WARN] real positions failed"; step_fail=1; }
   else
-    echo "[$(date '+%F %T')] [SKIP] step2: no token or no real_positions.json"
+    echo "[$(date '+%F %T')] [SKIP] step2: no token or no positions state"
   fi
 
   # ── Step 3: 每日复盘汇总（最后跑，汇总上面的结果）─────────

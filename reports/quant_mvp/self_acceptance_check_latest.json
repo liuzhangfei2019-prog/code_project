@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-04-27T16:30:02",
+  "generated_at": "2026-05-18T16:30:01",
   "items": [
     {
       "name": "研究证据要有样本外验证（Walk-forward 多窗口）",
       "status": "已完成",
-      "evidence": "oos_window_count=17, decision=FAIL, eval_source=initial_eval"
+      "evidence": "oos_window_count=17, decision=PASS, eval_source=initial_eval"
     },
     {
       "name": "核心门控指标整体通过（收益、回撤、夏普、压力）",
-      "status": "待办",
-      "evidence": "pipeline decision=FAIL"
+      "status": "已完成",
+      "evidence": "pipeline decision=PASS"
     },
     {
       "name": "日常风控状态可驱动交易开关（NORMAL/WARN/STOP）",
@@ -54,12 +54,12 @@
     {
       "name": "参数冻结机制避免频繁过拟合调参",
       "status": "已完成",
-      "evidence": "freeze_until=2026-05-27"
+      "evidence": "freeze_until=2026-06-17"
     },
     {
       "name": "关键报告参数口径一致（pipeline / daily_guard / stock_advice）",
       "status": "已完成",
-      "evidence": "param_consistency=True, top_n pipeline=7, daily_guard=7, stock_advice=7"
+      "evidence": "param_consistency=True, top_n pipeline=8, daily_guard=8, stock_advice=8"
     },
     {
       "name": "数据质量校验与过期告警",
@@ -83,8 +83,8 @@
     },
     {
       "name": "实盘前连续模拟盘验收（20~60 交易日）",
-      "status": "已完成",
-      "evidence": "paper_trade_acceptance_latest.json: passed=True, days=20"
+      "status": "待办",
+      "evidence": "paper_trade_acceptance_latest.json: passed=False, days=31"
     },
     {
       "name": "自用运营日志（每日建议、执行、偏差、复盘）",

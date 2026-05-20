@@ -1,183 +1,180 @@
 # 收益优先选股建议
 
-- run_id: 20260430_084040
-- asof: 2026-04-29
+- run_id: 20260520_064413
+- asof: 2026-05-19
 - objective: return_first
 - risk_state: NORMAL
-- recommendation: 中性置信
+- recommendation: 中高置信
 - allow_new_positions: True
 - target_exposure: 80.00%
 - universe_size: 110
 
 ## 策略指标
-- annual_return: 18.83%
-- max_drawdown: -26.49%
-- sharpe: 1.07
-- turnover: 85.91
+- annual_return: 16.20%
+- max_drawdown: -28.48%
+- sharpe: 0.96
+- turnover: 31.86
 
 ## 容量估算
-- safe_capacity: 48628275.09
-- p50_capacity: 143137971.50
-- p75_capacity: 202750915.93
+- safe_capacity: 75879918.42
+- p50_capacity: 256400948.68
+- p75_capacity: 311164084.99
 
 ## 当前持仓
-- 1. 002709.SZ (化工原料): weight=16.05%, shares=4900, close=59.32
-- 2. 002384.SZ (元器件): weight=15.26%, shares=1500, close=184.25
-- 3. 601318.SH (保险): weight=15.09%, shares=4600, close=59.43
-- 4. 300750.SZ (电气设备): weight=14.74%, shares=600, close=445.00
-- 5. 600030.SH (证券): weight=14.63%, shares=9700, close=27.32
-- 6. 600487.SH (通信设备): weight=13.76%, shares=3700, close=67.38
-- 7. 301308.SZ (半导体): weight=9.15%, shares=400, close=414.30
-- 8. 000988.SZ (专用机械): weight=1.31%, shares=200, close=119.04
+- 1. 002281.SZ (通信设备): weight=28.75%, shares=1600, close=230.89
+- 2. 002384.SZ (元器件): weight=22.47%, shares=1300, close=222.08
+- 3. 000988.SZ (专用机械): weight=17.26%, shares=1400, close=158.40
+- 4. 601318.SH (保险): weight=16.11%, shares=3800, close=54.48
+- 5. 688012.SH (半导体): weight=14.93%, shares=400, close=479.51
+- 6. 002407.SZ (化工原料): weight=0.29%, shares=100, close=37.18
+- 7. 600030.SH (证券): weight=0.20%, shares=100, close=26.27
 
 ## 观察清单 Top15
-- 1. 002384.SZ (元器件): score=2.216914, close=184.25, tech=1.4739, fund=-0.0215, event=0.0000, alt=2.9716, inst=0.0000, chip=0.7854
-- 2. 002281.SZ (通信设备): score=1.290372, close=132.87, tech=0.8247, fund=0.0729, event=0.0000, alt=2.0586, inst=0.0000, chip=-0.1170
-- 3. 600487.SH (通信设备): score=1.254007, close=67.38, tech=1.1275, fund=0.2674, event=0.0000, alt=0.8685, inst=-0.1870, chip=0.0692
-- 4. 601869.SH (通信设备): score=1.159130, close=370.52, tech=1.9469, fund=-0.3905, event=0.0000, alt=-0.1466, inst=-0.7263, chip=0.2936
-- 5. 603083.SH (通信设备): score=1.131424, close=170.71, tech=0.4924, fund=0.0689, event=0.0000, alt=2.2021, inst=-0.5360, chip=1.0162
-- 6. 002709.SZ (化工原料): score=1.012962, close=59.32, tech=0.3259, fund=0.1952, event=0.0000, alt=1.1366, inst=0.0000, chip=1.5682
-- 7. 601318.SH (保险): score=0.959433, close=59.43, tech=-0.0904, fund=0.3759, event=0.0000, alt=-0.1524, inst=3.0000, chip=-0.0525
-- 8. 002407.SZ (化工原料): score=0.940371, close=35.87, tech=0.1123, fund=0.2444, event=0.0000, alt=1.8217, inst=0.0000, chip=0.9091
-- 9. 300476.SZ (元器件): score=0.842257, close=333.87, tech=0.2265, fund=0.0146, event=0.0000, alt=0.7835, inst=0.0000, chip=2.0933
-- 10. 300308.SZ (通信设备): score=0.795394, close=846.00, tech=0.3982, fund=-0.3612, event=0.0000, alt=1.5189, inst=0.0000, chip=1.0086
-- 11. 002475.SZ (元器件): score=0.780715, close=68.64, tech=0.2333, fund=0.2732, event=0.0000, alt=1.2835, inst=0.0000, chip=0.3622
-- 12. 600105.SH (通信设备): score=0.713191, close=43.32, tech=0.6239, fund=-0.2603, event=0.0000, alt=1.8785, inst=-0.7114, chip=-0.0297
-- 13. 601138.SH (通信设备): score=0.652265, close=66.26, tech=0.0829, fund=0.2371, event=0.0000, alt=1.0574, inst=0.9379, chip=-0.6563
-- 14. 600522.SH (通信设备): score=0.651506, close=34.28, tech=0.5943, fund=0.3153, event=0.0000, alt=0.3006, inst=-0.4036, chip=0.2467
-- 15. 000988.SZ (专用机械): score=0.633088, close=119.04, tech=0.4938, fund=0.0925, event=0.0000, alt=-0.2432, inst=0.0000, chip=1.3237
+- 1. 002281.SZ (通信设备): score=2.557105, close=230.89, tech=1.6924, fund=-0.0852, event=0.0000, alt=3.0000, inst=0.0000, chip=1.7291
+- 2. 002384.SZ (元器件): score=1.602530, close=222.08, tech=1.0031, fund=-0.0308, event=0.0000, alt=1.2791, inst=0.0000, chip=2.1585
+- 3. 688008.SH (半导体): score=1.385267, close=247.11, tech=0.5179, fund=-0.3826, event=0.0000, alt=2.4754, inst=1.2430, chip=0.2338
+- 4. 600522.SH (通信设备): score=1.296665, close=44.55, tech=0.5996, fund=0.2755, event=0.0000, alt=2.0241, inst=-0.1399, chip=0.5700
+- 5. 600487.SH (通信设备): score=1.067785, close=75.47, tech=0.6257, fund=0.2465, event=0.0000, alt=0.7871, inst=-0.0694, chip=1.1432
+- 6. 300136.SZ (元器件): score=1.053567, close=111.00, tech=0.5867, fund=0.0253, event=0.0000, alt=1.7600, inst=0.0000, chip=0.2179
+- 7. 603986.SH (半导体): score=1.052150, close=404.56, tech=0.2420, fund=-0.0579, event=0.0000, alt=1.4995, inst=1.3369, chip=0.1830
+- 8. 603083.SH (通信设备): score=0.983638, close=202.42, tech=0.7269, fund=0.0666, event=0.0000, alt=1.2266, inst=-0.4868, chip=0.7343
+- 9. 002428.SZ (小金属): score=0.972225, close=90.59, tech=1.1375, fund=-1.0374, event=0.0000, alt=1.7874, inst=0.0000, chip=0.2234
+- 10. 002600.SZ (元器件): score=0.925258, close=16.91, tech=0.1433, fund=0.2598, event=0.0000, alt=1.9990, inst=0.0000, chip=0.4054
+- 11. 002371.SZ (半导体): score=0.803077, close=619.70, tech=0.2885, fund=0.0714, event=0.0000, alt=0.9705, inst=0.0000, chip=1.2271
+- 12. 000988.SZ (专用机械): score=0.792064, close=158.40, tech=0.3183, fund=0.0373, event=0.0000, alt=1.1905, inst=0.0000, chip=0.8080
+- 13. 601138.SH (通信设备): score=0.740800, close=68.56, tech=0.2586, fund=0.2269, event=0.0000, alt=0.4966, inst=0.7929, chip=0.1681
+- 14. 002475.SZ (元器件): score=0.616826, close=72.40, tech=0.4055, fund=0.2553, event=0.0000, alt=0.1102, inst=0.0000, chip=0.6584
+- 15. 601318.SH (保险): score=0.588536, close=54.48, tech=-0.1386, fund=0.3461, event=0.0000, alt=-0.6103, inst=3.0000, chip=-0.9527
 
 ## 执行模板
-- 1. 002384.SZ: entry=175.04~187.24, stop=162.14, tp1=217.41, tp2=239.53, action=分两到三笔试建仓, position_hint=28%~48%, rr1=1.50, rr2=2.50, style=回踩买入优先，避免追高
-- 2. 002281.SZ: entry=126.23~134.88, stop=116.93, tp1=156.79, tp2=172.73, action=分两到三笔试建仓, position_hint=28%~48%, rr1=1.50, rr2=2.50, style=回踩买入优先，避免追高
-- 3. 600487.SH: entry=64.01~68.45, stop=59.29, tp1=79.51, tp2=87.59, action=分两到三笔试建仓, position_hint=28%~48%, rr1=1.50, rr2=2.50, style=回踩买入优先，避免追高
-- 4. 601869.SH: entry=351.99~376.36, stop=326.06, tp1=437.21, tp2=481.68, action=分两到三笔试建仓, position_hint=28%~48%, rr1=1.50, rr2=2.50, style=回踩买入优先，避免追高
-- 5. 603083.SH: entry=162.17~173.47, stop=150.22, tp1=201.44, tp2=221.92, action=分两到三笔试建仓, position_hint=28%~48%, rr1=1.50, rr2=2.50, style=回踩买入优先，避免追高
-- 6. 002709.SZ: entry=56.43~60.16, stop=52.20, tp1=70.00, tp2=76.18, action=分两到三笔试建仓, position_hint=28%~48%, rr1=1.50, rr2=2.37, style=回踩买入优先，避免追高
-- 7. 601318.SH: entry=58.22~59.78, stop=56.21, tp1=63.96, tp2=66.48, action=分两到三笔试建仓, position_hint=28%~48%, rr1=1.41, rr2=2.19, style=仅在回落到买入区间下沿附近考虑试仓
-- 8. 002407.SZ: entry=34.16~36.37, stop=31.57, tp1=42.27, tp2=45.82, action=分两到三笔试建仓, position_hint=28%~48%, rr1=1.49, rr2=2.31, style=回踩买入优先，避免追高
-- 9. 300476.SZ: entry=318.20~338.44, stop=293.81, tp1=392.63, tp2=425.28, action=分两到三笔试建仓, position_hint=28%~48%, rr1=1.47, rr2=2.28, style=回踩买入优先，避免追高
-- 10. 300308.SZ: entry=809.32~856.70, stop=748.17, tp1=983.57, tp2=1059.99, action=轻仓试探，确认后再加仓, position_hint=12%~24%, rr1=1.41, rr2=2.19, style=回踩买入优先，避免追高
-- 11. 002475.SZ: entry=65.37~69.59, stop=60.40, tp1=80.90, tp2=87.72, action=轻仓试探，确认后再加仓, position_hint=12%~24%, rr1=1.49, rr2=2.32, style=回踩买入优先，避免追高
-- 12. 600105.SH: entry=41.15~44.10, stop=38.12, tp1=51.12, tp2=56.32, action=轻仓试探，确认后再加仓, position_hint=12%~24%, rr1=1.50, rr2=2.50, style=回踩买入优先，避免追高
-- 13. 601138.SH: entry=63.46~67.08, stop=58.80, tp1=76.75, tp2=82.58, action=轻仓试探，确认后再加仓, position_hint=12%~24%, rr1=1.41, rr2=2.19, style=回踩买入优先，避免追高
-- 14. 600522.SH: entry=32.57~34.78, stop=30.17, tp1=40.45, tp2=44.36, action=轻仓试探，确认后再加仓, position_hint=12%~24%, rr1=1.50, rr2=2.45, style=回踩买入优先，避免追高
-- 15. 000988.SZ: entry=113.69~120.60, stop=104.78, tp1=139.10, tp2=150.24, action=轻仓试探，确认后再加仓, position_hint=12%~24%, rr1=1.41, rr2=2.19, style=回踩买入优先，避免追高
+- 1. 002281.SZ: entry=219.35~234.63, stop=203.18, tp1=272.45, tp2=300.16, action=分两到三笔试建仓, position_hint=28%~48%, rr1=1.50, rr2=2.50, style=回踩买入优先，避免追高
+- 2. 002384.SZ: entry=210.98~225.45, stop=195.43, tp1=262.05, tp2=288.70, action=分两到三笔试建仓, position_hint=28%~48%, rr1=1.50, rr2=2.50, style=回踩买入优先，避免追高
+- 3. 688008.SH: entry=234.75~252.05, stop=217.46, tp1=291.59, tp2=321.24, action=分两到三笔试建仓, position_hint=28%~48%, rr1=1.50, rr2=2.50, style=回踩买入优先，避免追高
+- 4. 600522.SH: entry=42.32~45.33, stop=39.20, tp1=52.57, tp2=57.91, action=分两到三笔试建仓, position_hint=28%~48%, rr1=1.50, rr2=2.50, style=回踩买入优先，避免追高
+- 5. 600487.SH: entry=71.70~76.70, stop=66.41, tp1=89.05, tp2=98.11, action=分两到三笔试建仓, position_hint=28%~48%, rr1=1.50, rr2=2.50, style=回踩买入优先，避免追高
+- 6. 300136.SZ: entry=105.45~113.22, stop=97.68, tp1=130.98, tp2=144.30, action=分两到三笔试建仓, position_hint=28%~48%, rr1=1.50, rr2=2.50, style=回踩买入优先，避免追高
+- 7. 603986.SH: entry=385.84~410.02, stop=356.01, tp1=474.76, tp2=513.75, action=分两到三笔试建仓, position_hint=28%~48%, rr1=1.45, rr2=2.25, style=回踩买入优先，避免追高
+- 8. 603083.SH: entry=192.30~205.82, stop=178.13, tp1=238.86, tp2=263.15, action=分两到三笔试建仓, position_hint=28%~48%, rr1=1.50, rr2=2.50, style=回踩买入优先，避免追高
+- 9. 002428.SZ: entry=86.06~92.40, stop=79.72, tp1=106.90, tp2=117.77, action=分两到三笔试建仓, position_hint=28%~48%, rr1=1.50, rr2=2.50, style=回踩买入优先，避免追高
+- 10. 002600.SZ: entry=16.32~17.08, stop=15.34, tp1=19.11, tp2=20.34, action=分两到三笔试建仓, position_hint=28%~48%, rr1=1.40, rr2=2.18, style=回踩买入优先，避免追高
+- 11. 002371.SZ: entry=594.15~627.15, stop=551.58, tp1=715.49, tp2=768.71, action=分两到三笔试建仓, position_hint=28%~48%, rr1=1.41, rr2=2.19, style=回踩买入优先，避免追高
+- 12. 000988.SZ: entry=150.58~160.68, stop=139.39, tp1=186.91, tp2=204.01, action=轻仓试探，确认后再加仓, position_hint=12%~24%, rr1=1.50, rr2=2.40, style=回踩买入优先，避免追高
+- 13. 601138.SH: entry=65.36~69.49, stop=60.33, tp1=80.55, tp2=87.22, action=轻仓试探，确认后再加仓, position_hint=12%~24%, rr1=1.46, rr2=2.27, style=回踩买入优先，避免追高
+- 14. 002475.SZ: entry=68.82~73.44, stop=63.71, tp1=85.43, tp2=93.29, action=轻仓试探，确认后再加仓, position_hint=12%~24%, rr1=1.50, rr2=2.40, style=回踩买入优先，避免追高
+- 15. 601318.SH: entry=53.66~54.72, stop=52.28, tp1=57.57, tp2=59.28, action=轻仓试探，确认后再加仓, position_hint=12%~24%, rr1=1.40, rr2=2.18, style=仅在回落到买入区间下沿附近考虑试仓
 
 ## 最终执行建议
-- 1. 002384.SZ: final_action=avoid_chasing, intraday_signal=avoid, intraday_score=-0.1932, note=分钟级偏弱，避免追高或延后执行
-  - step1: trigger=价格回落到 175.04~181.14, allocation=40%, condition=仅首笔试仓，观察量价是否稳定
-  - step2: trigger=价格重新站稳 181.14 上方, allocation=30%, condition=分钟级信号不弱于 hold，且未跌破止损
-  - step3: trigger=价格靠近 187.24 且信号继续增强, allocation=剩余仓位（总目标 28%~48%）, condition=仅在趋势延续时补足，避免一次性追高
-  - trailing: initial_stop=162.14, after_tp1=减仓 30%~50%，并将止损抬到成本价附近, after_tp2=继续减仓，并将止损抬到 tp1 附近，采用移动止盈
-- 2. 002281.SZ: final_action=avoid_chasing, intraday_signal=avoid, intraday_score=-0.1827, note=分钟级偏弱，避免追高或延后执行
-  - step1: trigger=价格回落到 126.23~130.56, allocation=40%, condition=仅首笔试仓，观察量价是否稳定
-  - step2: trigger=价格重新站稳 130.56 上方, allocation=30%, condition=分钟级信号不弱于 hold，且未跌破止损
-  - step3: trigger=价格靠近 134.88 且信号继续增强, allocation=剩余仓位（总目标 28%~48%）, condition=仅在趋势延续时补足，避免一次性追高
-  - trailing: initial_stop=116.93, after_tp1=减仓 30%~50%，并将止损抬到成本价附近, after_tp2=继续减仓，并将止损抬到 tp1 附近，采用移动止盈
-- 3. 600487.SH: final_action=avoid_chasing, intraday_signal=avoid, intraday_score=-0.2081, note=分钟级偏弱，避免追高或延后执行
-  - step1: trigger=价格回落到 64.01~66.23, allocation=40%, condition=仅首笔试仓，观察量价是否稳定
-  - step2: trigger=价格重新站稳 66.23 上方, allocation=30%, condition=分钟级信号不弱于 hold，且未跌破止损
-  - step3: trigger=价格靠近 68.45 且信号继续增强, allocation=剩余仓位（总目标 28%~48%）, condition=仅在趋势延续时补足，避免一次性追高
-  - trailing: initial_stop=59.29, after_tp1=减仓 30%~50%，并将止损抬到成本价附近, after_tp2=继续减仓，并将止损抬到 tp1 附近，采用移动止盈
-- 4. 601869.SH: final_action=avoid_chasing, intraday_signal=avoid, intraday_score=-0.1897, note=分钟级偏弱，避免追高或延后执行
-  - step1: trigger=价格回落到 351.99~364.18, allocation=40%, condition=仅首笔试仓，观察量价是否稳定
-  - step2: trigger=价格重新站稳 364.18 上方, allocation=30%, condition=分钟级信号不弱于 hold，且未跌破止损
-  - step3: trigger=价格靠近 376.36 且信号继续增强, allocation=剩余仓位（总目标 28%~48%）, condition=仅在趋势延续时补足，避免一次性追高
-  - trailing: initial_stop=326.06, after_tp1=减仓 30%~50%，并将止损抬到成本价附近, after_tp2=继续减仓，并将止损抬到 tp1 附近，采用移动止盈
-- 5. 603083.SH: final_action=avoid_chasing, intraday_signal=avoid, intraday_score=-0.1288, note=分钟级偏弱，避免追高或延后执行
-  - step1: trigger=价格回落到 162.17~167.82, allocation=40%, condition=仅首笔试仓，观察量价是否稳定
-  - step2: trigger=价格重新站稳 167.82 上方, allocation=30%, condition=分钟级信号不弱于 hold，且未跌破止损
-  - step3: trigger=价格靠近 173.47 且信号继续增强, allocation=剩余仓位（总目标 28%~48%）, condition=仅在趋势延续时补足，避免一次性追高
-  - trailing: initial_stop=150.22, after_tp1=减仓 30%~50%，并将止损抬到成本价附近, after_tp2=继续减仓，并将止损抬到 tp1 附近，采用移动止盈
-- 6. 002709.SZ: final_action=avoid_chasing, intraday_signal=unknown, intraday_score=0.0000, note=分钟级偏弱，避免追高或延后执行
-  - step1: trigger=价格回落到 56.43~58.30, allocation=40%, condition=仅首笔试仓，观察量价是否稳定
-  - step2: trigger=价格重新站稳 58.30 上方, allocation=30%, condition=分钟级信号不弱于 hold，且未跌破止损
-  - step3: trigger=价格靠近 60.16 且信号继续增强, allocation=剩余仓位（总目标 28%~48%）, condition=仅在趋势延续时补足，避免一次性追高
-  - trailing: initial_stop=52.2, after_tp1=减仓 30%~50%，并将止损抬到成本价附近, after_tp2=继续减仓，并将止损抬到 tp1 附近，采用移动止盈
-- 7. 601318.SH: final_action=avoid_chasing, intraday_signal=avoid, intraday_score=-0.1499, note=分钟级偏弱，避免追高或延后执行
-  - step1: trigger=价格回落到 58.22~59.00, allocation=40%, condition=仅首笔试仓，观察量价是否稳定
-  - step2: trigger=价格重新站稳 59.00 上方, allocation=30%, condition=分钟级信号不弱于 hold，且未跌破止损
-  - step3: trigger=价格靠近 59.78 且信号继续增强, allocation=剩余仓位（总目标 28%~48%）, condition=仅在趋势延续时补足，避免一次性追高
-  - trailing: initial_stop=56.21, after_tp1=减仓 30%~50%，并将止损抬到成本价附近, after_tp2=继续减仓，并将止损抬到 tp1 附近，采用移动止盈
-- 8. 002407.SZ: final_action=avoid_chasing, intraday_signal=avoid, intraday_score=-0.2051, note=分钟级偏弱，避免追高或延后执行
-  - step1: trigger=价格回落到 34.16~35.27, allocation=40%, condition=仅首笔试仓，观察量价是否稳定
-  - step2: trigger=价格重新站稳 35.27 上方, allocation=30%, condition=分钟级信号不弱于 hold，且未跌破止损
-  - step3: trigger=价格靠近 36.37 且信号继续增强, allocation=剩余仓位（总目标 28%~48%）, condition=仅在趋势延续时补足，避免一次性追高
-  - trailing: initial_stop=31.57, after_tp1=减仓 30%~50%，并将止损抬到成本价附近, after_tp2=继续减仓，并将止损抬到 tp1 附近，采用移动止盈
-- 9. 300476.SZ: final_action=avoid_chasing, intraday_signal=unknown, intraday_score=0.0000, note=分钟级偏弱，避免追高或延后执行
-  - step1: trigger=价格回落到 318.20~328.32, allocation=40%, condition=仅首笔试仓，观察量价是否稳定
-  - step2: trigger=价格重新站稳 328.32 上方, allocation=30%, condition=分钟级信号不弱于 hold，且未跌破止损
-  - step3: trigger=价格靠近 338.44 且信号继续增强, allocation=剩余仓位（总目标 28%~48%）, condition=仅在趋势延续时补足，避免一次性追高
-  - trailing: initial_stop=293.81, after_tp1=减仓 30%~50%，并将止损抬到成本价附近, after_tp2=继续减仓，并将止损抬到 tp1 附近，采用移动止盈
-- 10. 300308.SZ: final_action=avoid_chasing, intraday_signal=unknown, intraday_score=0.0000, note=分钟级偏弱，避免追高或延后执行
-  - step1: trigger=价格回落到 809.32~833.01, allocation=40%, condition=仅首笔试仓，观察量价是否稳定
-  - step2: trigger=价格重新站稳 833.01 上方, allocation=30%, condition=分钟级信号不弱于 hold，且未跌破止损
-  - step3: trigger=价格靠近 856.70 且信号继续增强, allocation=剩余仓位（总目标 12%~24%）, condition=仅在趋势延续时补足，避免一次性追高
-  - trailing: initial_stop=748.17, after_tp1=减仓 30%~50%，并将止损抬到成本价附近, after_tp2=继续减仓，并将止损抬到 tp1 附近，采用移动止盈
-- 11. 002475.SZ: final_action=avoid_chasing, intraday_signal=avoid, intraday_score=-0.1939, note=分钟级偏弱，避免追高或延后执行
-  - step1: trigger=价格回落到 65.37~67.48, allocation=40%, condition=仅首笔试仓，观察量价是否稳定
-  - step2: trigger=价格重新站稳 67.48 上方, allocation=30%, condition=分钟级信号不弱于 hold，且未跌破止损
-  - step3: trigger=价格靠近 69.59 且信号继续增强, allocation=剩余仓位（总目标 12%~24%）, condition=仅在趋势延续时补足，避免一次性追高
-  - trailing: initial_stop=60.4, after_tp1=减仓 30%~50%，并将止损抬到成本价附近, after_tp2=继续减仓，并将止损抬到 tp1 附近，采用移动止盈
-- 12. 600105.SH: final_action=avoid_chasing, intraday_signal=avoid, intraday_score=-0.2053, note=分钟级偏弱，避免追高或延后执行
-  - step1: trigger=价格回落到 41.15~42.62, allocation=40%, condition=仅首笔试仓，观察量价是否稳定
-  - step2: trigger=价格重新站稳 42.62 上方, allocation=30%, condition=分钟级信号不弱于 hold，且未跌破止损
-  - step3: trigger=价格靠近 44.10 且信号继续增强, allocation=剩余仓位（总目标 12%~24%）, condition=仅在趋势延续时补足，避免一次性追高
-  - trailing: initial_stop=38.12, after_tp1=减仓 30%~50%，并将止损抬到成本价附近, after_tp2=继续减仓，并将止损抬到 tp1 附近，采用移动止盈
-- 13. 601138.SH: final_action=avoid_chasing, intraday_signal=avoid, intraday_score=-0.1291, note=分钟级偏弱，避免追高或延后执行
-  - step1: trigger=价格回落到 63.46~65.27, allocation=40%, condition=仅首笔试仓，观察量价是否稳定
-  - step2: trigger=价格重新站稳 65.27 上方, allocation=30%, condition=分钟级信号不弱于 hold，且未跌破止损
-  - step3: trigger=价格靠近 67.08 且信号继续增强, allocation=剩余仓位（总目标 12%~24%）, condition=仅在趋势延续时补足，避免一次性追高
-  - trailing: initial_stop=58.8, after_tp1=减仓 30%~50%，并将止损抬到成本价附近, after_tp2=继续减仓，并将止损抬到 tp1 附近，采用移动止盈
-- 14. 600522.SH: final_action=avoid_chasing, intraday_signal=avoid, intraday_score=-0.1989, note=分钟级偏弱，避免追高或延后执行
-  - step1: trigger=价格回落到 32.57~33.67, allocation=40%, condition=仅首笔试仓，观察量价是否稳定
-  - step2: trigger=价格重新站稳 33.67 上方, allocation=30%, condition=分钟级信号不弱于 hold，且未跌破止损
-  - step3: trigger=价格靠近 34.78 且信号继续增强, allocation=剩余仓位（总目标 12%~24%）, condition=仅在趋势延续时补足，避免一次性追高
-  - trailing: initial_stop=30.17, after_tp1=减仓 30%~50%，并将止损抬到成本价附近, after_tp2=继续减仓，并将止损抬到 tp1 附近，采用移动止盈
-- 15. 000988.SZ: final_action=avoid_chasing, intraday_signal=unknown, intraday_score=0.0000, note=分钟级偏弱，避免追高或延后执行
-  - step1: trigger=价格回落到 113.69~117.14, allocation=40%, condition=仅首笔试仓，观察量价是否稳定
-  - step2: trigger=价格重新站稳 117.14 上方, allocation=30%, condition=分钟级信号不弱于 hold，且未跌破止损
-  - step3: trigger=价格靠近 120.60 且信号继续增强, allocation=剩余仓位（总目标 12%~24%）, condition=仅在趋势延续时补足，避免一次性追高
-  - trailing: initial_stop=104.78, after_tp1=减仓 30%~50%，并将止损抬到成本价附近, after_tp2=继续减仓，并将止损抬到 tp1 附近，采用移动止盈
+- 1. 002281.SZ: final_action=avoid_chasing, intraday_signal=avoid, intraday_score=-0.1122, note=分钟级偏弱，避免追高或延后执行
+  - step1: trigger=价格回落到 219.35~226.99, allocation=40%, condition=仅首笔试仓，观察量价是否稳定
+  - step2: trigger=价格重新站稳 226.99 上方, allocation=30%, condition=分钟级信号不弱于 hold，且未跌破止损
+  - step3: trigger=价格靠近 234.63 且信号继续增强, allocation=剩余仓位（总目标 28%~48%）, condition=仅在趋势延续时补足，避免一次性追高
+  - trailing: initial_stop=203.18, after_tp1=减仓 30%~50%，并将止损抬到成本价附近, after_tp2=继续减仓，并将止损抬到 tp1 附近，采用移动止盈
+- 2. 002384.SZ: final_action=avoid_chasing, intraday_signal=avoid, intraday_score=-0.2039, note=分钟级偏弱，避免追高或延后执行
+  - step1: trigger=价格回落到 210.98~218.21, allocation=40%, condition=仅首笔试仓，观察量价是否稳定
+  - step2: trigger=价格重新站稳 218.21 上方, allocation=30%, condition=分钟级信号不弱于 hold，且未跌破止损
+  - step3: trigger=价格靠近 225.45 且信号继续增强, allocation=剩余仓位（总目标 28%~48%）, condition=仅在趋势延续时补足，避免一次性追高
+  - trailing: initial_stop=195.43, after_tp1=减仓 30%~50%，并将止损抬到成本价附近, after_tp2=继续减仓，并将止损抬到 tp1 附近，采用移动止盈
+- 3. 688008.SH: final_action=avoid_chasing, intraday_signal=avoid, intraday_score=-0.0566, note=分钟级偏弱，避免追高或延后执行
+  - step1: trigger=价格回落到 234.75~243.40, allocation=40%, condition=仅首笔试仓，观察量价是否稳定
+  - step2: trigger=价格重新站稳 243.40 上方, allocation=30%, condition=分钟级信号不弱于 hold，且未跌破止损
+  - step3: trigger=价格靠近 252.05 且信号继续增强, allocation=剩余仓位（总目标 28%~48%）, condition=仅在趋势延续时补足，避免一次性追高
+  - trailing: initial_stop=217.46, after_tp1=减仓 30%~50%，并将止损抬到成本价附近, after_tp2=继续减仓，并将止损抬到 tp1 附近，采用移动止盈
+- 4. 600522.SH: final_action=avoid_chasing, intraday_signal=avoid, intraday_score=-0.0759, note=分钟级偏弱，避免追高或延后执行
+  - step1: trigger=价格回落到 42.32~43.83, allocation=40%, condition=仅首笔试仓，观察量价是否稳定
+  - step2: trigger=价格重新站稳 43.83 上方, allocation=30%, condition=分钟级信号不弱于 hold，且未跌破止损
+  - step3: trigger=价格靠近 45.33 且信号继续增强, allocation=剩余仓位（总目标 28%~48%）, condition=仅在趋势延续时补足，避免一次性追高
+  - trailing: initial_stop=39.2, after_tp1=减仓 30%~50%，并将止损抬到成本价附近, after_tp2=继续减仓，并将止损抬到 tp1 附近，采用移动止盈
+- 5. 600487.SH: final_action=avoid_chasing, intraday_signal=avoid, intraday_score=-0.1645, note=分钟级偏弱，避免追高或延后执行
+  - step1: trigger=价格回落到 71.70~74.20, allocation=40%, condition=仅首笔试仓，观察量价是否稳定
+  - step2: trigger=价格重新站稳 74.20 上方, allocation=30%, condition=分钟级信号不弱于 hold，且未跌破止损
+  - step3: trigger=价格靠近 76.70 且信号继续增强, allocation=剩余仓位（总目标 28%~48%）, condition=仅在趋势延续时补足，避免一次性追高
+  - trailing: initial_stop=66.41, after_tp1=减仓 30%~50%，并将止损抬到成本价附近, after_tp2=继续减仓，并将止损抬到 tp1 附近，采用移动止盈
+- 6. 300136.SZ: final_action=avoid_chasing, intraday_signal=avoid, intraday_score=-0.1605, note=分钟级偏弱，避免追高或延后执行
+  - step1: trigger=价格回落到 105.45~109.34, allocation=40%, condition=仅首笔试仓，观察量价是否稳定
+  - step2: trigger=价格重新站稳 109.34 上方, allocation=30%, condition=分钟级信号不弱于 hold，且未跌破止损
+  - step3: trigger=价格靠近 113.22 且信号继续增强, allocation=剩余仓位（总目标 28%~48%）, condition=仅在趋势延续时补足，避免一次性追高
+  - trailing: initial_stop=97.68, after_tp1=减仓 30%~50%，并将止损抬到成本价附近, after_tp2=继续减仓，并将止损抬到 tp1 附近，采用移动止盈
+- 7. 603986.SH: final_action=wait, intraday_signal=hold, intraday_score=-0.0379, note=日线可跟踪，但分钟级未确认，优先等回踩
+  - step1: trigger=价格回落到 385.84~397.93, allocation=40%, condition=仅首笔试仓，观察量价是否稳定
+  - step2: trigger=价格重新站稳 397.93 上方, allocation=30%, condition=分钟级信号不弱于 hold，且未跌破止损
+  - step3: trigger=价格靠近 410.02 且信号继续增强, allocation=剩余仓位（总目标 28%~48%）, condition=仅在趋势延续时补足，避免一次性追高
+  - trailing: initial_stop=356.01, after_tp1=减仓 30%~50%，并将止损抬到成本价附近, after_tp2=继续减仓，并将止损抬到 tp1 附近，采用移动止盈
+- 8. 603083.SH: final_action=avoid_chasing, intraday_signal=avoid, intraday_score=-0.1179, note=分钟级偏弱，避免追高或延后执行
+  - step1: trigger=价格回落到 192.30~199.06, allocation=40%, condition=仅首笔试仓，观察量价是否稳定
+  - step2: trigger=价格重新站稳 199.06 上方, allocation=30%, condition=分钟级信号不弱于 hold，且未跌破止损
+  - step3: trigger=价格靠近 205.82 且信号继续增强, allocation=剩余仓位（总目标 28%~48%）, condition=仅在趋势延续时补足，避免一次性追高
+  - trailing: initial_stop=178.13, after_tp1=减仓 30%~50%，并将止损抬到成本价附近, after_tp2=继续减仓，并将止损抬到 tp1 附近，采用移动止盈
+- 9. 002428.SZ: final_action=avoid_chasing, intraday_signal=avoid, intraday_score=-0.0911, note=分钟级偏弱，避免追高或延后执行
+  - step1: trigger=价格回落到 86.06~89.23, allocation=40%, condition=仅首笔试仓，观察量价是否稳定
+  - step2: trigger=价格重新站稳 89.23 上方, allocation=30%, condition=分钟级信号不弱于 hold，且未跌破止损
+  - step3: trigger=价格靠近 92.40 且信号继续增强, allocation=剩余仓位（总目标 28%~48%）, condition=仅在趋势延续时补足，避免一次性追高
+  - trailing: initial_stop=79.72, after_tp1=减仓 30%~50%，并将止损抬到成本价附近, after_tp2=继续减仓，并将止损抬到 tp1 附近，采用移动止盈
+- 10. 002600.SZ: final_action=avoid_chasing, intraday_signal=avoid, intraday_score=-0.0523, note=分钟级偏弱，避免追高或延后执行
+  - step1: trigger=价格回落到 16.32~16.70, allocation=40%, condition=仅首笔试仓，观察量价是否稳定
+  - step2: trigger=价格重新站稳 16.70 上方, allocation=30%, condition=分钟级信号不弱于 hold，且未跌破止损
+  - step3: trigger=价格靠近 17.08 且信号继续增强, allocation=剩余仓位（总目标 28%~48%）, condition=仅在趋势延续时补足，避免一次性追高
+  - trailing: initial_stop=15.34, after_tp1=减仓 30%~50%，并将止损抬到成本价附近, after_tp2=继续减仓，并将止损抬到 tp1 附近，采用移动止盈
+- 11. 002371.SZ: final_action=avoid_chasing, intraday_signal=avoid, intraday_score=-0.0501, note=分钟级偏弱，避免追高或延后执行
+  - step1: trigger=价格回落到 594.15~610.65, allocation=40%, condition=仅首笔试仓，观察量价是否稳定
+  - step2: trigger=价格重新站稳 610.65 上方, allocation=30%, condition=分钟级信号不弱于 hold，且未跌破止损
+  - step3: trigger=价格靠近 627.15 且信号继续增强, allocation=剩余仓位（总目标 28%~48%）, condition=仅在趋势延续时补足，避免一次性追高
+  - trailing: initial_stop=551.58, after_tp1=减仓 30%~50%，并将止损抬到成本价附近, after_tp2=继续减仓，并将止损抬到 tp1 附近，采用移动止盈
+- 12. 000988.SZ: final_action=avoid_chasing, intraday_signal=avoid, intraday_score=-0.0788, note=分钟级偏弱，避免追高或延后执行
+  - step1: trigger=价格回落到 150.58~155.63, allocation=40%, condition=仅首笔试仓，观察量价是否稳定
+  - step2: trigger=价格重新站稳 155.63 上方, allocation=30%, condition=分钟级信号不弱于 hold，且未跌破止损
+  - step3: trigger=价格靠近 160.68 且信号继续增强, allocation=剩余仓位（总目标 12%~24%）, condition=仅在趋势延续时补足，避免一次性追高
+  - trailing: initial_stop=139.39, after_tp1=减仓 30%~50%，并将止损抬到成本价附近, after_tp2=继续减仓，并将止损抬到 tp1 附近，采用移动止盈
+- 13. 601138.SH: final_action=avoid_chasing, intraday_signal=avoid, intraday_score=-0.1147, note=分钟级偏弱，避免追高或延后执行
+  - step1: trigger=价格回落到 65.36~67.42, allocation=40%, condition=仅首笔试仓，观察量价是否稳定
+  - step2: trigger=价格重新站稳 67.42 上方, allocation=30%, condition=分钟级信号不弱于 hold，且未跌破止损
+  - step3: trigger=价格靠近 69.49 且信号继续增强, allocation=剩余仓位（总目标 12%~24%）, condition=仅在趋势延续时补足，避免一次性追高
+  - trailing: initial_stop=60.33, after_tp1=减仓 30%~50%，并将止损抬到成本价附近, after_tp2=继续减仓，并将止损抬到 tp1 附近，采用移动止盈
+- 14. 002475.SZ: final_action=avoid_chasing, intraday_signal=avoid, intraday_score=-0.2612, note=分钟级偏弱，避免追高或延后执行
+  - step1: trigger=价格回落到 68.82~71.13, allocation=40%, condition=仅首笔试仓，观察量价是否稳定
+  - step2: trigger=价格重新站稳 71.13 上方, allocation=30%, condition=分钟级信号不弱于 hold，且未跌破止损
+  - step3: trigger=价格靠近 73.44 且信号继续增强, allocation=剩余仓位（总目标 12%~24%）, condition=仅在趋势延续时补足，避免一次性追高
+  - trailing: initial_stop=63.71, after_tp1=减仓 30%~50%，并将止损抬到成本价附近, after_tp2=继续减仓，并将止损抬到 tp1 附近，采用移动止盈
+- 15. 601318.SH: final_action=avoid_chasing, intraday_signal=avoid, intraday_score=-0.3748, note=分钟级偏弱，避免追高或延后执行
+  - step1: trigger=价格回落到 53.66~54.19, allocation=40%, condition=仅首笔试仓，观察量价是否稳定
+  - step2: trigger=价格重新站稳 54.19 上方, allocation=30%, condition=分钟级信号不弱于 hold，且未跌破止损
+  - step3: trigger=价格靠近 54.72 且信号继续增强, allocation=剩余仓位（总目标 12%~24%）, condition=仅在趋势延续时补足，避免一次性追高
+  - trailing: initial_stop=52.28, after_tp1=减仓 30%~50%，并将止损抬到成本价附近, after_tp2=继续减仓，并将止损抬到 tp1 附近，采用移动止盈
 
 ## 持仓管理
-- 1. 002709.SZ: action=hold_manage, last_close=59.32, stop=52.20, tp1=70.00, tp2=76.18, intraday_signal=unknown, note=持有观察，按移动止盈规则管理
-- 2. 002384.SZ: action=tighten_stop, last_close=184.25, stop=162.14, tp1=217.41, tp2=239.53, intraday_signal=avoid, note=分钟级转弱，收紧止损并降低仓位
-- 3. 601318.SH: action=tighten_stop, last_close=59.43, stop=56.21, tp1=63.96, tp2=66.48, intraday_signal=avoid, note=分钟级转弱，收紧止损并降低仓位
-- 4. 300750.SZ: action=hold_manage, last_close=445.00, stop=405.90, tp1=499.98, tp2=530.52, intraday_signal=unknown, note=持有观察，按移动止盈规则管理
-- 5. 600030.SH: action=hold_manage, last_close=27.32, stop=25.52, tp1=29.86, tp2=31.26, intraday_signal=unknown, note=持有观察，按移动止盈规则管理
-- 6. 600487.SH: action=tighten_stop, last_close=67.38, stop=59.29, tp1=79.51, tp2=87.59, intraday_signal=avoid, note=分钟级转弱，收紧止损并降低仓位
-- 7. 301308.SZ: action=hold_manage, last_close=414.30, stop=364.58, tp1=488.87, tp2=534.43, intraday_signal=unknown, note=持有观察，按移动止盈规则管理
-- 8. 000988.SZ: action=hold_manage, last_close=119.04, stop=104.78, tp1=139.10, tp2=150.24, intraday_signal=unknown, note=持有观察，按移动止盈规则管理
+- 1. 002281.SZ: action=tighten_stop, last_close=230.89, stop=203.18, tp1=272.45, tp2=300.16, intraday_signal=avoid, note=分钟级转弱，收紧止损并降低仓位
+- 2. 002384.SZ: action=tighten_stop, last_close=222.08, stop=195.43, tp1=262.05, tp2=288.70, intraday_signal=avoid, note=分钟级转弱，收紧止损并降低仓位
+- 3. 000988.SZ: action=tighten_stop, last_close=158.40, stop=139.39, tp1=186.91, tp2=204.01, intraday_signal=avoid, note=分钟级转弱，收紧止损并降低仓位
+- 4. 601318.SH: action=tighten_stop, last_close=54.48, stop=52.28, tp1=57.57, tp2=59.28, intraday_signal=avoid, note=分钟级转弱，收紧止损并降低仓位
+- 5. 688012.SH: action=hold_manage, last_close=479.51, stop=421.97, tp1=565.82, tp2=622.24, intraday_signal=unknown, note=持有观察，按移动止盈规则管理
+- 6. 002407.SZ: action=hold_manage, last_close=37.18, stop=32.72, tp1=43.87, tp2=48.33, intraday_signal=unknown, note=持有观察，按移动止盈规则管理
+- 7. 600030.SH: action=hold_manage, last_close=26.27, stop=25.35, tp1=27.58, tp2=28.37, intraday_signal=unknown, note=持有观察，按移动止盈规则管理
 
 ## 今日操作清单
-- 1. 002709.SZ [holding]: action=hold_manage, note=持有观察，按移动止盈规则管理
+- 1. 002281.SZ [holding]: action=tighten_stop, note=分钟级转弱，收紧止损并降低仓位
 - 2. 002384.SZ [holding]: action=tighten_stop, note=分钟级转弱，收紧止损并降低仓位
-- 3. 601318.SH [holding]: action=tighten_stop, note=分钟级转弱，收紧止损并降低仓位
-- 4. 300750.SZ [holding]: action=hold_manage, note=持有观察，按移动止盈规则管理
-- 5. 600030.SH [holding]: action=hold_manage, note=持有观察，按移动止盈规则管理
-- 6. 600487.SH [holding]: action=tighten_stop, note=分钟级转弱，收紧止损并降低仓位
-- 7. 301308.SZ [holding]: action=hold_manage, note=持有观察，按移动止盈规则管理
-- 8. 000988.SZ [holding]: action=hold_manage, note=持有观察，按移动止盈规则管理
+- 3. 000988.SZ [holding]: action=tighten_stop, note=分钟级转弱，收紧止损并降低仓位
+- 4. 601318.SH [holding]: action=tighten_stop, note=分钟级转弱，收紧止损并降低仓位
+- 5. 688012.SH [holding]: action=hold_manage, note=持有观察，按移动止盈规则管理
+- 6. 002407.SZ [holding]: action=hold_manage, note=持有观察，按移动止盈规则管理
+- 7. 600030.SH [holding]: action=hold_manage, note=持有观察，按移动止盈规则管理
+- 8. 002281.SZ [watchlist]: action=avoid_chasing, note=分钟级偏弱，避免追高或延后执行
 - 9. 002384.SZ [watchlist]: action=avoid_chasing, note=分钟级偏弱，避免追高或延后执行
-- 10. 002281.SZ [watchlist]: action=avoid_chasing, note=分钟级偏弱，避免追高或延后执行
-- 11. 600487.SH [watchlist]: action=avoid_chasing, note=分钟级偏弱，避免追高或延后执行
-- 12. 601869.SH [watchlist]: action=avoid_chasing, note=分钟级偏弱，避免追高或延后执行
-- 13. 603083.SH [watchlist]: action=avoid_chasing, note=分钟级偏弱，避免追高或延后执行
-- 14. 002709.SZ [watchlist]: action=avoid_chasing, note=分钟级偏弱，避免追高或延后执行
-- 15. 601318.SH [watchlist]: action=avoid_chasing, note=分钟级偏弱，避免追高或延后执行
-- 16. 002407.SZ [watchlist]: action=avoid_chasing, note=分钟级偏弱，避免追高或延后执行
-- 17. 300476.SZ [watchlist]: action=avoid_chasing, note=分钟级偏弱，避免追高或延后执行
-- 18. 300308.SZ [watchlist]: action=avoid_chasing, note=分钟级偏弱，避免追高或延后执行
-- 19. 002475.SZ [watchlist]: action=avoid_chasing, note=分钟级偏弱，避免追高或延后执行
-- 20. 600105.SH [watchlist]: action=avoid_chasing, note=分钟级偏弱，避免追高或延后执行
-- 21. 601138.SH [watchlist]: action=avoid_chasing, note=分钟级偏弱，避免追高或延后执行
-- 22. 600522.SH [watchlist]: action=avoid_chasing, note=分钟级偏弱，避免追高或延后执行
-- 23. 000988.SZ [watchlist]: action=avoid_chasing, note=分钟级偏弱，避免追高或延后执行
+- 10. 688008.SH [watchlist]: action=avoid_chasing, note=分钟级偏弱，避免追高或延后执行
+- 11. 600522.SH [watchlist]: action=avoid_chasing, note=分钟级偏弱，避免追高或延后执行
+- 12. 600487.SH [watchlist]: action=avoid_chasing, note=分钟级偏弱，避免追高或延后执行
+- 13. 300136.SZ [watchlist]: action=avoid_chasing, note=分钟级偏弱，避免追高或延后执行
+- 14. 603986.SH [watchlist]: action=wait, note=日线可跟踪，但分钟级未确认，优先等回踩
+- 15. 603083.SH [watchlist]: action=avoid_chasing, note=分钟级偏弱，避免追高或延后执行
+- 16. 002428.SZ [watchlist]: action=avoid_chasing, note=分钟级偏弱，避免追高或延后执行
+- 17. 002600.SZ [watchlist]: action=avoid_chasing, note=分钟级偏弱，避免追高或延后执行
+- 18. 002371.SZ [watchlist]: action=avoid_chasing, note=分钟级偏弱，避免追高或延后执行
+- 19. 000988.SZ [watchlist]: action=avoid_chasing, note=分钟级偏弱，避免追高或延后执行
+- 20. 601138.SH [watchlist]: action=avoid_chasing, note=分钟级偏弱，避免追高或延后执行
+- 21. 002475.SZ [watchlist]: action=avoid_chasing, note=分钟级偏弱，避免追高或延后执行
+- 22. 601318.SH [watchlist]: action=avoid_chasing, note=分钟级偏弱，避免追高或延后执行
 
 ## 结果解读
 - 目标模式：return_first（收益优先）。
-- 风险状态：NORMAL，执行建议：中性置信。
+- 风险状态：NORMAL，执行建议：中高置信。
 - 允许开新仓，可按目标暴露逐步建仓。
-- 重点观察前5：002384.SZ, 002281.SZ, 600487.SH, 601869.SH, 603083.SH。
+- 重点观察前5：002281.SZ, 002384.SZ, 688008.SH, 600522.SH, 600487.SH。
