@@ -83,12 +83,12 @@ def _align_bars_by_union_dates(bars_by_symbol: dict[str, list[Bar]]) -> tuple[li
                     high=0.0,
                     low=0.0,
                         close=0.0,
-                        volume=0.0,
+                        volume_shares=0.0,
                     is_st=True,
                     suspended=True,
                     limit_up=False,
                     limit_down=False,
-                    turnover=0.0,
+                    amount_yuan=0.0,
                 )
             )
             continue
@@ -99,12 +99,12 @@ def _align_bars_by_union_dates(bars_by_symbol: dict[str, list[Bar]]) -> tuple[li
                     high=last_close,
                     low=last_close,
                     close=last_close,
-                    volume=0.0,
+                    volume_shares=0.0,
                 is_st=False,
                 suspended=True,
                 limit_up=False,
                 limit_down=False,
-                turnover=0.0,
+                amount_yuan=0.0,
             )
         )
         aligned[symbol] = filled
@@ -133,12 +133,12 @@ def _align_bars_by_union_dates(bars_by_symbol: dict[str, list[Bar]]) -> tuple[li
                         high=0.0,
                         low=0.0,
                         close=0.0,
-                        volume=0.0,
+                        volume_shares=0.0,
                         is_st=True,
                         suspended=True,
                         limit_up=False,
                         limit_down=False,
-                        turnover=0.0,
+                        amount_yuan=0.0,
                     )
                 )
             else:
@@ -149,12 +149,12 @@ def _align_bars_by_union_dates(bars_by_symbol: dict[str, list[Bar]]) -> tuple[li
                         high=last_bar.close,
                         low=last_bar.close,
                         close=last_bar.close,
-                        volume=0.0,
+                        volume_shares=0.0,
                         is_st=last_bar.is_st,
                         suspended=True,
                         limit_up=False,
                         limit_down=False,
-                        turnover=0.0,
+                        amount_yuan=0.0,
                     )
                 )
     return all_dates, aligned
@@ -312,7 +312,11 @@ def _impact_fee(notional: float, account_value: float, config: BacktestConfig) -
 
 
 def _estimate_adv_value(bars: list[Bar], idx: int, lookback: int) -> float:
-    """估算回看窗口内的 ADV 成交额，优先使用原始成交额字段。"""
+    """估算回看窗口内的 ADV 成交额（单位：元）。
+
+    T2 修复后 `Bar.amount_yuan` 已统一为元，`Bar.volume_shares` 已统一为股。
+    优先使用原始成交额字段；缺失时回退到 close × volume_shares（同样以元为单位）。
+    """
 
     if not bars:
         return 0.0
@@ -328,7 +332,8 @@ def _estimate_adv_value(bars: list[Bar], idx: int, lookback: int) -> float:
     start = max(0, idx - lb + 1)
     vals: list[float] = []
     for i in range(start, idx + 1):
-        v = bars[i].turnover if bars[i].turnover > 0 else bars[i].close * bars[i].volume
+        bar = bars[i]
+        v = bar.amount_yuan if bar.amount_yuan > 0 else bar.close * bar.volume_shares
         if v > 0:
             vals.append(v)
     if not vals:
@@ -696,7 +701,8 @@ def run_backtest(
         equity = _portfolio_value(cash, holdings, aligned_bars_by_symbol, idx)
         peak_equity = max(peak_equity, equity)
         equity_curve.append(equity)
-        snapshots.append(dict(holdings))
+        if _is_rebalance_day(dates, idx, config) or idx == n - 1:
+            snapshots.append(dict(holdings))
 
     report = build_report(dates, equity_curve, turnover_notional)
 

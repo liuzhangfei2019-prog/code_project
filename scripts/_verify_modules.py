@@ -62,9 +62,9 @@ def main() -> None:
     # 5. 验证数据校验
     bars_dict = {
         "TEST": [
-            Bar(dt=date(2024, 1, 1), open=10, high=11, low=9, close=10.5, volume=1000,
+            Bar(dt=date(2024, 1, 1), open=10, high=11, low=9, close=10.5, volume_shares=1000,
                 is_st=False, suspended=False, limit_up=False, limit_down=False),
-            Bar(dt=date(2024, 1, 2), open=10.5, high=12, low=10, close=11, volume=1200,
+            Bar(dt=date(2024, 1, 2), open=10.5, high=12, low=10, close=11, volume_shares=1200,
                 is_st=False, suspended=False, limit_up=False, limit_down=False),
         ]
     }
@@ -91,7 +91,7 @@ def main() -> None:
                 high=11 + i * 0.1 + sym_idx * 0.01,
                 low=9 + i * 0.1 + sym_idx * 0.01,
                 close=10 + i * 0.2 + sym_idx * 0.02,
-                volume=1000 + i * 100,
+                volume_shares=1000 + i * 100,
                 is_st=False, suspended=False, limit_up=False, limit_down=False,
             )
             for i in range(1, 31)

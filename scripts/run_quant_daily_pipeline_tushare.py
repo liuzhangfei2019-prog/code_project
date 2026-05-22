@@ -39,7 +39,16 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument("--end", default="2026-03-27")
     parser.add_argument("--report-dir", default="reports/quant_mvp")
     parser.add_argument("--symbols-file", default="", help="固定股票池文件（每行一个 ts_code），可跳过动态股票池拉取")
-    parser.add_argument("--universe-lookback-months", type=int, default=12, help="动态股票池仅回看截至 end 的最近月份数")
+    parser.add_argument(
+        "--universe-lookback-months",
+        type=int,
+        default=0,
+        help=(
+            "动态股票池仅回看截至 end 的最近月份数；"
+            "默认 0 表示用 start..end 整段历史月度并集，缓解早期回测的幸存者偏差。"
+            "TODO: 后续引入真正的 point-in-time UniverseProvider，按调仓日 as_of 选股。"
+        ),
+    )
     parser.add_argument("--auto-tune-max-symbols", type=int, default=110, help="auto_tune 使用的股票池上限（建议与评估池一致）")
     parser.add_argument(
         "--force-enable-multifactor",
@@ -81,6 +90,25 @@ def _parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def _redacted_command(cmd: list[str]) -> list[str]:
+    redacted = list(cmd)
+    secret_flags = {"--token", "--tushare-token"}
+    for idx, item in enumerate(redacted[:-1]):
+        if item in secret_flags:
+            redacted[idx + 1] = "<redacted>"
+    return redacted
+
+
+def _redact_command_text(text: str, cmd: list[str]) -> str:
+    out = text
+    for idx, item in enumerate(cmd[:-1]):
+        if item in {"--token", "--tushare-token"}:
+            secret = cmd[idx + 1]
+            if secret:
+                out = out.replace(secret, "<redacted>")
+    return out
+
+
 def _run_cmd(
     cmd: list[str],
     *,
@@ -92,10 +120,12 @@ def _run_cmd(
     """执行命令并自动重试。"""
 
     log_path.parent.mkdir(parents=True, exist_ok=True)
+    safe_cmd = _redacted_command(cmd)
+    safe_cmd_text = " ".join(safe_cmd)
     for i in range(max(1, retries)):
         with log_path.open("a", encoding="utf-8") as f:
             f.write(f"\n\n===== attempt {i+1} / {retries} =====\n")
-            f.write(" ".join(cmd) + "\n")
+            f.write(safe_cmd_text + "\n")
         try:
             proc = subprocess.run(
                 cmd,
@@ -108,25 +138,27 @@ def _run_cmd(
         except subprocess.TimeoutExpired as exc:
             with log_path.open("a", encoding="utf-8") as f:
                 f.write("\n[timeout]\n")
-                f.write(f"command timed out after {timeout_seconds}s: {' '.join(cmd)}\n")
+                f.write(f"command timed out after {timeout_seconds}s: {safe_cmd_text}\n")
                 if exc.stdout:
-                    f.write(exc.stdout if isinstance(exc.stdout, str) else exc.stdout.decode("utf-8", errors="ignore"))
+                    text = exc.stdout if isinstance(exc.stdout, str) else exc.stdout.decode("utf-8", errors="ignore")
+                    f.write(_redact_command_text(text, cmd))
                 if exc.stderr:
                     f.write("\n[stderr]\n")
-                    f.write(exc.stderr if isinstance(exc.stderr, str) else exc.stderr.decode("utf-8", errors="ignore"))
+                    text = exc.stderr if isinstance(exc.stderr, str) else exc.stderr.decode("utf-8", errors="ignore")
+                    f.write(_redact_command_text(text, cmd))
             if i >= retries - 1:
-                raise RuntimeError(f"command timeout after retries: {' '.join(cmd)}")
+                raise RuntimeError(f"command timeout after retries: {safe_cmd_text}")
             time.sleep(max(0.1, retry_sleep))
             continue
         with log_path.open("a", encoding="utf-8") as f:
-            f.write(proc.stdout)
+            f.write(_redact_command_text(proc.stdout, cmd))
             if proc.stderr:
                 f.write("\n[stderr]\n")
-                f.write(proc.stderr)
+                f.write(_redact_command_text(proc.stderr, cmd))
         if proc.returncode == 0:
             return
         if i >= retries - 1:
-            raise RuntimeError(f"command failed after retries: {' '.join(cmd)}")
+            raise RuntimeError(f"command failed after retries: {safe_cmd_text}")
         time.sleep(max(0.1, retry_sleep))
 
 
@@ -865,13 +897,67 @@ def _decision(rows: list[dict[str, object]], objective: str = "return_first") ->
     return _decision_with_context(rows, objective=objective, wf_status="ok")
 
 
+# T3: ops_readiness 容忍窗口（天）；超过则把 PASS 降级为 WARN，避免"过期通过"被当成现成的实盘绿灯。
+OPS_READINESS_STALE_DAYS = 7
+
+
+def _load_ops_readiness(report_dir: Path | None) -> dict[str, object]:
+    """读取 self_acceptance_summary.json（T3）。
+
+    返回结构：{"ops_readiness_passed": bool|None, "stale": bool, "missing": bool, ...}
+    - missing=True 表示该文件不存在或不可解析（首次运行场景）。
+    - stale=True 表示文件存在但 generated_at 已超过容忍窗口。
+    """
+
+    if report_dir is None:
+        return {"missing": True}
+    path = Path(report_dir) / "self_acceptance_summary.json"
+    if not path.exists():
+        return {"missing": True}
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(payload, dict):
+            return {"missing": True, "parse_error": True}
+    except (json.JSONDecodeError, OSError):
+        return {"missing": True, "parse_error": True}
+
+    generated_at = str(payload.get("generated_at") or "")
+    stale = False
+    if generated_at:
+        try:
+            gen_dt = datetime.fromisoformat(generated_at)
+            stale = (datetime.now() - gen_dt).days > OPS_READINESS_STALE_DAYS
+        except ValueError:
+            stale = True
+    else:
+        stale = True
+
+    return {
+        "missing": False,
+        "stale": stale,
+        "ops_readiness_passed": bool(payload.get("ops_readiness_passed", False)),
+        "failed_item_names": list(payload.get("failed_item_names") or []),
+        "passed_items": int(payload.get("passed_items") or 0),
+        "total_items": int(payload.get("total_items") or 0),
+        "generated_at": generated_at,
+    }
+
+
 def _decision_with_context(
     rows: list[dict[str, object]],
     *,
     objective: str = "return_first",
     wf_status: str = "ok",
+    ops_readiness: dict[str, object] | None = None,
 ) -> str:
-    """在 Gate 结果基础上增加上下文判断。insufficient_data 时降级为 WARN 而非 FAIL。"""
+    """在 Gate 结果基础上增加上下文判断。
+
+    - insufficient_data / no_valid_windows 时降级为 WARN 而非 FAIL。
+    - T3：ops_readiness（self_acceptance 聚合）作为 hard requirement。
+        * ops_readiness_passed=False  → FAIL（绝不允许 pipeline PASS 与运营硬门槛 FAIL 并存）
+        * missing 或 stale            → 把 PASS 降级为 WARN（首次运行 / 报告过期）
+        * ops_readiness_passed=True   → 不改变原本由 Gate 指标决定的结果
+    """
 
     if wf_status == "insufficient_data":
         return "WARN"
@@ -886,8 +972,21 @@ def _decision_with_context(
             and pass_map.get("stress_worst_dd", False)
         )
         pass_count = sum(1 for r in rows if bool(r["pass"]))
-        return "PASS" if core_ok and pass_count >= 5 else "FAIL"
-    return "PASS" if all(bool(r["pass"]) for r in rows) else "FAIL"
+        base = "PASS" if core_ok and pass_count >= 5 else "FAIL"
+    else:
+        base = "PASS" if all(bool(r["pass"]) for r in rows) else "FAIL"
+
+    if ops_readiness is None:
+        return base
+
+    if ops_readiness.get("ops_readiness_passed") is False and not ops_readiness.get("missing", False):
+        # 运营硬门槛明确 FAIL：阻断 PASS。
+        return "FAIL"
+
+    if base == "PASS" and (ops_readiness.get("missing") or ops_readiness.get("stale")):
+        return "WARN"
+
+    return base
 
 
 def _failed_metric_names(rows: list[dict[str, object]]) -> list[str]:
@@ -1418,6 +1517,8 @@ def _run_eval_bundle(
         oos_window_count=oos_window_count,
         objective=args.objective,
     )
+    # T3：读取 self_acceptance 聚合后的 ops_readiness，把它作为 PASS 的 hard requirement。
+    ops_readiness = _load_ops_readiness(report_dir)
     return {
         "tag": tag,
         "best_params": evaluated_params,
@@ -1430,7 +1531,13 @@ def _run_eval_bundle(
         "stress_std_sharpe": stress_std_sharpe,
         "stress_worst_dd": stress_worst_dd,
         "gate": gate,
-        "decision": _decision_with_context(gate, objective=args.objective, wf_status=wf_status),
+        "ops_readiness": ops_readiness,
+        "decision": _decision_with_context(
+            gate,
+            objective=args.objective,
+            wf_status=wf_status,
+            ops_readiness=ops_readiness,
+        ),
         "max_weight_used": max_weight,
         "max_industry_weight_used": max_industry_weight,
         "top_n_used": top_n,
@@ -1479,14 +1586,27 @@ def main() -> None:
     eval_symbols_file = pipe_dir / "eval_universe.txt"
     eval_symbols_file.write_text("\n".join(eval_universe), encoding="utf-8")
     universe_meta_file = pipe_dir / "eval_universe_meta.json"
+    if args.symbols_file.strip():
+        universe_source = "symbols_file"
+    elif int(args.universe_lookback_months) <= 0:
+        universe_source = "dynamic_full_window_union"
+    else:
+        universe_source = "dynamic_recent_window"
     universe_meta_file.write_text(
         json.dumps(
             {
-                "source": "symbols_file" if args.symbols_file.strip() else "dynamic_recent_window",
+                "source": universe_source,
                 "window_start": universe_window_start,
                 "window_end": universe_window_end,
                 "lookback_months": int(args.universe_lookback_months),
                 "count": int(len(eval_universe)),
+                "survivor_bias_note": (
+                    "Monthly snapshots union over the entire [start, end] window. "
+                    "This mitigates the prior 'last 12 months drive the entire 2021+ backtest' bias, "
+                    "but still includes a survivor-bias residual: stocks that exited the market mid-window "
+                    "are present in earlier monthly snapshots but absent in later ones. "
+                    "True point-in-time selection requires a UniverseProvider that filters per rebalance day. (TODO)"
+                ),
             },
             ensure_ascii=False,
             indent=2,

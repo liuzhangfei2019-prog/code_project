@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import sys
 from datetime import date, datetime
@@ -102,6 +103,11 @@ def _parse_args() -> argparse.Namespace:
         "--trade-date",
         default="",
         help="指定交易日（YYYY-MM-DD）；默认从建议文件 asof 或当天日期推断",
+    )
+    parser.add_argument(
+        "--data-dir",
+        default="data/quant_mvp/tushare_daily",
+        help="本地日线 CSV 目录；用于回填'已持仓但不在建议池'的标的兜底价格",
     )
     return parser.parse_args()
 
@@ -201,6 +207,70 @@ def _load_market_snapshots(advice_path: Path) -> dict[str, MarketSnapshot]:
     return snapshots
 
 
+def _resolve_csv_last_close(symbol: str, data_dir: Path) -> float:
+    """从本地日线 CSV 读取标的最后一根收盘价。
+
+    用于 T5：当某标的"已持仓但不在新建议池"时，纸上交易卖单不能依赖 advice/watchlist
+    的快照（会拿到 0 价 → broker "无有效价格"拒单）。本函数提供一条独立兜底通道，
+    优先读取与回测/守护脚本相同的日线缓存（默认 data/quant_mvp/tushare_daily）。
+    """
+
+    if not symbol or not data_dir:
+        return 0.0
+    path = Path(data_dir) / f"{symbol}.csv"
+    if not path.exists():
+        return 0.0
+    last_close = 0.0
+    try:
+        with path.open("r", encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                try:
+                    val = float(row.get("close") or 0.0)
+                except (TypeError, ValueError):
+                    continue
+                if val > 0:
+                    last_close = val
+    except OSError:
+        return 0.0
+    return last_close
+
+
+def _augment_snapshots_for_held_positions(
+    snapshots: dict[str, MarketSnapshot],
+    held_symbols: list[str],
+    *,
+    prev_position_prices: dict[str, float] | None,
+    data_dir: Path | None,
+) -> tuple[dict[str, MarketSnapshot], list[str]]:
+    """T5：为"已持仓但不在新建议池"的标的回填兜底价格。
+
+    回填链：
+        1. 已有 advice/watchlist 快照 → 跳过。
+        2. 上次账户状态中保存的 position_prices（持仓价）→ 用作兜底。
+        3. 本地日线 CSV 的最后收盘价 → 用作兜底。
+        4. 全部失败 → 记入 unresolved，让 broker 走原拒单分支，但责任清晰。
+
+    返回 (合并后的快照, 仍未解析的标的列表)。
+    """
+
+    augmented = dict(snapshots)
+    unresolved: list[str] = []
+    if prev_position_prices is None:
+        prev_position_prices = {}
+    for symbol in held_symbols:
+        if symbol in augmented:
+            continue
+        price = float(prev_position_prices.get(symbol) or 0.0)
+        if price <= 0 and data_dir is not None:
+            price = _resolve_csv_last_close(symbol, data_dir)
+        if price > 0:
+            augmented[symbol] = MarketSnapshot(symbol=symbol, current_price=price)
+        else:
+            unresolved.append(symbol)
+    return augmented, unresolved
+
+
 def _load_account_state(state_path: Path) -> dict:
     """加载上一次的账户状态。"""
     return _load_json(state_path)
@@ -211,14 +281,26 @@ def _save_account_state(
     cash: float,
     positions: dict[str, int],
     trade_date: str,
+    position_prices: dict[str, float] | None = None,
 ) -> None:
-    """保存账户状态。"""
+    """保存账户状态。
+
+    T5：新增 position_prices 字段（symbol → 最近一次见到的成交/快照价格），
+    为下次运行的 SELL 路径提供独立于 advice/watchlist 的兜底价格来源。
+    旧字段保持兼容，未传 position_prices 时不会写出该键。
+    """
     state_path.parent.mkdir(parents=True, exist_ok=True)
-    state = {
+    state: dict[str, object] = {
         "cash": round(cash, 2),
         "positions": positions,
         "updated_at": trade_date,
     }
+    if position_prices:
+        state["position_prices"] = {
+            sym: round(float(price), 4)
+            for sym, price in position_prices.items()
+            if price and float(price) > 0
+        }
     state_path.write_text(
         json.dumps(state, ensure_ascii=False, indent=2),
         encoding="utf-8",
@@ -258,6 +340,16 @@ def main() -> None:
     prev_state = _load_account_state(state_path)
     initial_cash = prev_state.get("cash", args.initial_cash)
     prev_positions = prev_state.get("positions", {})
+    prev_position_prices_raw = prev_state.get("position_prices", {}) or {}
+    prev_position_prices: dict[str, float] = {}
+    if isinstance(prev_position_prices_raw, dict):
+        for sym, val in prev_position_prices_raw.items():
+            try:
+                px = float(val)
+            except (TypeError, ValueError):
+                continue
+            if px > 0:
+                prev_position_prices[str(sym)] = px
 
     broker_config = PaperBrokerConfig(
         initial_cash=initial_cash,
@@ -272,17 +364,53 @@ def main() -> None:
         broker._positions[symbol] = int(shares)
 
     # 3. 加载市场数据
-    market = _load_market_snapshots(advice_path)
+    advice_market = _load_market_snapshots(advice_path)
+    held_symbols = [s for s, qty in broker.get_positions().items() if int(qty) > 0]
+    market, unresolved_held = _augment_snapshots_for_held_positions(
+        advice_market,
+        held_symbols,
+        prev_position_prices=prev_position_prices,
+        data_dir=Path(args.data_dir) if args.data_dir else None,
+    )
     broker.update_market(list(market.values()))
-    print(f"市场快照: {len(market)} 只标的")
+    print(
+        f"市场快照: {len(market)} 只标的 "
+        f"(建议={len(advice_market)}, 持仓回填={len(market) - len(advice_market)}, "
+        f"未解析={len(unresolved_held)})"
+    )
+    if unresolved_held:
+        print(
+            "[WARN] 以下持仓无法在建议/上次持仓价/本地 CSV 中获取兜底价格，"
+            f"卖单可能被拒：{', '.join(unresolved_held)}"
+        )
 
     # 4. 加载目标持仓
     target = _load_target_holdings(advice_path, broker.portfolio_value())
     print(f"目标持仓: {len(target)} 只标的")
 
+    def _current_position_prices() -> dict[str, float]:
+        """收集当前持仓的最近一次可信价格，供下次运行的 SELL 兜底使用。"""
+
+        snapshot_prices: dict[str, float] = {}
+        for sym, qty in broker.get_positions().items():
+            if int(qty) <= 0:
+                continue
+            snap = market.get(sym)
+            if snap and snap.current_price > 0:
+                snapshot_prices[sym] = float(snap.current_price)
+            elif prev_position_prices.get(sym):
+                snapshot_prices[sym] = float(prev_position_prices[sym])
+        return snapshot_prices
+
     if account_risk_state.halted:
         print(f"[ACCOUNT HALT] 账户硬风控停机中: {account_risk_state.halt_reason}")
-        _save_account_state(state_path, broker.get_cash(), broker.get_positions(), trade_date.isoformat())
+        _save_account_state(
+            state_path,
+            broker.get_cash(),
+            broker.get_positions(),
+            trade_date.isoformat(),
+            position_prices=_current_position_prices(),
+        )
         save_account_risk_state(account_risk_state_path, account_risk_state, risk_cfg)
         print("完成")
         return
@@ -290,7 +418,13 @@ def main() -> None:
     if risk_state == "STOP":
         print("[STOP] 风控阻断，不执行新增委托")
         # 仅保存状态
-        _save_account_state(state_path, broker.get_cash(), broker.get_positions(), trade_date.isoformat())
+        _save_account_state(
+            state_path,
+            broker.get_cash(),
+            broker.get_positions(),
+            trade_date.isoformat(),
+            position_prices=_current_position_prices(),
+        )
         account_risk_state = evaluate_account_risk(
             cfg=risk_cfg,
             state=account_risk_state,
@@ -346,8 +480,14 @@ def main() -> None:
         md_path = report_dir / "reconciliation_latest.md"
         md_path.write_text(md, encoding="utf-8")
 
-    # 8. 保存账户状态
-    _save_account_state(state_path, broker.get_cash(), broker.get_positions(), trade_date.isoformat())
+    # 8. 保存账户状态（含 position_prices 兜底缓存）
+    _save_account_state(
+        state_path,
+        broker.get_cash(),
+        broker.get_positions(),
+        trade_date.isoformat(),
+        position_prices=_current_position_prices(),
+    )
     account_risk_state = evaluate_account_risk(
         cfg=risk_cfg,
         state=account_risk_state,

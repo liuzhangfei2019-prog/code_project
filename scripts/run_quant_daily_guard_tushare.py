@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import math
 import os
 import statistics
@@ -27,7 +28,7 @@ if str(ROOT) not in sys.path:
 from quant_mvp.archive import save_formatted_run
 from quant_mvp.backtest import run_backtest
 from quant_mvp.config import BacktestConfig
-from quant_mvp.data import load_daily_bars
+from quant_mvp.data import filter_bars_by_date, load_daily_bars
 from quant_mvp.models import Bar
 from quant_mvp.factor_analysis import analyze_all_factors
 from quant_mvp.interpretation import explain_backtest
@@ -39,6 +40,7 @@ from quant_mvp.runtime_monitor import (
     run_runtime_verification,
     save_runtime_verification,
 )
+from quant_mvp.settings import Settings
 from quant_mvp.suitability import PROFILE_TEMPLATES, check_suitability, classify_risk_level
 from quant_mvp.signal_cache import SignalCacheManager
 from quant_mvp.tushare_data import (
@@ -49,6 +51,14 @@ from quant_mvp.tushare_data import (
     select_universe_symbols_dynamic,
 )
 
+logger = logging.getLogger(__name__)
+
+
+def _configure_logging() -> None:
+    level_name = os.environ.get("QUANT_LOG_LEVEL", "INFO").upper()
+    level = getattr(logging, level_name, logging.INFO)
+    logging.basicConfig(level=level, format="%(levelname)s %(name)s: %(message)s")
+
 
 def _refresh_copilot_report(trigger: str) -> None:
     script = ROOT / "scripts" / "run_copilot_analysis.sh"
@@ -57,7 +67,7 @@ def _refresh_copilot_report(trigger: str) -> None:
     try:
         subprocess.run(["bash", str(script), "--trigger", trigger], check=True, cwd=ROOT)
     except Exception as exc:
-        print(f"[WARN] copilot_analysis refresh failed ({trigger}): {exc}")
+        logger.warning("copilot_analysis refresh failed (%s): %s", trigger, exc)
 
 
 def _clip_bars_to_end(
@@ -76,33 +86,37 @@ def _clip_bars_to_end(
 
 
 def _parse_args() -> argparse.Namespace:
+    settings = Settings.from_env()
+    defaults = settings.to_argparse_defaults()
     parser = argparse.ArgumentParser(description="参数冻结 + 风险开关 + 每日评估")
     parser.add_argument("--token", default="")
     parser.add_argument("--start", default="2023-01-01")
     parser.add_argument("--end", default=date.today().isoformat())
-    parser.add_argument("--data-dir", default="data/quant_mvp/tushare_daily")
-    parser.add_argument("--price-adjustment", default="qfq", choices=["qfq", "hfq", "none"])
-    parser.add_argument("--report-dir", default="reports/quant_mvp")
+    parser.add_argument("--data-dir", default=defaults["data_dir"])
+    parser.add_argument("--price-adjustment", default=defaults["price_adjustment"], choices=["qfq", "hfq", "none"])
+    parser.add_argument("--report-dir", default=defaults["report_dir"])
 
     parser.add_argument("--params-file", default="reports/quant_mvp/auto_tune_best_params_latest.json")
     parser.add_argument("--freeze-file", default="reports/quant_mvp/param_freeze_state.json")
     parser.add_argument("--freeze-days", type=int, default=30)
     parser.add_argument("--force-refresh-freeze", action="store_true", help="忽略冻结期，立即更新冻结参数")
 
-    parser.add_argument("--universe-size", type=int, default=70)
-    parser.add_argument("--dynamic-max-symbols", type=int, default=110)
-    parser.add_argument("--min-list-days", type=int, default=360)
-    parser.add_argument("--min-price", type=float, default=4.5)
-    parser.add_argument("--min-amount", type=float, default=130000.0)
-    parser.add_argument("--min-turnover", type=float, default=0.9)
+    parser.add_argument("--universe-size", type=int, default=defaults["universe_size"])
+    parser.add_argument("--dynamic-max-symbols", type=int, default=defaults["dynamic_max_symbols"])
+    parser.add_argument("--min-list-days", type=int, default=defaults["min_list_days"])
+    parser.add_argument("--min-price", type=float, default=defaults["min_price"])
+    parser.add_argument("--min-amount", type=float, default=defaults["min_amount"])
+    parser.add_argument("--min-turnover", type=float, default=defaults["min_turnover"])
     parser.add_argument("--benchmark", default="399300.SZ")
 
-    parser.add_argument("--risk-window-days", type=int, default=20)
-    parser.add_argument("--risk-medium-window-days", type=int, default=60)
-    parser.add_argument("--warn-sharpe", type=float, default=0.20)
-    parser.add_argument("--stop-sharpe", type=float, default=0.00)
-    parser.add_argument("--warn-drawdown", type=float, default=-0.10)
-    parser.add_argument("--stop-drawdown", type=float, default=-0.15)
+    parser.add_argument("--risk-window-days", type=int, default=defaults["risk_window_days"])
+    parser.add_argument("--risk-medium-window-days", type=int, default=defaults["risk_medium_window_days"])
+    parser.add_argument("--guard-history-days", type=int, default=420, help="daily guard 回测滚动窗口天数")
+    parser.add_argument("--full-history", action="store_true", help="禁用滚动窗口，按 --start 到 --end 全历史回测")
+    parser.add_argument("--warn-sharpe", type=float, default=defaults["warn_sharpe"])
+    parser.add_argument("--stop-sharpe", type=float, default=defaults["stop_sharpe"])
+    parser.add_argument("--warn-drawdown", type=float, default=defaults["warn_drawdown"])
+    parser.add_argument("--stop-drawdown", type=float, default=defaults["stop_drawdown"])
 
     parser.add_argument("--skip-existing", action="store_true")
     parser.add_argument("--symbols-file", default="", help="股票代码文件路径（每行一个 ts_code）")
@@ -150,6 +164,27 @@ def _window_drawdown(equity_curve: list[float], window_days: int) -> float:
     return worst
 
 
+def _resolve_guard_backtest_start(
+    *,
+    requested_start: str,
+    requested_end: str,
+    lookback_days: int,
+    risk_window_days: int,
+    risk_medium_window_days: int,
+    guard_history_days: int,
+) -> str:
+    """将 daily guard 回测限制到近期滚动窗口，避免每日重跑多年全历史。"""
+
+    start_dt = date.fromisoformat(requested_start)
+    end_dt = date.fromisoformat(requested_end)
+    if end_dt <= start_dt:
+        return requested_start
+    warmup_days = max(lookback_days, risk_window_days, risk_medium_window_days) + 20
+    window_days = max(int(guard_history_days), warmup_days)
+    window_start = end_dt - timedelta(days=window_days)
+    return max(start_dt, window_start).isoformat()
+
+
 def _risk_state(
     *,
     recent_sharpe: float,
@@ -159,8 +194,20 @@ def _risk_state(
     warn_drawdown: float,
     stop_drawdown: float,
     medium_sharpe: float | None = None,
+    runtime_status: str | None = None,
+    factor_health: str | None = None,
+    position_underutilized: bool | None = None,
 ) -> str:
-    """根据阈值输出风险状态。"""
+    """根据阈值与运行期监控输出风险状态。
+
+    新增三档运行期降档输入（T4：runtime warning 接入风险状态机）：
+
+    - runtime_status：runtime_verification overall_status，'degraded' / 'error' 强制 WARN。
+    - factor_health：因子整体健康度，'degraded' / 'all_invalid' 强制 WARN。
+    - position_underutilized：仓位利用率严重偏低（如运行期监控判定 True）时强制 WARN。
+
+    任一通道触发 WARN，避免出现 "运行期 warning + daily guard NORMAL + 目标仓位 80%" 的语义冲突。
+    """
 
     if medium_sharpe is None:
         medium_sharpe = recent_sharpe
@@ -175,7 +222,51 @@ def _risk_state(
         return "WARN"
     if recent_sharpe <= warn_sharpe and medium_sharpe <= warn_sharpe:
         return "WARN"
+
+    # 运行期监控降档通道：任一通道异常即降至 WARN，禁止与 NORMAL/80% 仓位同时成立。
+    if isinstance(runtime_status, str) and runtime_status.lower() in {"degraded", "error", "fail"}:
+        return "WARN"
+    if isinstance(factor_health, str) and factor_health.lower() in {"degraded", "all_invalid"}:
+        return "WARN"
+    if position_underutilized is True:
+        return "WARN"
+
     return "NORMAL"
+
+
+def _extract_runtime_signals(runtime_check: object | None) -> dict[str, object]:
+    """从 runtime_verification 结果里提取风险状态机所需的降档信号。
+
+    `runtime_check` 是 quant_mvp.runtime_monitor.run_runtime_verification 返回的对象，
+    或者是直接读 runtime_verification_latest.json 得到的 dict。这里做归一化。
+    """
+
+    if runtime_check is None:
+        return {}
+    if isinstance(runtime_check, dict):
+        payload = runtime_check
+    else:
+        # 尝试属性访问，兼容 dataclass。
+        payload = {
+            "overall_status": getattr(runtime_check, "overall_status", None),
+            "factor_health": getattr(runtime_check, "factor_health", None),
+            "position_utilization": getattr(runtime_check, "position_utilization", None),
+        }
+
+    overall_status = str(payload.get("overall_status") or "").lower() or None
+    factor_health = str(payload.get("factor_health") or "").lower() or None
+    util = payload.get("position_utilization")
+    is_underutilized: bool | None = None
+    if isinstance(util, dict):
+        is_underutilized = bool(util.get("is_underutilized", False))
+    elif util is not None:
+        is_underutilized = bool(getattr(util, "is_underutilized", False))
+
+    return {
+        "runtime_status": overall_status,
+        "factor_health": factor_health,
+        "position_underutilized": is_underutilized,
+    }
 
 
 def _recommendation_level(risk_state: str, annual_return: float, sharpe: float) -> str:
@@ -385,6 +476,7 @@ def _build_config_from_params(params: dict[str, object]) -> BacktestConfig:
 
 
 def main() -> None:
+    _configure_logging()
     args = _parse_args()
     token = args.token.strip() or get_tushare_token_from_env()
     if not token:
@@ -398,6 +490,18 @@ def main() -> None:
         force_refresh=args.force_refresh_freeze,
     )
     cfg = _build_config_from_params(effective_params)
+    guard_start = (
+        args.start
+        if args.full_history
+        else _resolve_guard_backtest_start(
+            requested_start=args.start,
+            requested_end=args.end,
+            lookback_days=cfg.lookback_days,
+            risk_window_days=args.risk_window_days,
+            risk_medium_window_days=args.risk_medium_window_days,
+            guard_history_days=args.guard_history_days,
+        )
+    )
 
     if args.symbols_file.strip():
         text = Path(args.symbols_file.strip()).read_text(encoding="utf-8")
@@ -425,16 +529,20 @@ def main() -> None:
     fetch_tushare_daily_to_csv(
         token=token,
         symbols=symbols,
-        start_date=args.start,
+        start_date=guard_start,
         end_date=args.end,
         data_dir=args.data_dir,
-        skip_existing=args.skip_existing,
+        skip_existing=True if not args.full_history else args.skip_existing,
         price_adjustment=args.price_adjustment,
         retries=args.download_retries,
         retry_sleep_seconds=args.retry_sleep,
     )
     bars_by_symbol = load_daily_bars(args.data_dir)
-    bars_by_symbol = _clip_bars_to_end(bars_by_symbol, args.end)
+    bars_by_symbol = filter_bars_by_date(
+        _clip_bars_to_end(bars_by_symbol, args.end),
+        start_date=guard_start,
+        end_date=args.end,
+    )
     bars_by_symbol = {k: v for k, v in bars_by_symbol.items() if k in set(symbols)}
     if not bars_by_symbol:
         raise ValueError("no bars loaded for selected symbols")
@@ -450,7 +558,7 @@ def main() -> None:
         lambda: fetch_benchmark_industry_weights(
             token=token,
             index_code=args.benchmark,
-            snapshot_date=args.start,
+            snapshot_date=guard_start,
         ),
         retries=args.download_retries,
         sleep_seconds=args.retry_sleep,
@@ -474,9 +582,10 @@ def main() -> None:
         ic_records = build_ic_tracking_record(factor_analyses)
         append_ic_tracking_history(ic_records, report_dir_path / "ic_tracking_history.csv")
     except Exception as exc:
-        print(f"[WARN] IC/IR 追踪失败: {exc}")
+        logger.warning("IC/IR 追踪失败: %s", exc)
         factor_analyses = []
 
+    runtime_check = None
     try:
         runtime_check = run_runtime_verification(
             equity_curve=result.equity_curve,
@@ -492,10 +601,19 @@ def main() -> None:
         )
         save_runtime_verification(runtime_check, report_dir_path)
         for alert in runtime_check.alerts:
-            print(f"  {alert}")
-        print(f"Runtime Status  : {runtime_check.overall_status}")
+            logger.warning("Runtime Alert    : %s", alert)
+        logger.info("Runtime Status  : %s", runtime_check.overall_status)
     except Exception as exc:
-        print(f"[WARN] 运行期验证失败: {exc}")
+        logger.warning("运行期验证失败: %s", exc)
+
+    runtime_signals = _extract_runtime_signals(runtime_check)
+    if runtime_signals:
+        logger.info(
+            "Runtime Signals : status=%s, factor_health=%s, position_underutilized=%s",
+            runtime_signals.get("runtime_status"),
+            runtime_signals.get("factor_health"),
+            runtime_signals.get("position_underutilized"),
+        )
 
     recent_sharpe = _annualized_sharpe_from_equity(result.equity_curve, args.risk_window_days)
     medium_sharpe = _annualized_sharpe_from_equity(result.equity_curve, args.risk_medium_window_days)
@@ -508,6 +626,9 @@ def main() -> None:
         stop_sharpe=args.stop_sharpe,
         warn_drawdown=args.warn_drawdown,
         stop_drawdown=args.stop_drawdown,
+        runtime_status=runtime_signals.get("runtime_status"),
+        factor_health=runtime_signals.get("factor_health"),
+        position_underutilized=runtime_signals.get("position_underutilized"),
     )
     level = _recommendation_level(state, rep.annual_return, rep.sharpe)
     execution_plan = _build_execution_plan(
@@ -520,18 +641,30 @@ def main() -> None:
         recent_drawdown=recent_dd,
     )
 
+    runtime_note_parts: list[str] = []
+    if runtime_signals.get("runtime_status") in {"degraded", "error", "fail"}:
+        runtime_note_parts.append(f"runtime={runtime_signals.get('runtime_status')}")
+    if runtime_signals.get("factor_health") in {"degraded", "all_invalid"}:
+        runtime_note_parts.append(f"factor_health={runtime_signals.get('factor_health')}")
+    if runtime_signals.get("position_underutilized") is True:
+        runtime_note_parts.append("position_underutilized=true")
+
     daily_note = [
         f"风险状态：{state}（短窗夏普 {recent_sharpe:.2f}，中窗夏普 {medium_sharpe:.2f}，近期回撤 {recent_dd:.2%}）。",
         f"建议等级：{level}。",
         f"参数冻结到：{freeze_state['freeze_until']}。",
     ]
+    if runtime_note_parts:
+        daily_note.append("运行期监控降档信号：" + "，".join(runtime_note_parts) + "。")
 
     archive_paths = save_formatted_run(
         report_dir=Path(args.report_dir),
         run_prefix="daily_guard",
         title="A股量化每日守护报告",
         summary={
-            "period_start": args.start,
+            "requested_start": args.start,
+            "period_start": guard_start,
+            "backtest_window_start": guard_start,
             "period_end": args.end,
             "symbols_count": len(symbols),
             "annual_return": rep.annual_return,
@@ -542,6 +675,7 @@ def main() -> None:
             "recent_drawdown": recent_dd,
             "risk_state": state,
             "recommendation": level,
+            "runtime_signals": runtime_signals,
         },
         interpretation=interpretation + daily_note,
         details={
@@ -583,20 +717,21 @@ def main() -> None:
     latest_plan_json.write_text(plan_json.read_text(encoding="utf-8"), encoding="utf-8")
     latest_plan_md.write_text(plan_md.read_text(encoding="utf-8"), encoding="utf-8")
 
-    print("=== Daily Guard ===")
-    print(f"Risk State      : {state}")
-    print(f"Recommendation  : {level}")
-    print(f"Freeze Until    : {freeze_state['freeze_until']}")
-    print(f"Annual Return   : {rep.annual_return:.2%}")
-    print(f"Max Drawdown    : {rep.max_drawdown:.2%}")
-    print(f"Sharpe          : {rep.sharpe:.2f}")
-    print(f"Recent Sharpe   : {recent_sharpe:.2f}")
-    print(f"Medium Sharpe   : {medium_sharpe:.2f}")
-    print(f"Recent Drawdown : {recent_dd:.2%}")
-    print(f"Archive MD      : {archive_paths['md']}")
-    print(f"Archive JSON    : {archive_paths['json']}")
-    print(f"Plan MD         : {plan_md}")
-    print(f"Plan JSON       : {plan_json}")
+    logger.info("=== Daily Guard ===")
+    logger.info("Risk State      : %s", state)
+    logger.info("Recommendation  : %s", level)
+    logger.info("Freeze Until    : %s", freeze_state["freeze_until"])
+    logger.info("Annual Return   : %.2f%%", rep.annual_return * 100)
+    logger.info("Max Drawdown    : %.2f%%", rep.max_drawdown * 100)
+    logger.info("Sharpe          : %.2f", rep.sharpe)
+    logger.info("Recent Sharpe   : %.2f", recent_sharpe)
+    logger.info("Medium Sharpe   : %.2f", medium_sharpe)
+    logger.info("Recent Drawdown : %.2f%%", recent_dd * 100)
+    logger.info("Backtest Window : %s -> %s", guard_start, args.end)
+    logger.info("Archive MD      : %s", archive_paths["md"])
+    logger.info("Archive JSON    : %s", archive_paths["json"])
+    logger.info("Plan MD         : %s", plan_md)
+    logger.info("Plan JSON       : %s", plan_json)
     _refresh_copilot_report("daily_guard")
 
     # ── 审计日志 ────────────────────────────────────────────────────────
@@ -613,9 +748,9 @@ def main() -> None:
             action_summary=f"sharpe={rep.sharpe:.2f}, dd={rep.max_drawdown:.2%}, state={state}",
         )
         append_audit_log(audit_entry, report_dir_path)
-        print(f"Audit Entry     : {audit_entry.entry_id}")
+        logger.info("Audit Entry     : %s", audit_entry.entry_id)
     except Exception as exc:
-        print(f"[WARN] 审计日志写入失败: {exc}")
+        logger.warning("审计日志写入失败: %s", exc)
 
     # ── 建议输出分层 ────────────────────────────────────────────────────
     try:
@@ -651,18 +786,18 @@ def main() -> None:
         )
         guard_payload["suitability"] = suit_result.to_dict()
         if not suit_result.is_suitable:
-            print(f"Suitability     : NOT suitable - {'; '.join(suit_result.warnings)}")
+            logger.info("Suitability     : NOT suitable - %s", "; ".join(suit_result.warnings))
         else:
-            print(f"Suitability     : suitable (risk_level={suit_result.risk_level})")
+            logger.info("Suitability     : suitable (risk_level=%s)", suit_result.risk_level)
         save_layered_reports(
             guard_payload,
             report_dir_path,
             risk_level=risk_level,
             prefix="daily_guard",
         )
-        print(f"Output Layer    : internal + external (risk_level={risk_level})")
+        logger.info("Output Layer    : internal + external (risk_level=%s)", risk_level)
     except Exception as exc:
-        print(f"[WARN] 输出分层失败: {exc}")
+        logger.warning("输出分层失败: %s", exc)
 
 
 if __name__ == "__main__":

@@ -53,6 +53,25 @@ def _fmt(status: bool) -> str:
     return "已完成" if status else "待办"
 
 
+def _gate_rows_passed(gate: object) -> tuple[bool, list[str]]:
+    """判断有效评估的 gate 行是否全部通过，避免被顶层 pipeline decision 反向污染。"""
+
+    if not isinstance(gate, list) or not gate:
+        return False, ["missing_gate"]
+    failed: list[str] = []
+    valid_rows = 0
+    for row in gate:
+        if not isinstance(row, dict):
+            continue
+        metric = str(row.get("metric") or "unknown_metric")
+        valid_rows += 1
+        if not bool(row.get("pass")):
+            failed.append(metric)
+    if valid_rows == 0:
+        return False, ["missing_gate"]
+    return not failed, failed
+
+
 def _resolve_effective_eval(pipeline: dict[str, object]) -> tuple[dict[str, object], str]:
     final_tag = str(pipeline.get("final_eval_tag", "") or "").strip()
     eval_candidates: list[tuple[str, dict[str, object]]] = []
@@ -80,6 +99,28 @@ def _resolve_effective_eval(pipeline: dict[str, object]) -> tuple[dict[str, obje
     if eval_candidates:
         return eval_candidates[0][1], eval_candidates[0][0]
     return {}, "missing"
+
+
+def build_ops_readiness_summary(items: list["CheckItem"]) -> dict[str, object]:
+    """聚合 18 项验收为 pipeline gate 可消费的 ops_readiness 结构。
+
+    T3：当前 self_acceptance 的 18 项里既包含运行期硬要求（如"运行期监控需达到可交易等级"
+    "实盘前连续模拟盘验收 20~60 交易日"等），又包含工程稳定性项。pipeline 的 PASS gate
+    只看回测指标，无法感知这层"运营就绪"信号，导致 pipeline decision=PASS 与 self_acceptance
+    某项 FAIL 同时成立。这里把"任一非已完成项 → ops_readiness_passed=False"作为最严格的
+    硬门槛输出，让 pipeline _decision_with_context 把它当 hard requirement。
+    """
+
+    failed_names: list[str] = []
+    for item in items:
+        if str(item.status).strip() != "已完成":
+            failed_names.append(item.name)
+    return {
+        "ops_readiness_passed": not failed_names,
+        "total_items": len(items),
+        "passed_items": len(items) - len(failed_names),
+        "failed_item_names": failed_names,
+    }
 
 
 def _parse_pytest_log(path: Path) -> tuple[bool, str]:
@@ -119,6 +160,7 @@ def main() -> None:
     gate_by_metric = {
         str(x.get("metric")): x for x in gate if isinstance(x, dict) and x.get("metric") is not None
     }
+    core_gate_passed, core_gate_failed = _gate_rows_passed(gate)
 
     oos_window = int(float(gate_by_metric.get("oos_window_count", {}).get("value", 0) or 0))
     decision = str(pipeline.get("decision", "UNKNOWN"))
@@ -163,8 +205,11 @@ def main() -> None:
         ),
         CheckItem(
             name="核心门控指标整体通过（收益、回撤、夏普、压力）",
-            status=_fmt(decision == "PASS"),
-            evidence=f"pipeline decision={decision}",
+            status=_fmt(core_gate_passed),
+            evidence=(
+                f"gate_passed={core_gate_passed}, failed_gate={core_gate_failed}, "
+                f"pipeline decision={decision}"
+            ),
         ),
         CheckItem(
             name="日常风控状态可驱动交易开关（NORMAL/WARN/STOP）",
@@ -273,12 +318,29 @@ def main() -> None:
     out_hist_json = report_dir / f"self_acceptance_check_{ts}.json"
     out_hist_md = report_dir / f"self_acceptance_check_{ts}.md"
 
+    summary = build_ops_readiness_summary(items)
+
     payload = {
         "generated_at": datetime.now().isoformat(timespec="seconds"),
         "items": [asdict(item) for item in items],
+        "summary": summary,
     }
     out_json.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     out_hist_json.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    # T3：让 pipeline 可以低成本读到聚合后的"运营就绪"硬门槛信号。
+    summary_path = report_dir / "self_acceptance_summary.json"
+    summary_path.write_text(
+        json.dumps(
+            {
+                "generated_at": datetime.now().isoformat(timespec="seconds"),
+                **summary,
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
 
     lines = ["# 自用直投验收清单（自动复核）", ""]
     for idx, item in enumerate(items, start=1):
@@ -286,11 +348,25 @@ def main() -> None:
         lines.append(f"状态：{item.status}")
         lines.append(f"证据：{item.evidence}")
         lines.append("")
+    lines.extend(
+        [
+            "## 运营就绪汇总（供 pipeline gate 消费）",
+            f"- ops_readiness_passed: {summary['ops_readiness_passed']}",
+            f"- total_items: {summary['total_items']}",
+            f"- passed_items: {summary['passed_items']}",
+            f"- failed_items: {len(summary['failed_item_names'])}",
+        ]
+    )
+    if summary["failed_item_names"]:
+        lines.append("- 未通过项：")
+        for name in summary["failed_item_names"]:
+            lines.append(f"  - {name}")
     out_md.write_text("\n".join(lines), encoding="utf-8")
     out_hist_md.write_text("\n".join(lines), encoding="utf-8")
 
     print(out_json)
     print(out_md)
+    print(summary_path)
 
 
 if __name__ == "__main__":

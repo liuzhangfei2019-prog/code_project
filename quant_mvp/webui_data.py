@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import csv
 import json
+import logging
 import os
 from datetime import datetime
-from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
@@ -16,36 +16,71 @@ from . import sqlite_store
 
 
 DISPLAY_TZ = ZoneInfo("Asia/Shanghai")
+logger = logging.getLogger(__name__)
 
 
-@dataclass(slots=True)
-class HistoryEntry:
-    """Single history record displayed in the UI."""
-
-    category: str
-    path: str
-    name: str
-    modified_at: float
-    size_bytes: int
+# T7：默认对 SQLite 异常做"JSON 回退 + 日志告警"，便于灰度迁移；
+# 当设置环境变量 STATE_STORE_STRICT=1 时，所有 SQLite 异常直接抛出，
+# 强制运维定位问题，避免"看似正常但状态分散"。
+_STRICT_FLAG_ENV = "STATE_STORE_STRICT"
 
 
-@dataclass(slots=True)
-class TaskEntry:
-    """Web UI 后台任务记录。"""
+def _state_store_strict() -> bool:
+    """读取环境变量决定 SQLite 错误是否抛出。"""
 
-    task_id: str
-    title: str
-    category: str
-    status: str
-    created_at: str
-    updated_at: str
-    path: str
-    log_path: str
-    returncode: int | None
-    runner_pid: int | None
-    command_pid: int | None
-    started_at: str
-    finished_at: str
+    value = os.environ.get(_STRICT_FLAG_ENV, "").strip().lower()
+    return value in {"1", "true", "yes", "on"}
+
+
+def _handle_state_store_error(operation: str, exc: BaseException) -> None:
+    """统一处理 SQLite 异常：STRICT 模式抛出，否则记录告警继续走 JSON 兜底。
+
+    取代了之前散布在 webui_data.py 里的 9 处 `except Exception: pass`，
+    既保留灰度兼容，又让"静默状态分歧"变成可观测的告警。
+    """
+
+    if _state_store_strict():
+        raise RuntimeError(
+            f"state store strict mode: {operation} failed: {exc!r}"
+        ) from exc
+    logger.warning("state store fallback (%s): %s", operation, exc)
+
+
+def verify_state_store_schema(path: str | Path) -> dict[str, Any]:
+    """T7: 启动时调用，对状态库做 schema 自检（不会自动补表）。
+
+    跟 `state_connection` 不同，这里**不**调用 `ensure_schema`，否则缺表会被
+    悄悄重建，掩盖问题。函数直接打开 DB → verify_schema → 关闭。
+    STRICT 模式下若缺表则抛错；普通模式下记录 warning 并返回结果。
+    """
+
+    db_path = sqlite_store.resolve_db_path(path)
+    if not db_path.exists():
+        # 首次运行：DB 尚未创建，不算异常，由首次写入路径自动建表。
+        return {"ok": True, "missing": [], "tables": [], "fresh": True}
+    try:
+        conn = sqlite_store.connect(db_path)
+        try:
+            result = sqlite_store.verify_schema(conn)
+        finally:
+            conn.close()
+    except Exception as exc:  # noqa: BLE001
+        _handle_state_store_error("verify_state_store_schema", exc)
+        return {"ok": False, "missing": [], "tables": [], "error": repr(exc)}
+
+    if not result["ok"]:
+        msg = (
+            f"state store schema missing tables: {result['missing']}; "
+            f"present={result['tables']}"
+        )
+        if _state_store_strict():
+            raise RuntimeError(msg)
+        logger.warning(msg)
+    return result
+
+
+# T8：DTO 已迁移到 quant_mvp.webui.dto，本模块通过 re-export 保持旧的 import 路径可用。
+from .webui import HistoryEntry, TaskEntry
 
 
 COMPARE_METRIC_CANDIDATES = [
@@ -128,8 +163,8 @@ def load_positions(path: str | Path) -> dict[str, Any]:
             rows = sqlite_store.load_positions(conn)
         if rows is not None:
             return {"positions": rows}
-    except Exception:
-        pass
+    except Exception as exc:
+        _handle_state_store_error("load_positions", exc)
 
     payload = load_json_safe(file_path)
     positions = payload.get("positions", [])
@@ -138,8 +173,8 @@ def load_positions(path: str | Path) -> dict[str, Any]:
         try:
             with sqlite_store.state_connection(file_path) as conn:
                 sqlite_store.save_positions(conn, normalized, source="legacy_json_import")
-        except Exception:
-            pass
+        except Exception as exc:
+            _handle_state_store_error("import_legacy_positions", exc)
     return {"positions": normalized}
 
 
@@ -163,8 +198,8 @@ def load_signal_overrides(path: str | Path) -> list[dict[str, Any]]:
             rows = sqlite_store.load_signal_overrides(conn)
         if rows:
             return rows
-    except Exception:
-        pass
+    except Exception as exc:
+        _handle_state_store_error("load_signal_overrides", exc)
 
     payload = load_json_safe(file_path)
     rows = payload.get("overrides", [])
@@ -175,8 +210,8 @@ def load_signal_overrides(path: str | Path) -> list[dict[str, Any]]:
         try:
             with sqlite_store.state_connection(file_path) as conn:
                 sqlite_store.save_signal_overrides(conn, normalized)
-        except Exception:
-            pass
+        except Exception as exc:
+            _handle_state_store_error("import_legacy_signal_overrides", exc)
     return normalized
 
 
@@ -200,8 +235,8 @@ def load_trade_records(path: str | Path) -> list[dict[str, Any]]:
             rows = sqlite_store.load_trade_records(conn)
         if rows:
             return rows
-    except Exception:
-        pass
+    except Exception as exc:
+        _handle_state_store_error("load_trade_records", exc)
 
     payload = load_json_safe(file_path)
     rows = payload.get("records", [])
@@ -212,8 +247,8 @@ def load_trade_records(path: str | Path) -> list[dict[str, Any]]:
         try:
             with sqlite_store.state_connection(file_path) as conn:
                 sqlite_store.save_trade_records(conn, normalized)
-        except Exception:
-            pass
+        except Exception as exc:
+            _handle_state_store_error("import_legacy_trade_records", exc)
     return normalized
 
 
@@ -236,8 +271,8 @@ def load_run_registry(report_dir: str | Path) -> list[dict[str, str]]:
             rows = sqlite_store.load_run_registry(conn)
             if rows or sqlite_store.has_state(conn, sqlite_store.RUN_REGISTRY_STATE_KEY):
                 return rows
-    except Exception:
-        pass
+    except Exception as exc:
+        _handle_state_store_error("load_run_registry", exc)
 
     if registry_path.exists():
         with registry_path.open("r", encoding="utf-8", newline="") as fh:
@@ -245,8 +280,8 @@ def load_run_registry(report_dir: str | Path) -> list[dict[str, str]]:
         try:
             with sqlite_store.state_connection(base) as conn:
                 sqlite_store.import_run_registry(conn, rows)
-        except Exception:
-            pass
+        except Exception as exc:
+            _handle_state_store_error("import_legacy_run_registry", exc)
         return rows
     return []
 
@@ -731,8 +766,8 @@ def list_task_records(tasks_dir: str | Path, limit: int = 100) -> list[TaskEntry
             ]
             rows.sort(key=lambda row: (row.created_at, row.task_id), reverse=True)
             return rows[:limit]
-    except Exception:
-        pass
+    except Exception as exc:
+        _handle_state_store_error("list_task_records", exc)
 
     rows: list[TaskEntry] = []
     if base.exists():

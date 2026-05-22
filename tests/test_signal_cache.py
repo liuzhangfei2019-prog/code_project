@@ -17,7 +17,7 @@ def _make_bar(dt: date, close: float, **kwargs: object) -> Bar:
         high=close,
         low=close,
         close=close,
-        volume=1_000_000.0,
+        volume_shares=1_000_000.0,
         is_st=False,
         suspended=False,
         limit_up=False,

@@ -2,6 +2,7 @@
 
 from argparse import Namespace
 import json
+import subprocess
 import time
 from pathlib import Path
 
@@ -18,9 +19,12 @@ from scripts.run_quant_daily_pipeline_tushare import (
     _decision_with_context,
     _gate_thresholds,
     _gate_rows,
+    _load_ops_readiness,
     _load_walkforward_metrics,
+    _parse_args,
     _pick_newer_file,
     _resolve_latest_auto_tune_run,
+    _resolve_universe_window,
     _should_run_drawdown_correction,
 )
 
@@ -115,6 +119,29 @@ def test_today_trade_brief_recomputes_effective_action_from_latest_intraday(tmp_
     assert rows["000001.SZ"]["effective_action"] == "normal_execute"
     assert rows["000002.SZ"]["effective_action"] == "wait_for_better_entry"
     assert rows["000003.SZ"]["effective_action"] == "avoid_chasing"
+
+
+def test_run_cmd_redacts_token_in_logs_and_errors(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    def fake_run(*args, **kwargs):
+        return subprocess.CompletedProcess(args=args[0], returncode=1, stdout="", stderr="failed")
+
+    monkeypatch.setattr(daily_pipeline.subprocess, "run", fake_run)
+    log_path = tmp_path / "cmd.log"
+    secret = "secret-token-value"
+
+    with pytest.raises(RuntimeError) as exc:
+        daily_pipeline._run_cmd(
+            ["/usr/bin/python3", "script.py", "--token", secret, "--end", "2026-05-19"],
+            retries=1,
+            retry_sleep=0.0,
+            log_path=log_path,
+            timeout_seconds=1,
+        )
+
+    text = log_path.read_text(encoding="utf-8")
+    assert secret not in text
+    assert secret not in str(exc.value)
+    assert "--token <redacted>" in text
 
 
 def test_drawdown_correction_trigger_only_single_dd_fail() -> None:
@@ -375,6 +402,152 @@ def test_resolve_latest_auto_tune_run_returns_most_recent(tmp_path: Path) -> Non
     time.sleep(0.02)
     newer.write_text("{}", encoding="utf-8")
     assert _resolve_latest_auto_tune_run(tmp_path) == newer
+
+
+def test_universe_lookback_months_default_is_zero(monkeypatch: pytest.MonkeyPatch) -> None:
+    """T1: 默认动态股票池应用 start..end 整段历史而非最近 12 个月，避免幸存者偏差。"""
+
+    monkeypatch.setattr("sys.argv", ["run_quant_daily_pipeline_tushare.py", "--token", "dummy"])
+    args = _parse_args()
+    assert args.universe_lookback_months == 0
+
+
+def test_resolve_universe_window_lookback_zero_uses_full_window() -> None:
+    """T1: lookback_months <= 0 时返回 start..end 整段窗口。"""
+
+    start_iso, end_iso = _resolve_universe_window(
+        start="2021-01-01",
+        end="2026-05-19",
+        lookback_months=0,
+    )
+    assert start_iso == "2021-01-01"
+    assert end_iso == "2026-05-19"
+
+
+def test_resolve_universe_window_lookback_positive_trims_to_recent() -> None:
+    """T1: lookback_months > 0 时仍按旧逻辑取最近 N 个月。"""
+
+    start_iso, end_iso = _resolve_universe_window(
+        start="2021-01-01",
+        end="2026-05-19",
+        lookback_months=12,
+    )
+    assert start_iso == "2025-06-01"
+    assert end_iso == "2026-05-19"
+
+
+def _build_passing_rows() -> list[dict[str, object]]:
+    """构造 return_first objective 下"核心 + 5 项"全部 pass 的行。"""
+
+    return [
+        {"metric": "single_annual_return", "pass": True},
+        {"metric": "single_max_drawdown", "pass": True},
+        {"metric": "single_sharpe", "pass": True},
+        {"metric": "wf_oos_cum_return", "pass": True},
+        {"metric": "wf_win_rate", "pass": True},
+        {"metric": "wf_avg_sharpe", "pass": True},
+        {"metric": "stress_std_sharpe", "pass": True},
+        {"metric": "stress_worst_dd", "pass": True},
+        {"metric": "oos_window_count", "pass": True},
+    ]
+
+
+def test_decision_with_context_ops_readiness_fail_blocks_pass() -> None:
+    """T3: ops_readiness 明确 FAIL 时，即便 Gate 全过也降级为 FAIL。"""
+
+    rows = _build_passing_rows()
+    ops = {
+        "missing": False,
+        "stale": False,
+        "ops_readiness_passed": False,
+        "failed_item_names": ["实盘前连续模拟盘验收（20~60 交易日）"],
+        "passed_items": 17,
+        "total_items": 18,
+        "generated_at": "2026-05-20T00:00:00",
+    }
+    assert _decision_with_context(rows, objective="return_first", wf_status="ok", ops_readiness=ops) == "FAIL"
+
+
+def test_decision_with_context_ops_readiness_missing_downgrades_to_warn() -> None:
+    """T3: ops_readiness 文件缺失（首次运行）时 PASS 应降级为 WARN，不能默默放行。"""
+
+    rows = _build_passing_rows()
+    ops = {"missing": True}
+    assert _decision_with_context(rows, objective="return_first", wf_status="ok", ops_readiness=ops) == "WARN"
+
+
+def test_decision_with_context_ops_readiness_stale_downgrades_to_warn() -> None:
+    """T3: ops_readiness 报告过期超过容忍窗口时降级为 WARN。"""
+
+    rows = _build_passing_rows()
+    ops = {"missing": False, "stale": True, "ops_readiness_passed": True}
+    assert _decision_with_context(rows, objective="return_first", wf_status="ok", ops_readiness=ops) == "WARN"
+
+
+def test_decision_with_context_ops_readiness_passed_keeps_pass() -> None:
+    """T3: ops_readiness 通过且新鲜时，沿用 Gate 决策结果。"""
+
+    rows = _build_passing_rows()
+    ops = {
+        "missing": False,
+        "stale": False,
+        "ops_readiness_passed": True,
+        "failed_item_names": [],
+        "passed_items": 18,
+        "total_items": 18,
+    }
+    assert _decision_with_context(rows, objective="return_first", wf_status="ok", ops_readiness=ops) == "PASS"
+
+
+def test_decision_with_context_backward_compat_without_ops_readiness() -> None:
+    """T3: 不传 ops_readiness 时保持原有行为。"""
+
+    rows = _build_passing_rows()
+    assert _decision_with_context(rows, objective="return_first", wf_status="ok") == "PASS"
+
+
+def test_load_ops_readiness_missing_file(tmp_path: Path) -> None:
+    """T3: 文件不存在时返回 {missing: True}。"""
+
+    result = _load_ops_readiness(tmp_path)
+    assert result["missing"] is True
+
+
+def test_load_ops_readiness_fresh_file(tmp_path: Path) -> None:
+    """T3: 文件存在且时间新鲜时返回完整结构。"""
+
+    from datetime import datetime as _dt
+    payload = {
+        "generated_at": _dt.now().isoformat(timespec="seconds"),
+        "ops_readiness_passed": True,
+        "passed_items": 18,
+        "total_items": 18,
+        "failed_item_names": [],
+    }
+    (tmp_path / "self_acceptance_summary.json").write_text(
+        json.dumps(payload, ensure_ascii=False), encoding="utf-8"
+    )
+    result = _load_ops_readiness(tmp_path)
+    assert result["missing"] is False
+    assert result["stale"] is False
+    assert result["ops_readiness_passed"] is True
+
+
+def test_load_ops_readiness_stale_file(tmp_path: Path) -> None:
+    """T3: 文件存在但 generated_at 超过容忍窗口时标记 stale=True。"""
+
+    payload = {
+        "generated_at": "2020-01-01T00:00:00",
+        "ops_readiness_passed": True,
+        "passed_items": 18,
+        "total_items": 18,
+        "failed_item_names": [],
+    }
+    (tmp_path / "self_acceptance_summary.json").write_text(
+        json.dumps(payload, ensure_ascii=False), encoding="utf-8"
+    )
+    result = _load_ops_readiness(tmp_path)
+    assert result["stale"] is True
 
 
 # ── 符号文件解析 ──

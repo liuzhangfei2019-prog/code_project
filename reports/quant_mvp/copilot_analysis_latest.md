@@ -1,1 +1,1 @@
-copilot_analysis_20260520.md
+copilot_analysis_20260522.md

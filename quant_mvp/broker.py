@@ -24,6 +24,11 @@ from .order_state import Fill, InvalidTransitionError, Order, OrderSide, OrderSt
 logger = logging.getLogger(__name__)
 
 
+# T9: PaperBroker 默认 RNG 直接来自顶层 `random`，导致回放/重测不可复现。
+# 这里给 PaperBroker 显式注入一个 random.Random 实例；调用方可传入带 seed 的
+# Random 以获得可复现的拒单序列，默认仍委托给全局 random（行为不变）。
+
+
 class BrokerAdapter(abc.ABC):
     """券商适配层抽象基类。"""
 
@@ -89,7 +94,12 @@ class PaperBroker(BrokerAdapter):
     - 支持模拟部分成交和随机拒单
     """
 
-    def __init__(self, config: PaperBrokerConfig | None = None) -> None:
+    def __init__(
+        self,
+        config: PaperBrokerConfig | None = None,
+        *,
+        rng: random.Random | None = None,
+    ) -> None:
         self.config = config or PaperBrokerConfig()
         self._cash = self.config.initial_cash
         self._positions: dict[str, int] = {}
@@ -97,6 +107,8 @@ class PaperBroker(BrokerAdapter):
         self._market: dict[str, MarketSnapshot] = {}
         self._buy_dates: dict[str, date] = {}  # 记录最近买入日期（T+1）
         self._current_date: date = date.today()
+        # T9：默认沿用全局 random（向后兼容）；传入 random.Random(seed) 即可获得可复现行为。
+        self._rng: random.Random = rng if rng is not None else random.Random()
 
     def set_date(self, d: date) -> None:
         """设置当前交易日（影响 T+1 判断）。"""
@@ -150,8 +162,8 @@ class PaperBroker(BrokerAdapter):
                 order.reject(f"持仓不足: 持有 {held}，委托卖出 {order.quantity}")
                 return order
 
-        # 随机拒单模拟
-        if self.config.reject_probability > 0 and random.random() < self.config.reject_probability:
+        # 随机拒单模拟（T9：使用实例 RNG 保证可复现）
+        if self.config.reject_probability > 0 and self._rng.random() < self.config.reject_probability:
             order.reject("模拟随机拒单")
             return order
 

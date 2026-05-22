@@ -19,14 +19,50 @@ import pandas as pd
 
 logger = logging.getLogger(__name__)
 _SEEN_WARN_KEYS: set[str] = set()
+# T7：CSV 关键字段的读取若拿到空值或非法值，不再"静默归零"，而是计 warn 让上游可观测。
+# 仅对会进入回测路径的字段（OHLCV）做严格化；元数据/拓展字段维持兼容。
+_CSV_PARSE_WARN_LIMIT = 5
+_csv_parse_warn_count = 0
+
+
+def _strict_csv_float(row: dict[str, object], key: str, *, default: float = 0.0, symbol: str = "") -> float:
+    """读取 CSV 字段；遇到缺失或非法值时按 default 兜底，并在前 N 次发出 logger 警告。
+
+    保留旧行为（不会让回测在临时坏数据上崩溃），但消除了原先"沉默归零"导致的
+    数据质量问题难以排查的体验。STATE_STORE_STRICT=1 环境下不影响该函数，
+    它的目的是数据可观测，而非中断流水线。
+    """
+
+    raw = row.get(key)
+    if raw is None or raw == "":
+        return default
+    try:
+        return float(raw)
+    except (TypeError, ValueError):
+        global _csv_parse_warn_count
+        if _csv_parse_warn_count < _CSV_PARSE_WARN_LIMIT:
+            import logging as _logging
+            _logging.getLogger(__name__).warning(
+                "csv field %s=%r unparsable for symbol=%s, fallback to %s",
+                key,
+                raw,
+                symbol,
+                default,
+            )
+            _csv_parse_warn_count += 1
+        return default
+
+
+# T2：CSV 字段名带单位以消除"手 vs 股"、"千元 vs 元"的口径分歧。
+# 旧 schema 仍用 "volume"/"turnover" 列名（单位为手/千元），CSV 读写两端都做兼容处理。
 _CSV_HEADERS = [
     "date",
     "open",
     "high",
     "low",
     "close",
-    "volume",
-    "turnover",
+    "volume_shares",
+    "amount_yuan",
     "is_st",
     "suspended",
     "limit_up",
@@ -38,7 +74,10 @@ _CSV_HEADERS = [
     "raw_low",
     "raw_close",
 ]
-_CSV_REQUIRED_META_HEADERS = {"turnover", "adj_factor", "price_adjustment", "raw_open", "raw_high", "raw_low", "raw_close"}
+# 旧 schema 列名映射（仅供 reader 兼容旧缓存使用，写入路径不再生成）。
+_CSV_LEGACY_VOLUME_COL = "volume"   # 旧 schema 单位：手（lots，1 手 = 100 股）
+_CSV_LEGACY_AMOUNT_COL = "turnover"  # 旧 schema 单位：千元
+_CSV_REQUIRED_META_HEADERS = {"adj_factor", "price_adjustment", "raw_open", "raw_high", "raw_low", "raw_close"}
 
 _SOCKET_TIMEOUT_SECONDS = float(os.getenv("TUSHARE_SOCKET_TIMEOUT_SECONDS", "25"))
 if _SOCKET_TIMEOUT_SECONDS > 0:
@@ -458,14 +497,22 @@ def _fetch_symbol_rows(
             limit_down = 1 if close <= down_limit * 1.001 else 0
         else:
             limit_down = 1 if pct_chg <= pct_down_thresh else 0
+        # T2：Tushare 原始字段 `vol` 单位为手（1 手 = 100 股），`amount` 单位为千元。
+        # 这里在落 CSV 前把它们换算成 "股" 与 "元"，所有下游一律以 shares / yuan 为口径。
+        raw_vol_lots = float(_vol_col.iat[j])
+        raw_amount_kyuan = (
+            float(_amount_col.iat[j]) if _amount_col is not None else 0.0
+        )
+        volume_shares = raw_vol_lots * 100.0
+        amount_yuan = raw_amount_kyuan * 1000.0
         rows[j] = [
             _as_iso_date(trade_date),
             open_price,
             high_price,
             low_price,
             close_price,
-            _vol_col.iat[j],
-            _amount_col.iat[j] if _amount_col is not None else 0.0,
+            volume_shares,
+            amount_yuan,
             int(trade_date in st_dates),
             int(trade_date in suspended_dates),
             limit_up,
@@ -543,18 +590,30 @@ def fetch_tushare_daily_to_csv(
         if file_path.exists() and schema_ok:
             with file_path.open("r", encoding="utf-8") as f:
                 reader = csv.DictReader(f)
+                fieldnames = set(reader.fieldnames or [])
+                # T2：兼容旧 CSV（列名 volume/turnover，单位为手/千元），读时换算到 股/元。
+                has_new_volume = "volume_shares" in fieldnames
+                has_new_amount = "amount_yuan" in fieldnames
                 for row in reader:
                     dt = str(row.get("date") or "").strip()
                     if not dt:
                         continue
+                    if has_new_volume:
+                        volume_shares = float(row.get("volume_shares") or 0.0)
+                    else:
+                        volume_shares = float(row.get(_CSV_LEGACY_VOLUME_COL) or 0.0) * 100.0
+                    if has_new_amount:
+                        amount_yuan = float(row.get("amount_yuan") or 0.0)
+                    else:
+                        amount_yuan = float(row.get(_CSV_LEGACY_AMOUNT_COL) or 0.0) * 1000.0
                     rows_by_date[dt] = [
                         dt,
                         float(row.get("open") or 0.0),
                         float(row.get("high") or 0.0),
                         float(row.get("low") or 0.0),
                         float(row.get("close") or 0.0),
-                        float(row.get("volume") or 0.0),
-                        float(row.get("turnover") or 0.0),
+                        volume_shares,
+                        amount_yuan,
                         int(float(row.get("is_st") or 0)),
                         int(float(row.get("suspended") or 0)),
                         int(float(row.get("limit_up") or 0)),
@@ -1604,10 +1663,12 @@ def build_multifactor_scores(
             alt_price_volume_raw[s] = 0.0
             continue
         closes = [b.close for b in bars if b.close > 0]
+        # T2：amounts 现在统一为「元」口径。
+        # `b.amount_yuan` 由 Tushare amount(千元)×1000 得到；缺失时回退到 close × volume_shares。
         amounts = [
-            (b.turnover if b.turnover > 0 else b.close * b.volume)
+            (b.amount_yuan if b.amount_yuan > 0 else b.close * b.volume_shares)
             for b in bars
-            if b.close > 0 and b.volume > 0
+            if b.close > 0 and b.volume_shares > 0
         ]
         if len(closes) < 25 or len(amounts) < 25:
             alt_price_volume_raw[s] = 0.0

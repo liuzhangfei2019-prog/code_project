@@ -1,58 +1,57 @@
 {
-  "check_date": "2026-05-20",
+  "check_date": "2026-05-22",
   "overall_status": "warning",
   "drift_status": "ok",
   "factor_health": "degraded",
   "alerts": [
-    "[WARNING] 仓位不足: 3/8 (利用率=38%, 现金占比=93%)",
     "[WARNING] 以下因子无效: 动量, 低波动"
   ],
   "strategy_drift": {
-    "check_date": "2026-05-20",
-    "rolling_sharpe": 0.5004,
-    "rolling_return": 0.013922,
-    "rolling_max_dd": -0.064173,
-    "baseline_sharpe": 1.11665301264625,
-    "sharpe_drift_ratio": 0.5519,
+    "check_date": "2026-05-22",
+    "rolling_sharpe": 3.3427,
+    "rolling_return": 0.064663,
+    "rolling_max_dd": -0.012331,
+    "baseline_sharpe": 2.352110108065367,
+    "sharpe_drift_ratio": -0.4211,
     "is_drifted": false,
-    "verdict": "策略运行正常: 近60日夏普=0.50"
+    "verdict": "策略运行正常: 近60日夏普=3.34"
   },
   "position_utilization": {
-    "check_date": "2026-05-20",
-    "current_position_count": 3,
+    "check_date": "2026-05-22",
+    "current_position_count": 4,
     "target_position_count": 8,
-    "utilization_ratio": 0.375,
-    "cash_ratio": 0.9321,
+    "utilization_ratio": 0.5,
+    "cash_ratio": 0.9629,
     "avg_holding_days": 0.0,
-    "is_underutilized": true,
-    "verdict": "仓位不足: 3/8 (利用率=38%, 现金占比=93%)"
+    "is_underutilized": false,
+    "verdict": "现金占比过高: 96%，持仓4/8"
   },
   "ic_tracking": [
     {
-      "date": "2026-05-20",
+      "date": "2026-05-22",
       "factor_name": "动量",
-      "ic": -0.028719,
-      "ic_ir": -0.145,
-      "positive_ic_ratio": 0.4917,
-      "num_periods": 120,
+      "ic": -0.011733,
+      "ic_ir": -0.0512,
+      "positive_ic_ratio": 0.439,
+      "num_periods": 41,
       "is_effective": false
     },
     {
-      "date": "2026-05-20",
+      "date": "2026-05-22",
       "factor_name": "低波动",
-      "ic": -0.011365,
-      "ic_ir": -0.0579,
-      "positive_ic_ratio": 0.4917,
-      "num_periods": 120,
+      "ic": -0.024782,
+      "ic_ir": -0.088,
+      "positive_ic_ratio": 0.4634,
+      "num_periods": 41,
       "is_effective": false
     },
     {
-      "date": "2026-05-20",
+      "date": "2026-05-22",
       "factor_name": "短期反转",
-      "ic": 0.02573,
-      "ic_ir": 0.1537,
-      "positive_ic_ratio": 0.5417,
-      "num_periods": 120,
+      "ic": 0.036833,
+      "ic_ir": 0.1633,
+      "positive_ic_ratio": 0.5366,
+      "num_periods": 41,
       "is_effective": true
     }
   ]

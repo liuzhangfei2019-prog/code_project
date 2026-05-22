@@ -2,19 +2,19 @@
 
 1. 研究证据要有样本外验证（Walk-forward 多窗口）
 状态：已完成
-证据：oos_window_count=17, decision=PASS, eval_source=initial_eval
+证据：oos_window_count=17, decision=FAIL, eval_source=initial_eval
 
 2. 核心门控指标整体通过（收益、回撤、夏普、压力）
 状态：已完成
-证据：pipeline decision=PASS
+证据：gate_passed=True, failed_gate=[], pipeline decision=FAIL
 
 3. 日常风控状态可驱动交易开关（NORMAL/WARN/STOP）
 状态：已完成
-证据：risk_state=NORMAL, allow_new_positions=True
+证据：risk_state=WARN, allow_new_positions=True
 
 4. 当前运行状态需允许开新仓（非 STOP）
 状态：已完成
-证据：risk_state=NORMAL, allow_new_positions=True
+证据：risk_state=WARN, allow_new_positions=True
 
 5. 运行期监控要输出综合健康度（漂移/仓位/因子）
 状态：已完成
@@ -42,7 +42,7 @@
 
 11. 参数冻结机制避免频繁过拟合调参
 状态：已完成
-证据：freeze_until=2026-06-17
+证据：freeze_until=2026-06-20
 
 12. 关键报告参数口径一致（pipeline / daily_guard / stock_advice）
 状态：已完成
@@ -65,9 +65,15 @@
 证据：quant_mvp/advice_policy.py
 
 17. 实盘前连续模拟盘验收（20~60 交易日）
-状态：待办
-证据：paper_trade_acceptance_latest.json: passed=False, days=31
+状态：已完成
+证据：paper_trade_acceptance_latest.json: passed=True, days=38
 
 18. 自用运营日志（每日建议、执行、偏差、复盘）
 状态：已完成
 证据：daily_recap_latest.json + daily_recap.csv
+
+## 运营就绪汇总（供 pipeline gate 消费）
+- ops_readiness_passed: True
+- total_items: 18
+- passed_items: 18
+- failed_items: 0

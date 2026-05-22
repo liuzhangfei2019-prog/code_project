@@ -37,6 +37,11 @@ def load_daily_bars(data_dir: str | Path) -> dict[str, list[Bar]]:
         seen_dates: set[str] = set()
         with file.open("r", encoding="utf-8") as f:
             reader = csv.DictReader(f)
+            fieldnames = set(reader.fieldnames or [])
+            # T2：兼容旧 CSV schema（列名 volume/turnover，单位为手/千元）。
+            # 新 schema 使用 volume_shares（股）和 amount_yuan（元），读时统一换算。
+            has_new_volume = "volume_shares" in fieldnames
+            has_new_amount = "amount_yuan" in fieldnames
             for row in reader:
                 date_str = row["date"]
                 if date_str in seen_dates:
@@ -47,13 +52,19 @@ def load_daily_bars(data_dir: str | Path) -> dict[str, list[Bar]]:
                 if c <= 0 or h < lo:
                     logger.warning("%s %s: 价格异常 (O=%.2f H=%.2f L=%.2f C=%.2f)", symbol, date_str, o, h, lo, c)
                     continue
-                # 检查 NaN/Inf
-                vol = float(row["volume"])
-                if any(math.isnan(v) or math.isinf(v) for v in (o, h, lo, c, vol)):
+                if has_new_volume:
+                    vol_shares = float(row.get("volume_shares") or 0.0)
+                else:
+                    vol_shares = float(row.get("volume") or 0.0) * 100.0
+                if has_new_amount:
+                    amount_yuan = float(row.get("amount_yuan") or 0.0)
+                else:
+                    amount_yuan = float(row.get("turnover") or 0.0) * 1000.0
+                if any(math.isnan(v) or math.isinf(v) for v in (o, h, lo, c, vol_shares)):
                     logger.warning("%s %s: 包含 NaN/Inf 值", symbol, date_str)
                     continue
-                if vol < 0:
-                    logger.warning("%s %s: 成交量为负 (%s)", symbol, date_str, vol)
+                if vol_shares < 0:
+                    logger.warning("%s %s: 成交量为负 (%s 股)", symbol, date_str, vol_shares)
                     continue
                 bars.append(
                     Bar(
@@ -62,12 +73,12 @@ def load_daily_bars(data_dir: str | Path) -> dict[str, list[Bar]]:
                         high=h,
                         low=lo,
                         close=c,
-                        volume=vol,
+                        volume_shares=vol_shares,
                         is_st=_as_bool(row.get("is_st", "0")),
                         suspended=_as_bool(row.get("suspended", "0")),
                         limit_up=_as_bool(row.get("limit_up", "0")),
                         limit_down=_as_bool(row.get("limit_down", "0")),
-                        turnover=float(row.get("turnover") or 0.0),
+                        amount_yuan=amount_yuan,
                     )
                 )
         bars.sort(key=lambda x: x.dt)

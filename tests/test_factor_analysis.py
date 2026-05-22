@@ -28,7 +28,7 @@ def _make_trending_bars(base_price: float, trend: float, n: int) -> list[Bar]:
             high=p * 1.01,
             low=p * 0.99,
             close=p,
-            volume=1_000_000,
+            volume_shares=1_000_000,
             is_st=False, suspended=False, limit_up=False, limit_down=False,
         ))
     return bars
@@ -81,7 +81,7 @@ def test_volatility_factor_scores() -> None:
         high_vol.append(Bar(
             dt=dt + timedelta(days=i),
             open=p, high=p * 1.05, low=p * 0.95, close=p,
-            volume=1_000_000,
+            volume_shares=1_000_000,
             is_st=False, suspended=False, limit_up=False, limit_down=False,
         ))
 

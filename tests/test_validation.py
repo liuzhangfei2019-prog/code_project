@@ -26,7 +26,7 @@ def _make_bars(closes: list[float], **kwargs) -> list[Bar]:
                 high=close * 1.01,
                 low=close * 0.99,
                 close=close,
-                volume=1_000_000,
+                volume_shares=1_000_000,
                 is_st=kwargs.get("is_st", False),
                 suspended=kwargs.get("suspended", False),
                 limit_up=kwargs.get("limit_up", False),
@@ -55,7 +55,7 @@ def test_validate_detects_negative_price() -> None:
     # 手动修正第三根 bar 的 close
     bars[2] = Bar(
         dt=bars[2].dt, open=-5, high=1, low=-5, close=-5,
-        volume=100, is_st=False, suspended=False, limit_up=False, limit_down=False,
+        volume_shares=100, is_st=False, suspended=False, limit_up=False, limit_down=False,
     )
     report = validate_bars({"BAD.SZ": bars})
     assert report.passed is False
@@ -68,7 +68,7 @@ def test_validate_detects_nan_value() -> None:
     bars = _make_bars([10, 11, 12])
     bars[1] = Bar(
         dt=bars[1].dt, open=11, high=11.1, low=float("nan"), close=11,
-        volume=100, is_st=False, suspended=False, limit_up=False, limit_down=False,
+        volume_shares=100, is_st=False, suspended=False, limit_up=False, limit_down=False,
     )
     report = validate_bars({"NAN.SZ": bars})
     assert report.passed is False
@@ -80,7 +80,7 @@ def test_validate_detects_hl_inversion() -> None:
     bars = _make_bars([10, 11, 12])
     bars[1] = Bar(
         dt=bars[1].dt, open=11, high=10, low=12, close=11,
-        volume=100, is_st=False, suspended=False, limit_up=False, limit_down=False,
+        volume_shares=100, is_st=False, suspended=False, limit_up=False, limit_down=False,
     )
     report = validate_bars({"INV.SZ": bars})
     assert report.error_count > 0
@@ -111,7 +111,7 @@ def test_clean_bars_removes_bad_data() -> None:
     # 注入 NaN
     bad_bars[1] = Bar(
         dt=bad_bars[1].dt, open=float("nan"), high=11, low=10, close=11,
-        volume=100, is_st=False, suspended=False, limit_up=False, limit_down=False,
+        volume_shares=100, is_st=False, suspended=False, limit_up=False, limit_down=False,
     )
 
     input_data = {"GOOD.SZ": good_bars, "BAD.SZ": bad_bars}
@@ -150,7 +150,7 @@ def test_validate_negative_volume() -> None:
     bars = _make_bars([10] * 25)
     bars[5] = Bar(
         dt=bars[5].dt, open=10, high=10.1, low=9.9, close=10,
-        volume=-1000, is_st=False, suspended=False, limit_up=False, limit_down=False,
+        volume_shares=-1000, is_st=False, suspended=False, limit_up=False, limit_down=False,
     )
     report = validate_bars({"NEG.SZ": bars})
     assert report.error_count > 0

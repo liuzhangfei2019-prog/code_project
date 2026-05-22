@@ -17,7 +17,7 @@ def _make_bars(closes: list[float], **kwargs) -> list[Bar]:
             high=c * 1.01,
             low=c * 0.99,
             close=c,
-            volume=1_000_000,
+            volume_shares=1_000_000,
             is_st=kwargs.get("is_st", False),
             suspended=kwargs.get("suspended", False),
             limit_up=kwargs.get("limit_up", False),

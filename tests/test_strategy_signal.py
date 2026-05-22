@@ -21,7 +21,7 @@ def _make_bars(closes: list[float]) -> list[Bar]:
                 high=close,
                 low=close,
                 close=close,
-                volume=1_000_000,
+                volume_shares=1_000_000,
                 is_st=False,
                 suspended=False,
                 limit_up=False,
@@ -163,13 +163,13 @@ def test_market_regime_bull() -> None:
     for i in range(8):
         closes = [10 + j * 0.5 for j in range(65)]
         bars = [Bar(dt=base + timedelta(days=j), open=c, high=c, low=c, close=c,
-                    volume=1_000_000, is_st=False, suspended=False, limit_up=False, limit_down=False)
+                    volume_shares=1_000_000, is_st=False, suspended=False, limit_up=False, limit_down=False)
                 for j, c in enumerate(closes)]
         bars_by_symbol[f"UP{i}.SZ"] = bars
     for i in range(2):
         closes = [10 - j * 0.05 for j in range(65)]
         bars = [Bar(dt=base + timedelta(days=j), open=c, high=c, low=c, close=c,
-                    volume=1_000_000, is_st=False, suspended=False, limit_up=False, limit_down=False)
+                    volume_shares=1_000_000, is_st=False, suspended=False, limit_up=False, limit_down=False)
                 for j, c in enumerate(closes)]
         bars_by_symbol[f"DN{i}.SZ"] = bars
 
@@ -184,13 +184,13 @@ def test_market_regime_bear() -> None:
     for i in range(2):
         closes = [10 + j * 0.5 for j in range(65)]
         bars = [Bar(dt=base + timedelta(days=j), open=c, high=c, low=c, close=c,
-                    volume=1_000_000, is_st=False, suspended=False, limit_up=False, limit_down=False)
+                    volume_shares=1_000_000, is_st=False, suspended=False, limit_up=False, limit_down=False)
                 for j, c in enumerate(closes)]
         bars_by_symbol[f"UP{i}.SZ"] = bars
     for i in range(8):
         closes = [10 - j * 0.05 for j in range(65)]
         bars = [Bar(dt=base + timedelta(days=j), open=c, high=c, low=c, close=c,
-                    volume=1_000_000, is_st=False, suspended=False, limit_up=False, limit_down=False)
+                    volume_shares=1_000_000, is_st=False, suspended=False, limit_up=False, limit_down=False)
                 for j, c in enumerate(closes)]
         bars_by_symbol[f"DN{i}.SZ"] = bars
 
@@ -205,13 +205,13 @@ def test_market_regime_neutral() -> None:
     for i in range(5):
         closes = [10 + j * 0.5 for j in range(65)]
         bars = [Bar(dt=base + timedelta(days=j), open=c, high=c, low=c, close=c,
-                    volume=1_000_000, is_st=False, suspended=False, limit_up=False, limit_down=False)
+                    volume_shares=1_000_000, is_st=False, suspended=False, limit_up=False, limit_down=False)
                 for j, c in enumerate(closes)]
         bars_by_symbol[f"UP{i}.SZ"] = bars
     for i in range(5):
         closes = [10 - j * 0.05 for j in range(65)]
         bars = [Bar(dt=base + timedelta(days=j), open=c, high=c, low=c, close=c,
-                    volume=1_000_000, is_st=False, suspended=False, limit_up=False, limit_down=False)
+                    volume_shares=1_000_000, is_st=False, suspended=False, limit_up=False, limit_down=False)
                 for j, c in enumerate(closes)]
         bars_by_symbol[f"DN{i}.SZ"] = bars
 

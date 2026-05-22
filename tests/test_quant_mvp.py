@@ -8,6 +8,24 @@ from quant_mvp.models import Bar
 from quant_mvp.sample_data import ensure_sample_data
 
 
+def _make_daily_bars(start: date, days: int, *, base: float = 10.0) -> list[Bar]:
+    return [
+        Bar(
+            start.replace(day=start.day + i),
+            base + i,
+            base + i,
+            base + i,
+            base + i,
+            1_000_000,
+            False,
+            False,
+            False,
+            False,
+        )
+        for i in range(days)
+    ]
+
+
 def test_mvp_backtest_runs() -> None:
     data_dir = Path("data/quant_mvp/daily")
     ensure_sample_data(data_dir)
@@ -41,6 +59,23 @@ def test_backtest_aligns_union_dates_and_marks_missing_as_suspended() -> None:
 
     assert result.dates == [date(2024, 1, 1), date(2024, 1, 2), date(2024, 1, 3), date(2024, 1, 4)]
     assert len(result.equity_curve) == 4
+
+
+def test_holdings_snapshots_are_recorded_on_rebalance_days_and_final_day() -> None:
+    bars = {
+        "000001.SZ": _make_daily_bars(date(2024, 1, 1), 15),
+    }
+    cfg = BacktestConfig(
+        lookback_days=1,
+        top_n=1,
+        rebalance_frequency="weekly",
+        rebalance_weekday=0,
+    )
+    result = run_backtest(bars, cfg)
+
+    # 2024-01-08 and 2024-01-15 are weekly rebalance days in this fixture.
+    assert len(result.holdings_snapshots) == 2
+    assert result.holdings_snapshots[-1]
 
 
 def test_zero_turnover_budget_makes_no_trade() -> None:

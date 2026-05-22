@@ -1,17 +1,17 @@
 {
-  "run_id": "20260520_064044",
+  "run_id": "20260522_083003",
   "objective": "return_first",
   "decision": "PASS",
   "eval_universe": {
-    "file": "reports/quant_mvp/daily_pipeline_20260520_064044/eval_universe.txt",
-    "meta_file": "reports/quant_mvp/daily_pipeline_20260520_064044/eval_universe_meta.json",
-    "window_start": "2025-06-01",
-    "window_end": "2026-05-19",
-    "lookback_months": 12,
+    "file": "reports/quant_mvp/daily_pipeline_20260522_083003/eval_universe.txt",
+    "meta_file": "reports/quant_mvp/daily_pipeline_20260522_083003/eval_universe_meta.json",
+    "window_start": "2021-01-01",
+    "window_end": "2026-05-21",
+    "lookback_months": 0,
     "count": 110
   },
   "best_params": {
-    "lookback": 40,
+    "lookback": 20,
     "top_n": 8,
     "max_weight": 0.1,
     "max_industry_weight": 0.3,
@@ -40,7 +40,7 @@
   "initial_eval": {
     "tag": "initial",
     "best_params": {
-      "lookback": 40,
+      "lookback": 20,
       "top_n": 8,
       "max_weight": 0.1,
       "max_industry_weight": 0.3,
@@ -67,69 +67,69 @@
       "drawdown_hard_exposure": 0.45
     },
     "single": {
-      "total_return": 2.067643689611289,
-      "annual_return": 0.24311315222927266,
-      "max_drawdown": -0.22395272516513964,
-      "sharpe": 1.4293873397311283,
-      "sortino": 2.198353636109026,
-      "calmar": 1.085555677208234,
-      "max_consecutive_loss_days": 10,
-      "turnover": 31.48975021509958,
+      "total_return": 1.0995834490331946,
+      "annual_return": 0.15463380990028774,
+      "max_drawdown": -0.20781523582557693,
+      "sharpe": 1.1613774915179464,
+      "sortino": 1.8940259977155491,
+      "calmar": 0.7440927479931004,
+      "max_consecutive_loss_days": 8,
+      "turnover": 27.148737953954665,
       "capacity_estimate": null
     },
-    "wf_oos_cum_return": 0.36506801239825193,
-    "wf_win_rate": 0.6470588235294118,
-    "wf_avg_sharpe": 0.5737408194963979,
+    "wf_oos_cum_return": 0.43812937491278703,
+    "wf_win_rate": 0.5882352941176471,
+    "wf_avg_sharpe": 0.7048876333863335,
     "wf_available": true,
     "wf_status": "ok",
-    "stress_std_sharpe": 0.010072933449741268,
-    "stress_worst_dd": -0.22731497422847957,
+    "stress_std_sharpe": 0.027885580743738796,
+    "stress_worst_dd": -0.21267175066240507,
     "gate": [
       {
         "metric": "single_annual_return",
-        "value": 0.24311315222927266,
+        "value": 0.15463380990028774,
         "threshold": 0.1,
         "pass": true
       },
       {
         "metric": "single_max_drawdown",
-        "value": -0.22395272516513964,
+        "value": -0.20781523582557693,
         "threshold": -0.32,
         "pass": true
       },
       {
         "metric": "single_sharpe",
-        "value": 1.4293873397311283,
+        "value": 1.1613774915179464,
         "threshold": 0.35,
         "pass": true
       },
       {
         "metric": "wf_oos_cum_return",
-        "value": 0.36506801239825193,
+        "value": 0.43812937491278703,
         "threshold": 0.15,
         "pass": true
       },
       {
         "metric": "wf_win_rate",
-        "value": 0.6470588235294118,
+        "value": 0.5882352941176471,
         "threshold": 0.45,
         "pass": true
       },
       {
         "metric": "wf_avg_sharpe",
-        "value": 0.5737408194963979,
+        "value": 0.7048876333863335,
         "threshold": 0.2,
         "pass": true
       },
       {
         "metric": "stress_std_sharpe",
-        "value": 0.010072933449741268,
+        "value": 0.027885580743738796,
         "threshold": 0.4,
         "pass": true
       },
       {
         "metric": "stress_worst_dd",
-        "value": -0.22731497422847957,
+        "value": -0.21267175066240507,
         "threshold": -0.4,
         "pass": true
       },
@@ -140,6 +140,15 @@
         "pass": true
       }
     ],
+    "ops_readiness": {
+      "missing": false,
+      "stale": false,
+      "ops_readiness_passed": true,
+      "failed_item_names": [],
+      "passed_items": 18,
+      "total_items": 18,
+      "generated_at": "2026-05-21T02:32:39"
+    },
     "decision": "PASS",
     "max_weight_used": 0.1,
     "max_industry_weight_used": 0.3,
@@ -163,12 +172,12 @@
     "daily_guard_latest_md": "reports/quant_mvp/daily_guard_latest.md",
     "daily_execution_plan_latest_json": "reports/quant_mvp/daily_execution_plan_latest.json",
     "daily_execution_plan_latest_md": "reports/quant_mvp/daily_execution_plan_latest.md",
-    "pipeline_params_file": "reports/quant_mvp/daily_pipeline_20260520_064044/pipeline_params_effective.json"
+    "pipeline_params_file": "reports/quant_mvp/daily_pipeline_20260522_083003/pipeline_params_effective.json"
   },
   "stock_advice": {
     "stock_advice_latest_json": "reports/quant_mvp/stock_advice_latest.json",
     "stock_advice_latest_md": "reports/quant_mvp/stock_advice_latest.md",
-    "stock_advice_params_file": "reports/quant_mvp/daily_pipeline_20260520_064044/stock_advice_params_effective.json"
+    "stock_advice_params_file": "reports/quant_mvp/daily_pipeline_20260522_083003/stock_advice_params_effective.json"
   },
   "intraday": {
     "intraday_advice_latest_json": "reports/quant_mvp/intraday_advice_latest.json",
@@ -176,35 +185,35 @@
   },
   "intraday_snapshot": {
     "frequency": "15m",
-    "risk_state": "NORMAL",
-    "recommendation": "中高置信",
+    "risk_state": "WARN",
+    "recommendation": "轻仓观察",
     "top3_symbols": [
-      "601138.SH",
-      "603986.SH",
-      "002475.SZ"
+      "000725.SZ",
+      "300274.SZ",
+      "000333.SZ"
     ]
   },
   "benchmark_excess": [
     {
       "benchmark_code": "399300.SZ",
-      "benchmark_total_return": -0.07875039858340172,
-      "benchmark_annual_return": -0.015798462398946223,
-      "excess_total_return": 2.1463940881946906,
-      "excess_annual_return": 0.2589116146282189,
-      "points": 1299
+      "benchmark_total_return": -0.09199818418529271,
+      "benchmark_annual_return": -0.01853397297948578,
+      "excess_total_return": 1.1915816332184872,
+      "excess_annual_return": 0.17316778287977352,
+      "points": 1301
     },
     {
       "benchmark_code": "000905.SH",
-      "benchmark_total_return": 0.3309007940844204,
-      "benchmark_annual_return": 0.057066339746493444,
-      "excess_total_return": 1.7367428955268684,
-      "excess_annual_return": 0.1860468124827792,
-      "points": 1299
+      "benchmark_total_return": 0.2987990442628776,
+      "benchmark_annual_return": 0.051985302680870094,
+      "excess_total_return": 0.800784404770317,
+      "excess_annual_return": 0.10264850721941765,
+      "points": 1301
     }
   ],
   "today_trade_brief": {
-    "today_trade_brief_json": "reports/quant_mvp/daily_pipeline_20260520_064044/today_trade_brief.json",
-    "today_trade_brief_md": "reports/quant_mvp/daily_pipeline_20260520_064044/today_trade_brief.md",
+    "today_trade_brief_json": "reports/quant_mvp/daily_pipeline_20260522_083003/today_trade_brief.json",
+    "today_trade_brief_md": "reports/quant_mvp/daily_pipeline_20260522_083003/today_trade_brief.md",
     "today_trade_brief_latest_json": "reports/quant_mvp/today_trade_brief_latest.json",
     "today_trade_brief_latest_md": "reports/quant_mvp/today_trade_brief_latest.md"
   },
@@ -220,9 +229,9 @@
       },
       {
         "name": "lookback",
-        "pipeline": 40,
-        "daily_guard": 40,
-        "stock_advice": 40,
+        "pipeline": 20,
+        "daily_guard": 20,
+        "stock_advice": 20,
         "consistent": true
       },
       {

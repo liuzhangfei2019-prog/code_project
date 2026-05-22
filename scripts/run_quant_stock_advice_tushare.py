@@ -167,6 +167,105 @@ def _load_daily_plan(daily_plan_file: Path) -> dict[str, object]:
     return {}
 
 
+# ── T6: 收集单票置信度评分的 4 个额外维度（OOS / stress / IC / param_stability） ──
+
+
+def _resolve_pipeline_eval(pipeline: dict[str, object]) -> dict[str, object]:
+    """从 pipeline_summary.json 里挑出对应 final_eval_tag 的 eval 块。"""
+
+    final_tag = str(pipeline.get("final_eval_tag", "") or "").strip()
+    candidates: list[tuple[str, dict[str, object]]] = []
+    for key in ("initial_eval", "correction_eval", "fallback_eval"):
+        raw = pipeline.get(key)
+        if isinstance(raw, dict):
+            candidates.append((key, raw))
+    if final_tag:
+        for key, payload in candidates:
+            if str(payload.get("tag", "") or "").strip() == final_tag:
+                return payload
+        if final_tag.startswith("corrected"):
+            for key, payload in candidates:
+                if key == "correction_eval":
+                    return payload
+        if final_tag.startswith("fallback"):
+            for key, payload in candidates:
+                if key == "fallback_eval":
+                    return payload
+    for key, payload in candidates:
+        if key == "initial_eval":
+            return payload
+    return candidates[0][1] if candidates else {}
+
+
+def _load_confidence_dimensions(report_dir: Path) -> dict[str, float]:
+    """T6: 聚合 OOS / stress / IC / param_stability 四个维度，供 grade_confidence 使用。
+
+    数据源：
+      - oos_cum_return:        pipeline_summary.json 中 final_eval_tag 对应 eval.wf_oos_cum_return
+      - stress_robust_score:   由 stress_std_sharpe 反推：std 越小越鲁棒
+                               score = max(0, 3 - stress_std_sharpe * 5)，对应满分 15
+      - factor_ic:             runtime_verification_latest.json ic_tracking 中 abs(ic) 的最大值
+      - param_stability_score: 暂无单独产物，先用 gate_pass_ratio 与 wf_win_rate 的折中做兜底，
+                               缺失时回退到 0.5（中等稳定）。
+    任一来源缺失都不报错，返回中性默认值，确保新链路不会破坏旧调用。
+    """
+
+    out = {
+        "oos_cum_return": 0.0,
+        "stress_robust_score": 0.0,
+        "factor_ic": 0.0,
+        "param_stability_score": 0.5,
+    }
+
+    pipeline_path = report_dir / "daily_pipeline_latest" / "pipeline_summary.json"
+    if pipeline_path.exists():
+        try:
+            pipeline = json.loads(pipeline_path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            pipeline = {}
+        if isinstance(pipeline, dict):
+            eval_block = _resolve_pipeline_eval(pipeline)
+            if isinstance(eval_block, dict):
+                try:
+                    out["oos_cum_return"] = float(eval_block.get("wf_oos_cum_return") or 0.0)
+                except (TypeError, ValueError):
+                    pass
+                try:
+                    std_sharpe = float(eval_block.get("stress_std_sharpe") or 0.0)
+                    out["stress_robust_score"] = max(0.0, 3.0 - std_sharpe * 5.0)
+                except (TypeError, ValueError):
+                    pass
+                # param_stability 兜底：用 wf_win_rate 近似稳定性（0..1）
+                try:
+                    win = float(eval_block.get("wf_win_rate") or 0.5)
+                    out["param_stability_score"] = max(0.0, min(1.0, win))
+                except (TypeError, ValueError):
+                    pass
+
+    runtime_path = report_dir / "runtime_verification_latest.json"
+    if runtime_path.exists():
+        try:
+            runtime = json.loads(runtime_path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            runtime = {}
+        if isinstance(runtime, dict):
+            rows = runtime.get("ic_tracking") or []
+            best_abs_ic = 0.0
+            if isinstance(rows, list):
+                for row in rows:
+                    if not isinstance(row, dict):
+                        continue
+                    try:
+                        val = abs(float(row.get("ic") or 0.0))
+                    except (TypeError, ValueError):
+                        continue
+                    if val > best_abs_ic:
+                        best_abs_ic = val
+            out["factor_ic"] = best_abs_ic
+
+    return out
+
+
 def _safe_bool(value: object, default: bool) -> bool:
     """容错解析布尔值。"""
 
@@ -515,13 +614,23 @@ def _build_interpretation(
 
 
 def _estimate_adv_amount(bars: list[Bar], lookback: int = 20) -> float:
-    """估算近窗平均成交额（close * volume）。"""
+    """估算近窗平均成交额（单位：元）。
+
+    T2 修复后 `Bar.amount_yuan` 已统一为元，`Bar.volume_shares` 已统一为股。
+    优先使用 amount_yuan；缺失时回退到 close × volume_shares。
+    """
 
     if not bars:
         return 0.0
     lb = max(1, lookback)
     tail = bars[-lb:]
-    vals = [float(b.close) * float(b.volume) for b in tail if float(b.close) > 0 and float(b.volume) > 0]
+    vals: list[float] = []
+    for b in tail:
+        if b.close <= 0 or b.volume_shares <= 0:
+            continue
+        v = float(b.amount_yuan) if b.amount_yuan > 0 else float(b.close) * float(b.volume_shares)
+        if v > 0:
+            vals.append(v)
     if not vals:
         return 0.0
     return float(sum(vals) / len(vals))
@@ -1166,15 +1275,20 @@ def main() -> None:
         "interpretation": interpretation,
     }
 
-    # 置信度评级
+    # 置信度评级 —— T6：补齐 OOS / stress / IC / param_stability 4 个维度
     ranked_for_confidence = [(str(w["symbol"]), float(w["score"])) for w in watchlist]
     gate_rows = plan.get("gate", [])
     gate_pass_ratio = (
         sum(1 for r in gate_rows if bool(r.get("pass", False))) / len(gate_rows)
         if gate_rows else 1.0
     )
+    confidence_dims = _load_confidence_dimensions(report_dir)
     confidence_advices = build_advice_with_confidence(
         ranked_for_confidence,
+        oos_cum_return=confidence_dims["oos_cum_return"],
+        stress_robust_score=confidence_dims["stress_robust_score"],
+        factor_ic=confidence_dims["factor_ic"],
+        param_stability_score=confidence_dims["param_stability_score"],
         gate_pass_ratio=gate_pass_ratio,
         risk_state=risk_state,
     )
@@ -1182,6 +1296,39 @@ def main() -> None:
         {"symbol": a.symbol, "confidence": a.confidence, "score": a.score, "reasoning": a.reasoning}
         for a in confidence_advices
     ]
+    payload["confidence_dimensions"] = confidence_dims
+
+    # T6：单票置信度作为入仓硬门槛 —— LOW 拒绝新开仓。
+    # 已持仓的处置（卖出/减仓）不受影响，避免阻碍风控退出；只屏蔽 pilot_buy / staged_buy 等新增仓动作。
+    held_symbols = {str(h.get("symbol", "")).strip() for h in holdings if isinstance(h, dict)}
+    confidence_by_symbol = {a.symbol: a.confidence for a in confidence_advices}
+    new_position_actions = {"staged_buy", "pilot_buy", "buy", "add_position"}
+    low_confidence_blocked: list[str] = []
+    for guidance in final_execution_plan:
+        if not isinstance(guidance, dict):
+            continue
+        sym = str(guidance.get("symbol") or "").strip()
+        if not sym or sym in held_symbols:
+            continue
+        action = str(guidance.get("action") or "").strip()
+        if action not in new_position_actions:
+            continue
+        if confidence_by_symbol.get(sym) == "LOW":
+            guidance["action"] = "hold_off_low_confidence"
+            guidance["final_action"] = "hold_off_low_confidence"
+            guidance["confidence_gate_blocked"] = True
+            existing_notes = guidance.get("action_notes") or []
+            if not isinstance(existing_notes, list):
+                existing_notes = [str(existing_notes)]
+            existing_notes.append("单票置信度 LOW，拒绝新开仓（T6 硬门槛）")
+            guidance["action_notes"] = existing_notes
+            low_confidence_blocked.append(sym)
+    if low_confidence_blocked:
+        payload["confidence_gate_blocked_new_positions"] = low_confidence_blocked
+        print(
+            f"[T6] 因置信度 LOW 拒绝 {len(low_confidence_blocked)} 个新开仓建议: "
+            + ", ".join(low_confidence_blocked)
+        )
     if confidence_advices:
         advice_prices = {
             str(w["symbol"]): float(w["last_close"]) for w in watchlist

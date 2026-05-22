@@ -1,158 +1,73 @@
 {
   "summary": {
-    "run_id": "20260520_064044",
-    "generated_at": "2026-05-20T06:44:34",
-    "risk_state": "NORMAL",
-    "recommendation": "中高置信",
+    "run_id": "20260522_083003",
+    "generated_at": "2026-05-22T08:41:20",
+    "risk_state": "WARN",
+    "recommendation": "轻仓观察",
     "allow_new_positions": true,
-    "target_exposure": 0.8,
+    "target_exposure": 0.3,
     "hard_stop": false,
-    "freeze_until": "2026-06-19",
-    "intraday_status": "EXECUTE",
-    "intraday_action": "normal_execute",
-    "intraday_position_scale": 0.8,
-    "intraday_reason": "主流程 PASS、风控 NORMAL，且分钟级出现买入确认，可按计划分批执行。"
+    "freeze_until": "2026-06-21",
+    "intraday_status": "WAIT",
+    "intraday_action": "low_absorb_only",
+    "intraday_position_scale": 0.3,
+    "intraday_reason": "主流程 PASS 但日内风控 WARN，只允许低吸或分批小仓，不追高。"
   },
   "metrics_snapshot": {
-    "annual_return": 0.15956323976960873,
-    "sharpe": 1.11665301264625,
-    "recent_sharpe": 0.565939677346893,
-    "recent_drawdown": -0.036517142623776144
+    "annual_return": 0.33502430265802796,
+    "sharpe": 2.352110108065367,
+    "recent_sharpe": 2.735999878335999,
+    "recent_drawdown": -0.012331479839264303
   },
   "guard_snapshot": {
-    "recent_sharpe": 0.565939677346893,
-    "medium_sharpe": 0.3553121586140206,
-    "recent_drawdown": -0.036517142623776144
+    "recent_sharpe": 2.735999878335999,
+    "medium_sharpe": 2.583754038792916,
+    "recent_drawdown": -0.012331479839264303
   },
   "top_watchlist_symbols": [
-    "002281.SZ",
-    "002384.SZ",
     "688008.SH",
-    "600522.SH",
-    "600487.SH",
-    "300136.SZ",
     "603986.SH",
-    "603083.SH",
-    "002428.SZ",
-    "002600.SZ"
+    "002281.SZ",
+    "300274.SZ",
+    "002407.SZ",
+    "002371.SZ",
+    "002050.SZ",
+    "002156.SZ",
+    "601318.SH",
+    "600522.SH"
   ],
   "intraday_decision": {
-    "status": "EXECUTE",
-    "action": "normal_execute",
-    "new_position_permission": "allowed",
-    "position_scale": 0.8,
-    "reason": "主流程 PASS、风控 NORMAL，且分钟级出现买入确认，可按计划分批执行。"
+    "status": "WAIT",
+    "action": "low_absorb_only",
+    "new_position_permission": "reduced",
+    "position_scale": 0.3,
+    "reason": "主流程 PASS 但日内风控 WARN，只允许低吸或分批小仓，不追高。"
   },
   "intraday_pipeline_context": {
-    "source_path": "reports/quant_mvp/daily_pipeline_20260520_064044/intraday_pipeline_context.json",
-    "run_id": "20260520_064044",
+    "source_path": "reports/quant_mvp/daily_pipeline_20260522_083003/intraday_pipeline_context.json",
+    "run_id": "20260522_083003",
     "decision": "PASS",
     "final_eval_tag": "initial",
-    "window_end": "2026-05-19",
+    "window_end": "2026-05-21",
     "is_stable_for_intraday": true,
     "source_policy": "explicit"
   },
   "final_execution_plan": [
     {
-      "symbol": "002281.SZ",
-      "action": "staged_buy",
-      "previous_action": "avoid_chasing",
-      "effective_action": "avoid_chasing",
-      "action_text": "分钟级偏弱，避免追高或延后执行",
-      "entry_zone": {
-        "low": 219.35,
-        "high": 234.63,
-        "style": "回踩买入优先，避免追高"
-      },
-      "stop_loss": 203.18,
-      "take_profit_1": 272.45,
-      "take_profit_2": 300.16,
-      "position_hint": "28%~48%",
-      "confidence": "high"
-    },
-    {
-      "symbol": "002384.SZ",
-      "action": "staged_buy",
-      "previous_action": "avoid_chasing",
-      "effective_action": "wait_for_better_entry",
-      "action_text": "分钟级未确认，继续观察等待更好入场",
-      "entry_zone": {
-        "low": 210.98,
-        "high": 225.45,
-        "style": "回踩买入优先，避免追高"
-      },
-      "stop_loss": 195.43,
-      "take_profit_1": 262.05,
-      "take_profit_2": 288.7,
-      "position_hint": "28%~48%",
-      "confidence": "high"
-    },
-    {
       "symbol": "688008.SH",
       "action": "staged_buy",
       "previous_action": "avoid_chasing",
-      "effective_action": "avoid_chasing",
-      "action_text": "分钟级偏弱，避免追高或延后执行",
-      "entry_zone": {
-        "low": 234.75,
-        "high": 252.05,
-        "style": "回踩买入优先，避免追高"
-      },
-      "stop_loss": 217.46,
-      "take_profit_1": 291.59,
-      "take_profit_2": 321.24,
-      "position_hint": "28%~48%",
-      "confidence": "high"
-    },
-    {
-      "symbol": "600522.SH",
-      "action": "staged_buy",
-      "previous_action": "avoid_chasing",
-      "effective_action": "avoid_chasing",
-      "action_text": "分钟级偏弱，避免追高或延后执行",
-      "entry_zone": {
-        "low": 42.32,
-        "high": 45.33,
-        "style": "回踩买入优先，避免追高"
-      },
-      "stop_loss": 39.2,
-      "take_profit_1": 52.57,
-      "take_profit_2": 57.91,
-      "position_hint": "28%~48%",
-      "confidence": "high"
-    },
-    {
-      "symbol": "600487.SH",
-      "action": "staged_buy",
-      "previous_action": "avoid_chasing",
-      "effective_action": "avoid_chasing",
-      "action_text": "分钟级偏弱，避免追高或延后执行",
-      "entry_zone": {
-        "low": 71.7,
-        "high": 76.7,
-        "style": "回踩买入优先，避免追高"
-      },
-      "stop_loss": 66.41,
-      "take_profit_1": 89.05,
-      "take_profit_2": 98.11,
-      "position_hint": "28%~48%",
-      "confidence": "high"
-    },
-    {
-      "symbol": "300136.SZ",
-      "action": "staged_buy",
-      "previous_action": "avoid_chasing",
       "effective_action": "wait_for_better_entry",
       "action_text": "分钟级未确认，继续观察等待更好入场",
       "entry_zone": {
-        "low": 105.45,
-        "high": 113.22,
+        "low": 249.06,
+        "high": 267.41,
         "style": "回踩买入优先，避免追高"
       },
-      "stop_loss": 97.68,
-      "take_profit_1": 130.98,
-      "take_profit_2": 144.3,
-      "position_hint": "28%~48%",
+      "stop_loss": 230.71,
+      "take_profit_1": 309.36,
+      "take_profit_2": 340.82,
+      "position_hint": "10%~18%",
       "confidence": "high"
     },
     {
@@ -162,150 +77,235 @@
       "effective_action": "wait_for_better_entry",
       "action_text": "分钟级未确认，继续观察等待更好入场",
       "entry_zone": {
-        "low": 385.84,
-        "high": 410.02,
+        "low": 410.3,
+        "high": 438.55,
         "style": "回踩买入优先，避免追高"
       },
-      "stop_loss": 356.01,
-      "take_profit_1": 474.76,
-      "take_profit_2": 513.75,
-      "position_hint": "28%~48%",
+      "stop_loss": 380.07,
+      "take_profit_1": 509.64,
+      "take_profit_2": 561.47,
+      "position_hint": "10%~18%",
       "confidence": "high"
     },
     {
-      "symbol": "603083.SH",
+      "symbol": "002281.SZ",
       "action": "staged_buy",
       "previous_action": "avoid_chasing",
       "effective_action": "avoid_chasing",
       "action_text": "分钟级偏弱，避免追高或延后执行",
       "entry_zone": {
-        "low": 192.3,
-        "high": 205.82,
+        "low": 206.44,
+        "high": 221.22,
         "style": "回踩买入优先，避免追高"
       },
-      "stop_loss": 178.13,
-      "take_profit_1": 238.86,
-      "take_profit_2": 263.15,
-      "position_hint": "28%~48%",
+      "stop_loss": 191.22,
+      "take_profit_1": 256.41,
+      "take_profit_2": 282.49,
+      "position_hint": "10%~18%",
       "confidence": "high"
     },
     {
-      "symbol": "002428.SZ",
+      "symbol": "300274.SZ",
       "action": "staged_buy",
       "previous_action": "avoid_chasing",
-      "effective_action": "avoid_chasing",
-      "action_text": "分钟级偏弱，避免追高或延后执行",
+      "effective_action": "wait_for_better_entry",
+      "action_text": "分钟级未确认，继续观察等待更好入场",
       "entry_zone": {
-        "low": 86.06,
-        "high": 92.4,
+        "low": 157.38,
+        "high": 167.71,
         "style": "回踩买入优先，避免追高"
       },
-      "stop_loss": 79.72,
-      "take_profit_1": 106.9,
-      "take_profit_2": 117.77,
-      "position_hint": "28%~48%",
+      "stop_loss": 145.53,
+      "take_profit_1": 195.15,
+      "take_profit_2": 212.03,
+      "position_hint": "10%~18%",
       "confidence": "high"
     },
     {
-      "symbol": "002600.SZ",
+      "symbol": "002407.SZ",
       "action": "staged_buy",
       "previous_action": "avoid_chasing",
-      "effective_action": "avoid_chasing",
-      "action_text": "分钟级偏弱，避免追高或延后执行",
+      "effective_action": "wait_for_better_entry",
+      "action_text": "分钟级未确认，继续观察等待更好入场",
       "entry_zone": {
-        "low": 16.32,
-        "high": 17.08,
+        "low": 38.77,
+        "high": 41.53,
         "style": "回踩买入优先，避免追高"
       },
-      "stop_loss": 15.34,
-      "take_profit_1": 19.11,
-      "take_profit_2": 20.34,
-      "position_hint": "28%~48%",
+      "stop_loss": 35.91,
+      "take_profit_1": 48.16,
+      "take_profit_2": 53.05,
+      "position_hint": "10%~18%",
       "confidence": "high"
     },
     {
       "symbol": "002371.SZ",
       "action": "staged_buy",
       "previous_action": "avoid_chasing",
-      "effective_action": "avoid_chasing",
-      "action_text": "分钟级偏弱，避免追高或延后执行",
+      "effective_action": "wait_for_better_entry",
+      "action_text": "分钟级未确认，继续观察等待更好入场",
       "entry_zone": {
-        "low": 594.15,
-        "high": 627.15,
+        "low": 634.99,
+        "high": 671.16,
         "style": "回踩买入优先，避免追高"
       },
-      "stop_loss": 551.58,
-      "take_profit_1": 715.49,
-      "take_profit_2": 768.71,
-      "position_hint": "28%~48%",
+      "stop_loss": 588.32,
+      "take_profit_1": 767.99,
+      "take_profit_2": 826.33,
+      "position_hint": "10%~18%",
       "confidence": "high"
     },
     {
-      "symbol": "000988.SZ",
-      "action": "pilot_buy",
+      "symbol": "002050.SZ",
+      "action": "staged_buy",
       "previous_action": "avoid_chasing",
-      "effective_action": "avoid_chasing",
-      "action_text": "分钟级偏弱，避免追高或延后执行",
+      "effective_action": "low_absorb_only",
+      "action_text": "仅低吸，不追高",
       "entry_zone": {
-        "low": 150.58,
-        "high": 160.68,
+        "low": 51.02,
+        "high": 53.36,
         "style": "回踩买入优先，避免追高"
       },
-      "stop_loss": 139.39,
-      "take_profit_1": 186.91,
-      "take_profit_2": 204.01,
-      "position_hint": "12%~24%",
-      "confidence": "medium"
+      "stop_loss": 48.01,
+      "take_profit_1": 59.6,
+      "take_profit_2": 63.37,
+      "position_hint": "10%~18%",
+      "confidence": "high"
     },
     {
-      "symbol": "601138.SH",
-      "action": "pilot_buy",
-      "previous_action": "avoid_chasing",
-      "effective_action": "normal_execute",
-      "action_text": "分钟级确认，可按计划分批执行",
-      "entry_zone": {
-        "low": 65.36,
-        "high": 69.49,
-        "style": "回踩买入优先，避免追高"
-      },
-      "stop_loss": 60.33,
-      "take_profit_1": 80.55,
-      "take_profit_2": 87.22,
-      "position_hint": "12%~24%",
-      "confidence": "medium"
-    },
-    {
-      "symbol": "002475.SZ",
-      "action": "pilot_buy",
+      "symbol": "002156.SZ",
+      "action": "staged_buy",
       "previous_action": "avoid_chasing",
       "effective_action": "wait_for_better_entry",
       "action_text": "分钟级未确认，继续观察等待更好入场",
       "entry_zone": {
-        "low": 68.82,
-        "high": 73.44,
+        "low": 58.7,
+        "high": 62.65,
         "style": "回踩买入优先，避免追高"
       },
-      "stop_loss": 63.71,
-      "take_profit_1": 85.43,
-      "take_profit_2": 93.29,
-      "position_hint": "12%~24%",
-      "confidence": "medium"
+      "stop_loss": 54.35,
+      "take_profit_1": 72.88,
+      "take_profit_2": 79.61,
+      "position_hint": "10%~18%",
+      "confidence": "high"
     },
     {
       "symbol": "601318.SH",
       "action": "pilot_buy",
       "previous_action": "avoid_chasing",
-      "effective_action": "avoid_chasing",
-      "action_text": "分钟级偏弱，避免追高或延后执行",
+      "effective_action": "wait_for_better_entry",
+      "action_text": "分钟级未确认，继续观察等待更好入场",
       "entry_zone": {
-        "low": 53.66,
-        "high": 54.72,
+        "low": 52.98,
+        "high": 53.99,
         "style": "仅在回落到买入区间下沿附近考虑试仓"
       },
-      "stop_loss": 52.28,
-      "take_profit_1": 57.57,
-      "take_profit_2": 59.28,
-      "position_hint": "12%~24%",
+      "stop_loss": 51.68,
+      "take_profit_1": 56.69,
+      "take_profit_2": 58.31,
+      "position_hint": "4%~9%",
+      "confidence": "medium"
+    },
+    {
+      "symbol": "600522.SH",
+      "action": "pilot_buy",
+      "previous_action": "avoid_chasing",
+      "effective_action": "wait_for_better_entry",
+      "action_text": "分钟级未确认，继续观察等待更好入场",
+      "entry_zone": {
+        "low": 39.8,
+        "high": 42.66,
+        "style": "回踩买入优先，避免追高"
+      },
+      "stop_loss": 36.87,
+      "take_profit_1": 49.44,
+      "take_profit_2": 54.47,
+      "position_hint": "4%~9%",
+      "confidence": "medium"
+    },
+    {
+      "symbol": "000988.SZ",
+      "action": "pilot_buy",
+      "previous_action": "avoid_chasing",
+      "effective_action": "wait_for_better_entry",
+      "action_text": "分钟级未确认，继续观察等待更好入场",
+      "entry_zone": {
+        "low": 146.26,
+        "high": 156.32,
+        "style": "回踩买入优先，避免追高"
+      },
+      "stop_loss": 135.48,
+      "take_profit_1": 181.67,
+      "take_profit_2": 200.15,
+      "position_hint": "4%~9%",
+      "confidence": "medium"
+    },
+    {
+      "symbol": "002709.SZ",
+      "action": "pilot_buy",
+      "previous_action": "avoid_chasing",
+      "effective_action": "wait_for_better_entry",
+      "action_text": "分钟级未确认，继续观察等待更好入场",
+      "entry_zone": {
+        "low": 54.82,
+        "high": 58.64,
+        "style": "回踩买入优先，避免追高"
+      },
+      "stop_loss": 50.78,
+      "take_profit_1": 68.1,
+      "take_profit_2": 75.02,
+      "position_hint": "4%~9%",
+      "confidence": "medium"
+    },
+    {
+      "symbol": "000333.SZ",
+      "action": "pilot_buy",
+      "previous_action": "avoid_chasing",
+      "effective_action": "low_absorb_only",
+      "action_text": "仅低吸，不追高",
+      "entry_zone": {
+        "low": 80.63,
+        "high": 81.83,
+        "style": "区间内可分批跟进"
+      },
+      "stop_loss": 79.05,
+      "take_profit_1": 85.58,
+      "take_profit_2": 88.02,
+      "position_hint": "4%~9%",
+      "confidence": "medium"
+    },
+    {
+      "symbol": "000725.SZ",
+      "action": "pilot_buy",
+      "previous_action": "avoid_chasing",
+      "effective_action": "low_absorb_only",
+      "action_text": "仅低吸，不追高",
+      "entry_zone": {
+        "low": 4.54,
+        "high": 4.73,
+        "style": "回踩买入优先，避免追高"
+      },
+      "stop_loss": 4.29,
+      "take_profit_1": 5.26,
+      "take_profit_2": 5.57,
+      "position_hint": "4%~9%",
+      "confidence": "medium"
+    },
+    {
+      "symbol": "600580.SH",
+      "action": "pilot_buy",
+      "previous_action": "avoid_chasing",
+      "effective_action": "wait_for_better_entry",
+      "action_text": "分钟级未确认，继续观察等待更好入场",
+      "entry_zone": {
+        "low": 39.55,
+        "high": 40.98,
+        "style": "回踩买入优先，避免追高"
+      },
+      "stop_loss": 37.7,
+      "take_profit_1": 44.83,
+      "take_profit_2": 47.14,
+      "position_hint": "4%~9%",
       "confidence": "medium"
     }
   ],
@@ -317,25 +317,19 @@
       "note": "分钟级转弱，收紧止损并降低仓位"
     },
     {
-      "symbol": "002384.SZ",
+      "symbol": "688008.SH",
       "scope": "holding",
       "action": "tighten_stop",
       "note": "分钟级转弱，收紧止损并降低仓位"
     },
     {
-      "symbol": "000988.SZ",
+      "symbol": "300274.SZ",
       "scope": "holding",
       "action": "tighten_stop",
       "note": "分钟级转弱，收紧止损并降低仓位"
     },
     {
-      "symbol": "601318.SH",
-      "scope": "holding",
-      "action": "tighten_stop",
-      "note": "分钟级转弱，收紧止损并降低仓位"
-    },
-    {
-      "symbol": "688012.SH",
+      "symbol": "002050.SZ",
       "scope": "holding",
       "action": "hold_manage",
       "note": "持有观察，按移动止盈规则管理"
@@ -343,8 +337,14 @@
     {
       "symbol": "002407.SZ",
       "scope": "holding",
-      "action": "hold_manage",
-      "note": "持有观察，按移动止盈规则管理"
+      "action": "tighten_stop",
+      "note": "分钟级转弱，收紧止损并降低仓位"
+    },
+    {
+      "symbol": "002384.SZ",
+      "scope": "holding",
+      "action": "tighten_stop",
+      "note": "分钟级转弱，收紧止损并降低仓位"
     },
     {
       "symbol": "600030.SH",
@@ -353,37 +353,13 @@
       "note": "持有观察，按移动止盈规则管理"
     },
     {
-      "symbol": "002281.SZ",
-      "scope": "watchlist",
-      "action": "avoid_chasing",
-      "note": "分钟级偏弱，避免追高或延后执行"
-    },
-    {
-      "symbol": "002384.SZ",
-      "scope": "watchlist",
-      "action": "avoid_chasing",
-      "note": "分钟级偏弱，避免追高或延后执行"
+      "symbol": "601318.SH",
+      "scope": "holding",
+      "action": "tighten_stop",
+      "note": "分钟级转弱，收紧止损并降低仓位"
     },
     {
       "symbol": "688008.SH",
-      "scope": "watchlist",
-      "action": "avoid_chasing",
-      "note": "分钟级偏弱，避免追高或延后执行"
-    },
-    {
-      "symbol": "600522.SH",
-      "scope": "watchlist",
-      "action": "avoid_chasing",
-      "note": "分钟级偏弱，避免追高或延后执行"
-    },
-    {
-      "symbol": "600487.SH",
-      "scope": "watchlist",
-      "action": "avoid_chasing",
-      "note": "分钟级偏弱，避免追高或延后执行"
-    },
-    {
-      "symbol": "300136.SZ",
       "scope": "watchlist",
       "action": "avoid_chasing",
       "note": "分钟级偏弱，避免追高或延后执行"
@@ -395,19 +371,19 @@
       "note": "日线可跟踪，但分钟级未确认，优先等回踩"
     },
     {
-      "symbol": "603083.SH",
+      "symbol": "002281.SZ",
       "scope": "watchlist",
       "action": "avoid_chasing",
       "note": "分钟级偏弱，避免追高或延后执行"
     },
     {
-      "symbol": "002428.SZ",
+      "symbol": "300274.SZ",
       "scope": "watchlist",
       "action": "avoid_chasing",
       "note": "分钟级偏弱，避免追高或延后执行"
     },
     {
-      "symbol": "002600.SZ",
+      "symbol": "002407.SZ",
       "scope": "watchlist",
       "action": "avoid_chasing",
       "note": "分钟级偏弱，避免追高或延后执行"
@@ -419,25 +395,55 @@
       "note": "分钟级偏弱，避免追高或延后执行"
     },
     {
-      "symbol": "000988.SZ",
+      "symbol": "002050.SZ",
       "scope": "watchlist",
       "action": "avoid_chasing",
       "note": "分钟级偏弱，避免追高或延后执行"
     },
     {
-      "symbol": "601138.SH",
-      "scope": "watchlist",
-      "action": "avoid_chasing",
-      "note": "分钟级偏弱，避免追高或延后执行"
-    },
-    {
-      "symbol": "002475.SZ",
+      "symbol": "002156.SZ",
       "scope": "watchlist",
       "action": "avoid_chasing",
       "note": "分钟级偏弱，避免追高或延后执行"
     },
     {
       "symbol": "601318.SH",
+      "scope": "watchlist",
+      "action": "avoid_chasing",
+      "note": "分钟级偏弱，避免追高或延后执行"
+    },
+    {
+      "symbol": "600522.SH",
+      "scope": "watchlist",
+      "action": "avoid_chasing",
+      "note": "分钟级偏弱，避免追高或延后执行"
+    },
+    {
+      "symbol": "000988.SZ",
+      "scope": "watchlist",
+      "action": "avoid_chasing",
+      "note": "分钟级偏弱，避免追高或延后执行"
+    },
+    {
+      "symbol": "002709.SZ",
+      "scope": "watchlist",
+      "action": "avoid_chasing",
+      "note": "分钟级偏弱，避免追高或延后执行"
+    },
+    {
+      "symbol": "000333.SZ",
+      "scope": "watchlist",
+      "action": "avoid_chasing",
+      "note": "分钟级偏弱，避免追高或延后执行"
+    },
+    {
+      "symbol": "000725.SZ",
+      "scope": "watchlist",
+      "action": "avoid_chasing",
+      "note": "分钟级偏弱，避免追高或延后执行"
+    },
+    {
+      "symbol": "600580.SH",
       "scope": "watchlist",
       "action": "avoid_chasing",
       "note": "分钟级偏弱，避免追高或延后执行"

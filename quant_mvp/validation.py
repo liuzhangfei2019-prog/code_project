@@ -97,14 +97,15 @@ def validate_bars(
             ))
 
         for i, bar in enumerate(bars):
-            o, h, l, c, v = bar.open, bar.high, bar.low, bar.close, bar.volume
+            # T2：volume 字段重命名为 volume_shares（单位：股），不影响校验逻辑本身。
+            o, h, l, c, v = bar.open, bar.high, bar.low, bar.close, bar.volume_shares
 
             # NaN/Inf 批量检测（用 math.isfinite 代替逐字段 isnan+isinf）
             if not (math.isfinite(o) and math.isfinite(h) and math.isfinite(l)
                     and math.isfinite(c) and math.isfinite(v)):
                 for field_name, val in [("open", o), ("high", h),
                                          ("low", l), ("close", c),
-                                         ("volume", v)]:
+                                         ("volume_shares", v)]:
                     if not math.isfinite(val):
                         issues.append(ValidationIssue(
                             symbol=symbol, date=bar.dt, severity="error",
@@ -135,7 +136,7 @@ def validate_bars(
                 issues.append(ValidationIssue(
                     symbol=symbol, date=bar.dt, severity="error",
                     category="negative_volume",
-                    message=f"volume={v}",
+                    message=f"volume_shares={v}",
                 ))
                 symbols_with_errors.add(symbol)
 
@@ -186,7 +187,7 @@ def clean_bars(
         for bar in bars:
             # 检查 NaN/Inf
             if any(math.isnan(v) or math.isinf(v) for v in
-                   [bar.open, bar.high, bar.low, bar.close, bar.volume]):
+                   [bar.open, bar.high, bar.low, bar.close, bar.volume_shares]):
                 removed_count += 1
                 continue
             # 检查基本价格合规
@@ -196,7 +197,7 @@ def clean_bars(
             if bar.high < bar.low and bar.high > 0:
                 removed_count += 1
                 continue
-            if bar.volume < 0:
+            if bar.volume_shares < 0:
                 removed_count += 1
                 continue
             valid_bars.append(bar)

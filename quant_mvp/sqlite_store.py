@@ -178,6 +178,36 @@ def ensure_schema(conn: sqlite3.Connection) -> None:
     )
 
 
+EXPECTED_TABLES = {
+    "kv_state",
+    "position_snapshots",
+    "positions",
+    "trade_records",
+    "signal_overrides",
+    "task_records",
+    "run_registry",
+}
+
+
+def verify_schema(conn: sqlite3.Connection) -> dict[str, Any]:
+    """T7: 启动时自检 SQLite schema，确保 7 张表全部存在。
+
+    返回 {"ok": bool, "missing": list[str], "tables": list[str]}。
+    调用方可决定 STRICT 模式下抛错，普通模式下记日志。
+    """
+
+    cur = conn.execute(
+        "SELECT name FROM sqlite_master WHERE type='table' ORDER BY name"
+    )
+    tables = [row[0] for row in cur.fetchall()]
+    missing = sorted(EXPECTED_TABLES - set(tables))
+    return {
+        "ok": not missing,
+        "missing": missing,
+        "tables": tables,
+    }
+
+
 def _empty_to_none(value: Any) -> Any:
     return None if value == "" else value
 

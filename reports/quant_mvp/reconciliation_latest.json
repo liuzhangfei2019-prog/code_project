@@ -1,176 +1,99 @@
 {
-  "trade_date": "2026-05-19",
-  "is_clean": false,
-  "total_matched": 14,
+  "trade_date": "2026-05-21",
+  "is_clean": true,
+  "total_matched": 15,
   "total_over": 0,
   "total_under": 0,
-  "total_unexpected": 12,
+  "total_unexpected": 0,
   "items": [
     {
+      "symbol": "000333.SZ",
+      "target_shares": 900,
+      "actual_shares": 900,
+      "diff": 0,
+      "status": "match"
+    },
+    {
+      "symbol": "000725.SZ",
+      "target_shares": 16200,
+      "actual_shares": 16200,
+      "diff": 0,
+      "status": "match"
+    },
+    {
       "symbol": "000988.SZ",
-      "target_shares": 200,
-      "actual_shares": 200,
+      "target_shares": 400,
+      "actual_shares": 400,
       "diff": 0,
       "status": "match"
     },
     {
       "symbol": "002050.SZ",
-      "target_shares": 0,
-      "actual_shares": 800,
-      "diff": 800,
-      "status": "unexpected"
-    },
-    {
-      "symbol": "002149.SZ",
-      "target_shares": 0,
-      "actual_shares": 500,
-      "diff": 500,
-      "status": "unexpected"
+      "target_shares": 1400,
+      "actual_shares": 1400,
+      "diff": 0,
+      "status": "match"
     },
     {
       "symbol": "002156.SZ",
-      "target_shares": 0,
-      "actual_shares": 800,
-      "diff": 800,
-      "status": "unexpected"
+      "target_shares": 1200,
+      "actual_shares": 1200,
+      "diff": 0,
+      "status": "match"
     },
     {
       "symbol": "002281.SZ",
+      "target_shares": 300,
+      "actual_shares": 300,
+      "diff": 0,
+      "status": "match"
+    },
+    {
+      "symbol": "002371.SZ",
       "target_shares": 100,
       "actual_shares": 100,
       "diff": 0,
       "status": "match"
     },
     {
-      "symbol": "002384.SZ",
-      "target_shares": 200,
-      "actual_shares": 200,
+      "symbol": "002407.SZ",
+      "target_shares": 1800,
+      "actual_shares": 1800,
       "diff": 0,
       "status": "match"
     },
     {
-      "symbol": "002428.SZ",
+      "symbol": "002709.SZ",
+      "target_shares": 1300,
+      "actual_shares": 1300,
+      "diff": 0,
+      "status": "match"
+    },
+    {
+      "symbol": "300274.SZ",
       "target_shares": 400,
       "actual_shares": 400,
-      "diff": 0,
-      "status": "match"
-    },
-    {
-      "symbol": "002460.SZ",
-      "target_shares": 0,
-      "actual_shares": 400,
-      "diff": 400,
-      "status": "unexpected"
-    },
-    {
-      "symbol": "002463.SZ",
-      "target_shares": 0,
-      "actual_shares": 500,
-      "diff": 500,
-      "status": "unexpected"
-    },
-    {
-      "symbol": "002475.SZ",
-      "target_shares": 600,
-      "actual_shares": 600,
-      "diff": 0,
-      "status": "match"
-    },
-    {
-      "symbol": "002600.SZ",
-      "target_shares": 2600,
-      "actual_shares": 2600,
-      "diff": 0,
-      "status": "match"
-    },
-    {
-      "symbol": "300014.SZ",
-      "target_shares": 0,
-      "actual_shares": 500,
-      "diff": 500,
-      "status": "unexpected"
-    },
-    {
-      "symbol": "300136.SZ",
-      "target_shares": 400,
-      "actual_shares": 400,
-      "diff": 0,
-      "status": "match"
-    },
-    {
-      "symbol": "300223.SZ",
-      "target_shares": 0,
-      "actual_shares": 300,
-      "diff": 300,
-      "status": "unexpected"
-    },
-    {
-      "symbol": "300394.SZ",
-      "target_shares": 0,
-      "actual_shares": 100,
-      "diff": 100,
-      "status": "unexpected"
-    },
-    {
-      "symbol": "300476.SZ",
-      "target_shares": 0,
-      "actual_shares": 100,
-      "diff": 100,
-      "status": "unexpected"
-    },
-    {
-      "symbol": "600105.SH",
-      "target_shares": 0,
-      "actual_shares": 800,
-      "diff": 800,
-      "status": "unexpected"
-    },
-    {
-      "symbol": "600487.SH",
-      "target_shares": 500,
-      "actual_shares": 500,
       "diff": 0,
       "status": "match"
     },
     {
       "symbol": "600522.SH",
-      "target_shares": 1000,
-      "actual_shares": 1000,
+      "target_shares": 1800,
+      "actual_shares": 1800,
       "diff": 0,
       "status": "match"
     },
     {
-      "symbol": "600875.SH",
-      "target_shares": 0,
-      "actual_shares": 1400,
-      "diff": 1400,
-      "status": "unexpected"
-    },
-    {
-      "symbol": "601138.SH",
-      "target_shares": 600,
-      "actual_shares": 600,
+      "symbol": "600580.SH",
+      "target_shares": 1800,
+      "actual_shares": 1800,
       "diff": 0,
       "status": "match"
     },
     {
       "symbol": "601318.SH",
-      "target_shares": 800,
-      "actual_shares": 800,
-      "diff": 0,
-      "status": "match"
-    },
-    {
-      "symbol": "601869.SH",
-      "target_shares": 0,
-      "actual_shares": 100,
-      "diff": 100,
-      "status": "unexpected"
-    },
-    {
-      "symbol": "603083.SH",
-      "target_shares": 200,
-      "actual_shares": 200,
+      "target_shares": 1400,
+      "actual_shares": 1400,
       "diff": 0,
       "status": "match"
     },
@@ -183,17 +106,17 @@
     },
     {
       "symbol": "688008.SH",
-      "target_shares": 100,
-      "actual_shares": 100,
+      "target_shares": 200,
+      "actual_shares": 200,
       "diff": 0,
       "status": "match"
     }
   ],
   "order_summary": {
-    "total": 18,
-    "filled": 6,
+    "total": 12,
+    "filled": 12,
     "partial": 0,
-    "rejected": 12,
+    "rejected": 0,
     "cancelled": 0
   }
 }
